@@ -113,6 +113,65 @@ Ieder teamlid kiest voor dit samenwerkingscontract één (1) leerdoel wat betref
  
 - Voornaamste Leerdoel op de beroepstaken, SMART geformuleerd
 
+**Shivanio**
+
+- Ik wil in dit project elke week een expert review hebben, zodat ik weet hoever ik ben met mijn voorgangs op de betreffende leerdoel
+- ik wil elke sprint van dit project minimaal 1 tmc-cyclus, 1 guerilla test en uat hebben, zodat ik mijn werk kan verfijnene op de behoeftes van de gebruikers.
+
+**Karin**
+
+Leerdoel 1
+Ik wil mijn beschikbare tijd beter indelen en ik ga elke dag voordat ik begin aan school een dagplanning maken in overleg met mijn projectgenoten voor mijzelf en het gehele groepje. Dit helpt mij om alles op tijd af te hebben zonder stress en zo kan ik ook mijn klasgenoten helpen. Elke vrijdag kijk ik terug op mijn planningen en documenteer ik de vooruitgang. Dit doe ik tot het einde van opdracht 3.
+
+Leerdoel 2
+Ik ga in mijn dagplanning tijd binden aan mijn taken. Dit doe ik door mijn beschikbare tijd op te schrijven en de taken hier in onder te verdelen. Zo kan ik mijn tijd beter verdelen en benutten. Dit doe ik tot het einde van sprint 2 en elke vrijdag documenteer ik mijn vooruitgang
+
+**Chaimae**
+
+Elke vrijdag maak ik een weekendplanning en deel ik deze met mijn teamgenoten via Teams of WhatsApp. Op maandag deel ik een update over welke taken ik heb voltooid. Aan het einde van elke sprint evalueer ik of ik mijn planning heb gevolgd en noteer ik dit in mijn logboek.
+Wanneer ik één dag vastloop op een probleem, zal ik actief hulp vragen aan een klasgenoot of docent via Teams, WhatsApp of fysiek op school. Ik noteer in mijn logboek wanneer ik hulp heb gevraagd en welke oplossing is gevonden. Aan het einde van elke sprint evalueer ik of ik dit consequent heb gedaan.
+Aan het einde van elke werkdag noteer ik minimaal drie punten in mijn logboek: (1) wat ik heb gedaan, (2) waar ik tegenaan ben gelopen, en (3) wat ik hiervan heb geleerd of nog moet uitzoeken. Elke vrijdag bekijk ik mijn logboek en evalueer ik of ik mijn doelen heb behaald.
+
+**Aydin**
+
+Specifiek: Ik wil mijn planningsvaardigheden verbeteren door een effectieve planningstechniek te vinden en een programma te gebruiken dat mij helpt mijn taken beter te organiseren.
+Meetbaar: Ik maak aan het begin van elke week een planning in een externe programma voor het afmaken van minimaal 2 userstories.
+Acceptabel: Dit doel is haalbaar en draagt bij aan mijn professionele ontwikkeling, omdat goede planningsvaardigheden essentieel  is.
+Realistisch: Ik heb toegang tot de juiste middelen, zoals planningstools en begeleiding, om mijn planningsvaardigheden te verbeteren.
+Tijdgebonden: Ik wil dit doel bereiken aan het einde van sprint 3.
+
+Specifiek: Ik wil mijn persoonlijk leiderschap verbeteren door actiever kansen te benutten, samen te werken en beter te documenteren.
+Meetbaar: In de komende twee sprinten neem ik minimaal drie keer initiatief om iemand te helpen met een probleem en vraag ik    minstens drie keer feedback over mijn eigen werk. Daarnaast reflecteer ik wekelijks op mijn leerproces en noteer dit in een logboek.
+Acceptabel: Dit is haalbaar binnen mijn huidige werkomgeving en draagt bij aan mijn professionele groei.
+Realistisch: Door  feedback te vragen, verbeter ik mijn leiderschap op een haalbare manier.
+Tijdgebonden: Ik werk hieraan gedurende de komende twee sprinten.
+
+**Judith**
+SMART-doel 1: Product testen en verbeteren
+Doelstelling:
+
+"Ik wil vanaf deze sprint mijn product elke week testen met behulp van feedback van minimaal twee medestudent en/of docent, en op basis daarvan binnen 1/3 dagen concrete verbeteringen doorvoeren. Dit doe ik gedurende de komende drie weken, zodat de algehele kwaliteit en stabiliteit van mijn product aantoonbaar verbetert.
+•    Specifiek: Testen op basis van feedback
+•    Meetbaar: Elke week testen, binnen 1/3 dagen aanpassen
+•    Acceptabel: Past binnen de context van een studieproject
+•    Realistisch: Eén feedbackmoment per week is haalbaar
+•    Tijdgebonden: Periode van drie weken
+
+SMART-doel 2: Verdieping in Objectgeoriënteerd Programmeren (OOP)
+Doelstelling:
+Ik wil mij gedurende de komende drie weken verdiepen in de principes van Objectgeoriënteerd Programmeren (OOP) door wekelijks minimaal twee uur theoretische kennis op te doen (artikelen, tutorials) en deze toe te passen in minstens één concrete Typescript-oefening per week, zodat ik OOP beter kan begrijpen en toepassen in mijn eigen code.
+•    Specifiek: OOP begrijpen en toepassen via Typescript
+•    Meetbaar: 2 uur theorie + 1 oefening per week
+•    Acceptabel: Realistisch binnen studieverplichtingen
+•    Realistisch: Wekelijkse tijdsinvestering is beheersbaar
+•    Tijdgebonden: Duur van drie weken
  
 Handtekeningen:
- 
+
+Aydin 
+Judith
+Karin
+Chaimae
+Shivanio 
+
+**MET DEZE HANDTEKENINGEN STEMT IEDEREEN MEE MET DE AFGESPROKEN REGELS**
