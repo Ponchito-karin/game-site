@@ -148,30 +148,35 @@ Tijdgebonden: Ik werk hieraan gedurende de komende twee sprinten.
 
 **Judith**
 SMART-doel 1: Product testen en verbeteren
+
 Doelstelling:
 
-"Ik wil vanaf deze sprint mijn product elke week testen met behulp van feedback van minimaal twee medestudent en/of docent, en op basis daarvan binnen 1/3 dagen concrete verbeteringen doorvoeren. Dit doe ik gedurende de komende drie weken, zodat de algehele kwaliteit en stabiliteit van mijn product aantoonbaar verbetert.
-•    Specifiek: Testen op basis van feedback
-•    Meetbaar: Elke week testen, binnen 1/3 dagen aanpassen
-•    Acceptabel: Past binnen de context van een studieproject
-•    Realistisch: Eén feedbackmoment per week is haalbaar
-•    Tijdgebonden: Periode van drie weken
+Ik wil vanaf deze sprint mijn product elke week testen met behulp van feedback van minimaal twee medestudent en/of docent, en op basis daarvan binnen 1/3 dagen concrete verbeteringen doorvoeren. Dit doe ik gedurende de komende drie weken, zodat de algehele kwaliteit en stabiliteit van mijn product aantoonbaar verbetert.
+
+- Specifiek: Testen op basis van feedback
+- Meetbaar: Elke week testen, binnen 1/3 dagen aanpassen
+- Acceptabel: Past binnen de context van een studieproject
+- Realistisch: Eén feedbackmoment per week is haalbaar
+- Tijdgebonden: Periode van drie weken
 
 SMART-doel 2: Verdieping in Objectgeoriënteerd Programmeren (OOP)
+
 Doelstelling:
+
 Ik wil mij gedurende de komende drie weken verdiepen in de principes van Objectgeoriënteerd Programmeren (OOP) door wekelijks minimaal twee uur theoretische kennis op te doen (artikelen, tutorials) en deze toe te passen in minstens één concrete Typescript-oefening per week, zodat ik OOP beter kan begrijpen en toepassen in mijn eigen code.
-•    Specifiek: OOP begrijpen en toepassen via Typescript
-•    Meetbaar: 2 uur theorie + 1 oefening per week
-•    Acceptabel: Realistisch binnen studieverplichtingen
-•    Realistisch: Wekelijkse tijdsinvestering is beheersbaar
-•    Tijdgebonden: Duur van drie weken
- 
+
+- Specifiek: OOP begrijpen en toepassen via Typescript
+- Meetbaar: 2 uur theorie + 1 oefening per week
+- Acceptabel: Realistisch binnen studieverplichtingen
+- Realistisch: Wekelijkse tijdsinvestering is beheersbaar
+- Tijdgebonden: Duur van drie weken
+  
 Handtekeningen:
 
-Aydin 
+Aydin
 Judith
 Karin
 Chaimae
-Shivanio 
+Shivanio
 
 **MET DEZE HANDTEKENINGEN STEMT IEDEREEN MEE MET DE AFGESPROKEN REGELS**
