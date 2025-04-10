@@ -11,7 +11,7 @@ children:
 
 Inleiding
 
-1. Brainstorm/Gesprek met PO/MindMap - Judith 
-2. Stakeholder Analyse - Karin en Ayden
+1. Brainstorm/Gesprek met PO/MindMap - Als team
+2. Stakeholder Analyse - Als team
 3. Use Case - ??
 4. BPMN - Persoonlijk aandeel
