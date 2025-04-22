@@ -1,4 +1,4 @@
-import { IProfileService } from "@api/interfaces/IProfileService";
+import { IProfileService } from "@api/interfaces/IProfileServices";
 import { User } from "@shared/types";
 
 /**
