@@ -1,6 +1,7 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
+import "@web/components/ShoppingCartComponent";
 
 import { html } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
@@ -33,7 +34,7 @@ export class IndexPageComponent extends HTMLElement {
                         Welkom bij de LucaStars Webshop!
                     </h1>
 
-                    <webshop-welcome></webshop-welcome>
+                   <shopping-cart><shopping-cart>
                 </div>
             </div>
         `;
