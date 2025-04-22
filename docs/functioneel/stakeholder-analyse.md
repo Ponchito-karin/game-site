@@ -42,6 +42,8 @@ Impact: Middel – kost tijd, maar geen blijvende schade.
 Beoordeling: Kans: Medium, Gevolg: Medium
 risico= 2 x 2 = 4 dus Medium.
 
+![Prioteren van stakeholders](afbeeldingen/Prioterenvanstakeholders.png)
+
  **Stap 4**\
  Per risico wordt er bepaald wat we hiermee gaan doen door te kiezen uit: accepteren, oplossen, overdragen of stoppen. 
 - Risico: Datalek klantgegevens (bijv. door slechte beveiliging frontend): overdragen aan een cyberverzekering, omdat de kans klein is dat de gegevens lekken. Als het zal lekken dan zijn de gevolgen groot. 
