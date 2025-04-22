@@ -1,5 +1,5 @@
 import "@web/components/SliderComponent";
-import "@web/components/HeaderComponent";
+import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
 import "@web/components/WelcomeComponent";
@@ -119,7 +119,7 @@ export class IndexPageComponent extends HTMLElement {
         // Structure the page with header, filter row, intro section, slider component and footer
         const htmlElement: HTMLElement = html`
             <div class="page-container">
-                <webshop-header></webshop-header>
+                <webshop-navigation></webshop-navigation>
                 <webshop-product-filter></webshop-product-filter>
                 <main class="main-content">
                     <div class="intro-section">
