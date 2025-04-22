@@ -4,4 +4,5 @@
 export enum WebshopEvent {
     /** Represents the Welcome event */
     Welcome = "welcome",
+    Profile = "profile",
 };
