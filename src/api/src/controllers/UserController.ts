@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
 import { User } from "@shared/types";
 import { ProfileService } from "@api/services/ProfileService";
-import { IProfileService } from "@api/interfaces/IProfileService";
-
+import { IProfileService } from "@api/interfaces/IProfileServices";
 /**
  * Controller to handle user profile operations.
  */
