@@ -18,10 +18,6 @@ export class ProfilePageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
 
                 <div>
-                    <h1>
-                        Profile page
-                    </h1>
-
                     <webshop-profile></webshop-profile>
                 </div>
             </div>
