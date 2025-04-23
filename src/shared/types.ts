@@ -25,7 +25,9 @@ export type SecretResponse = {
 };
 
 export type User = {
-    id: string;
-    name: string;
+    id: number;
+    firstName: string;
+    lastName: string;
     email: string;
+    countryName: string;
 };
