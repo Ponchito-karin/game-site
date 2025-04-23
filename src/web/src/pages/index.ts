@@ -3,6 +3,7 @@ import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/ProductComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html, css } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
