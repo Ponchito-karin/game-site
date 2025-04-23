@@ -1,135 +1,69 @@
-import { html } from "@web/helpers/webComponents";
-import { User } from "@shared/types";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
-import { UserService } from "../services/UserService";
-import { WebshopEventService } from "@web/services/WebshopEventService";
+import { html, css } from "@web/helpers/webComponents";
+import { UserService } from "@web/services/UserService";
 
-/**
- * ProfileComponent for editing and saving user profile data
- */
+const styles: string = css`
+h1 {
+    text-align: center;
+    color: #373E98;
+}
+
+.profile-container {
+    background-color: #f5f5f5;
+    padding: 2rem;
+    margin: 2rem auto;
+    border-radius: 1rem;
+    width: 400px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+.profile-container h2 {
+    color: #373E98;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.profile-field {
+    margin-bottom: 1rem;
+}
+
+.profile-field label {
+    font-weight: bold;
+    color: #333;
+}
+
+.profile-field p {
+    margin: 0.2rem 0 0 0;
+    color: #555;
+}
+`;
+
 export class ProfileComponent extends HTMLElement {
-    private _user: User | null = null;
-    private _editing = false;
-    private _webshopEventService: WebshopEventService = new WebshopEventService();
-    private _userService: UserService = new UserService();
-
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-        this.loadUser().catch((error: unknown) => {
-            if (error instanceof Error) {
-                console.error("Error loading user data:", error.message);
-            }
-            else {
-                console.error("An unknown error occurred during loading user data");
-            }
-            this.showError("Failed to fetch user data");
-        });
-    }
-
-    private async loadUser(): Promise<void> {
-        await new Promise(resolve => setTimeout(resolve, 0));
-
-        this._user = {
-            id: "123",
-            name: "John Doe",
-            email: "john@example.com",
-        };
 
         this.render();
     }
 
-    private handleEdit(): void {
-        this._editing = true;
-        this.render();
-    }
-
-    private handleChange(e: Event): void {
-        const target: HTMLInputElement = e.target as HTMLInputElement;
-        if (this._user) {
-            this._user = { ...this._user, [target.name]: target.value };
-        }
-    }
-
-    private async handleSave(): Promise<void> {
-        if (!this._user) return;
-
-        try {
-            await this._userService.updateUser(this._user.id, {
-                name: this._user.name,
-                email: this._user.email,
-            });
-
-            this._webshopEventService.dispatchEvent(WebshopEvent.Profile, this._user);
-
-            this._editing = false;
-            this.render();
-        }
-        catch (error: unknown) {
-            if (error instanceof Error) {
-                console.error("Error saving user data:", error.message);
-            }
-            else {
-                console.error("An unknown error occurred during saving user data");
-            }
-            this.showError("Failed to save user data");
-        }
-    }
-
-    private showError(message: string): void {
-        if (this.shadowRoot) {
-            const errorElement: HTMLParagraphElement = document.createElement("p");
-            errorElement.textContent = message;
-            errorElement.style.color = "red";
-            this.shadowRoot.appendChild(errorElement);
-        }
-    }
-
-    private render(): void {
-        if (!this.shadowRoot) return;
-
-        this.shadowRoot.innerHTML = "";
-
-        if (!this._user) {
-            this.shadowRoot.appendChild(html`<p>Loading user data...</p>`);
+    public render(): void {
+        if (!this.shadowRoot) {
             return;
         }
 
         const element: HTMLElement = html`
-            <div>
-                <div id="result"></div>
-
-                <div>
-                    <label for="name">Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        .value=${this._user.name}
-                        ?disabled=${!this._editing}
-                        @input=${(e: Event) => this.handleChange(e)}
-                    />
-
-                    <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        .value=${this._user.email}
-                        ?disabled=${!this._editing}
-                        @input=${(e: Event) => this.handleChange(e)}
-                    />
-                </div>
-
-                <div>
-                    ${this._editing
-                        ? html`<button @click=${() => this.handleSave()}>Save</button>`
-                        : html`<button @click=${() => this.handleEdit()}>Edit</button>`
-                    }
-                </div>
+        <div>
+            <style>${styles}</style>
+            <h1>My profile</h1>
+            <div id="profileContainer" class="profile-container">
             </div>
+        </div>
         `;
 
+        this.shadowRoot.firstChild?.remove();
         this.shadowRoot.appendChild(element);
+
+        const container: HTMLElement = this.shadowRoot.querySelector("#profileContainer")!;
+        new UserService(container);
     }
 }
 
