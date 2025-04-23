@@ -1,41 +1,34 @@
 import { IProfileService } from "@api/interfaces/IProfileServices";
 import { User } from "@shared/types";
+import { DatabaseService } from "./DatabaseService";
+import { PoolConnection } from "mysql2/promise";
 
 /**
  * Service to handle user profile logic.
  */
 export class ProfileService implements IProfileService {
+    private _databaseService = new DatabaseService();
     /**
      * Get the user profile by userId
      * @param userId - The ID of the user whose profile is to be retrieved.
      * @returns The user profile.
      */
-    public async getUserProfile(userId: string): Promise<User> {
-        const response: Response = await fetch(`/api/user/${userId}`);
+    public async getUserProfile(userId: number): Promise<User> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+        try {
+            const results: User[] = await this._databaseService.query<User[]>(connection, "SELECT customerId, firstName, lastName, email, countryName FROM customer WHERE customerId = ?",
+                userId
+            );
+            console.log("Retrieved user from database:", results);
 
-        if (!response.ok) {
-            throw new Error("User profile not found");
+            if (results.length === 0) {
+                throw new Error(`User with ID ${userId} not found.`);
+            }
+
+            return results[0];
         }
-
-        const user: User = await response.json() as User;
-        return user;
-    }
-
-    /**
-     * Update the user profile.
-     * @param userId - The ID of the user whose profile is to be updated.
-     * @param data - The data to be updated (e.g., name, email, etc.).
-     * @returns The updated user profile.
-     */
-    public async updateUserProfile(userId: string, data: Partial<User>): Promise<User> {
-        const response: Response = await fetch(`/api/user/${userId}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-        });
-
-        if (!response.ok) throw new Error("Failed to update user profile");
-        const user: User = await response.json() as User;
-        return user;
+        finally {
+            connection.release();
+        }
     }
 }
