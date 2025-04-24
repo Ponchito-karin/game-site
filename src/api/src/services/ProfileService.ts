@@ -2,6 +2,7 @@ import { IProfileService } from "@api/interfaces/IProfileServices";
 import { User } from "@shared/types";
 import { DatabaseService } from "./DatabaseService";
 import { PoolConnection } from "mysql2/promise";
+import { ResultSetHeader } from "mysql2/promise";
 
 /**
  * Service to handle user profile logic.
@@ -26,6 +27,31 @@ export class ProfileService implements IProfileService {
             }
 
             return results[0];
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async updateUserProfile(updateData: User): Promise<void> {
+        const { customerId, firstName, lastName, email, countryName } = updateData;
+        const connection: PoolConnection = await this._databaseService.openConnection();
+        try {
+            const updateQuery: string = `
+                UPDATE customer
+                SET firstName = ?, lastName = ?, email = ?, countryName = ?
+                WHERE customerId = ?
+            `;
+
+            const [result]: [ResultSetHeader] = await this._databaseService.query(
+                connection,
+                updateQuery,
+                [firstName, lastName, email, countryName, customerId]
+            );
+
+            if (result.affectedRows === 0) {
+                throw new Error (`User with Id: ${customerId} not found`);
+            }
         }
         finally {
             connection.release();

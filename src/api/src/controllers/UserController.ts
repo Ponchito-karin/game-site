@@ -35,4 +35,27 @@ export class UserController {
             res.status(500).json({ error: "Internal server error while fetching user profile." });
         }
     }
+
+    public async updateUser(req: Request, res: Response): Promise<void> {
+        try {
+            const userId: number | undefined = req.userId;
+
+            if (!userId) {
+                res.status(401).json({ error: "User not found in session" });
+                return;
+            }
+
+            const updateData: User = {
+                ...req.body,
+                customerId: userId,
+            } as User;
+
+            await this._profileService.updateUserProfile(updateData);
+            res.status(200).json({ message: "User profile updated successfully." });
+        }
+        catch (error) {
+            console.error("Error updating user:", error);
+            res.status(500).json({ error: "Fail to update user" });
+        }
+    }
 }
