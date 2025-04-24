@@ -249,6 +249,7 @@ export class NavigationComponent extends HTMLElement {
                     <ul>
                         <li><a href="/index.html">Home</a></li>
                         <li><a href="/example.html">Example</a></li>
+                        <li><a href="/profile.html">Profile</a></li>
                     </ul>
                     <div class="auth-buttons-mobile">
                         <button>Login</button>
