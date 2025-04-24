@@ -23,3 +23,28 @@ export type SecretResponse = {
     /** ID of the user */
     userId: string;
 };
+
+/**
+ * Represents the data required for user registration.
+ */
+export type RegisterRequest = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    countryName: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: string;
+};
+
+/**
+ * Represents the response after a successful registration.
+ */
+export type RegisterResponse = {
+    success: boolean;
+    customerId?: number;
+    message?: string;
+    sessionId?: string;
+};

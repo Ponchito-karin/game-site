@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
-
+import { RegisterController } from "./controllers/RegisterController";
 // Create a router
 export const router: Router = Router();
 
@@ -12,9 +12,12 @@ router.get("/", (_, res) => {
 
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();
-
+// // Instantiate the new registerController
+const registerController: RegisterController = new RegisterController();
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
+// the registration route
+router.post("/register", (req, res) => registerController.register(req, res));
 
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
