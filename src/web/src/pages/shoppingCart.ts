@@ -31,4 +31,4 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-example", ExamplePageComponent);
+window.customElements.define("shoppingcart-page", ExamplePageComponent);

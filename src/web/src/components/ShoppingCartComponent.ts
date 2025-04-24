@@ -4,17 +4,20 @@ const styles: string = css`
     .shopping-cart {
         border: 1px solid #ccc;
         padding: 20px;
-        width: 400px;
-        height: 300px;
+        width: 600px; /* Vergroot de breedte */
+        height: 400px; /* Vergroot de hoogte */
         background-color: #f0f0f0;
         color: #333;
-        margin: 0 auto;
+        margin: 0 auto; /* Zorgt ervoor dat het in het midden staat */
         display: flex;
         flex-direction: column;
         align-items: center;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         border-radius: 10px;
-        position: relative;
+        position: absolute; /* Veranderd naar absolute positionering */
+        top: 50%; /* Plaatst het in het midden van het scherm */
+        left: 50%; /* Plaatst het in het midden van het scherm */
+        transform: translate(-50%, -50%); /* Corrigeert de positie */
         transition: transform 0.3s ease, opacity 0.3s ease;
         opacity: 1;
     }
