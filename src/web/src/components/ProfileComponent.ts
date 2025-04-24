@@ -11,6 +11,9 @@ h1 {
     background-color: #f5f5f5;
     padding: 2rem;
     margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     border-radius: 1rem;
     width: 400px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -23,18 +26,53 @@ h1 {
     font-size: 1.5rem;
 }
 
+#updateUserForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .profile-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
     margin-bottom: 1rem;
+}
+
+.profile-field p {
+    margin-top: 0.5rem;
+    color: #555;
 }
 
 .profile-field label {
     font-weight: bold;
     color: #333;
+    margin-bottom: 0.25rem;
 }
 
-.profile-field p {
-    margin: 0.2rem 0 0 0;
-    color: #555;
+.profile-field input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+button {
+    background-color: #373E98;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background-color: #2c317a;
 }
 `;
 
