@@ -1,5 +1,9 @@
 deploy-hic:
     stage: deploy
+    needs:
+       - job: build
+         artifacts: true
+
     when: always
     tags:
         - hva
