@@ -24,7 +24,6 @@ const userController: UserController = new UserController();
 router.use(sessionMiddleware);
 // the registration route
 router.post("/register", (req, res) => registerController.register(req, res));
-
 router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
 router.delete("/session/expired", (req, res) => welcomeController.deleteExpiredSessions(req, res));
