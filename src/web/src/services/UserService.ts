@@ -34,29 +34,104 @@ export class UserService implements IProfileService {
             const user: User = await response.json() as User;
             this.renderUserProfile(user);
         }
-        catch (error) {
-            console.error("internal error retrieving user:", error);
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error("internal error retrieving user:", error.message);
+            }
+            else {
+                console.error("internal error retrieving user:", error);
+            }
             this._profileView.innerHTML = "<p>Internal error loading data</p>";
         }
     }
 
     public renderUserProfile(user: User): void {
         this._profileView.innerHTML = `
-        <div class="profile-field">
-            <label>Name:</label>
-            <p>${user.firstName} ${user.lastName}</p>
-        </div>
-        <div class="profile-field">
-            <label>E-mailadres:</label>
-            <p>${user.email}</p>
-        </div>
-        ${user.countryName
-            ? `
-        <div class="profile-field">
-            <label>Country:</label>
-            <p>${user.countryName}</p>
-        </div>`
-            : ""}
-    `;
+            <div id="userProfileDisplay">
+                <p><strong>First Name:</strong> ${user.firstName}</p>
+                <p><strong>Last Name:</strong> ${user.lastName}</p>
+                <p><strong>Email:</strong> ${user.email}</p>
+                <p><strong>Country:</strong> ${user.countryName}</p>
+                <button id="editProfileBtn">Edit</button>
+            </div>
+            <form id="updateUserForm" style="display: none;">
+                <div class="profile-field">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" value="${user.firstName}" />
+                </div>
+                <div class="profile-field">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" value="${user.lastName}" />
+                </div>
+                <div class="profile-field">
+                    <label for="email">E-mailadres:</label>
+                    <input type="email" id="email" name="email" value="${user.email}" />
+                </div>
+                <div class="profile-field">
+                    <label for="country">Country:</label>
+                    <input type="text" id="country" name="country" value="${user.countryName}" />
+                </div>
+                <button type="submit">Save</button>
+            </form>
+        `;
+
+        const editButton: HTMLButtonElement = this._profileView.querySelector("#editProfileBtn") as HTMLButtonElement;
+        const form: HTMLFormElement = this._profileView.querySelector("#updateUserForm") as HTMLFormElement;
+
+        editButton.addEventListener("click", () => {
+            const profileDisplay: HTMLElement = this._profileView.querySelector("#userProfileDisplay") as HTMLElement;
+            profileDisplay.style.display = "none";
+            form.style.display = "block";
+        });
+
+        form.addEventListener("submit", this.handleUpdateUser.bind(this));
+    }
+
+    public async handleUpdateUser(event: Event): Promise<void> {
+        event.preventDefault();
+
+        const form: HTMLFormElement = event.target as HTMLFormElement;
+        const formData: FormData = new FormData(form);
+
+        const updatedUser: {
+            firstName: FormDataEntryValue;
+            lastName: FormDataEntryValue;
+            email: FormDataEntryValue;
+            countryName: FormDataEntryValue;
+        } = {
+            firstName: formData.get("firstName") ?? "",
+            lastName: formData.get("lastName") ?? "",
+            email: formData.get("email") ?? "",
+            countryName: formData.get("country") ?? "",
+        };
+
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}user`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                credentials: "include",
+                body: JSON.stringify(updatedUser),
+            });
+
+            if (!response.ok) {
+                console.error("Failed to update user:", response.statusText);
+                alert("Failed to update profile.");
+                return;
+            }
+
+            const user: User = await response.json() as User;
+            this.renderUserProfile(user);
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error("Error updating user:", error.message);
+            }
+            else {
+                console.error("Error updating user:", error);
+            }
+            alert("Something went wrong while updating your profile.");
+        }
     }
 }
