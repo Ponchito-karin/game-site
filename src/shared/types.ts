@@ -23,3 +23,25 @@ export type SecretResponse = {
     /** ID of the user */
     userId: string;
 };
+
+export interface Product {
+    SKU: string;
+    title: string;
+    thumbnail: string;
+    images: string[];
+    description_md: string;
+    description_html: string;
+    url: string;
+    authors: string[];
+    tags: string[];
+    price: number;
+    Reviews?: [];
+}
+
+export interface Reviews {
+    Author: string;
+    ReviewMarkdown: string;
+    ReviewHtml: string;
+    Recommended: boolean;
+    Created: number;
+}
