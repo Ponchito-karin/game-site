@@ -71,3 +71,10 @@ export interface Reviews {
     Created: number;
 }
 
+export type User = {
+    customerId: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+    countryName: string;
+};
