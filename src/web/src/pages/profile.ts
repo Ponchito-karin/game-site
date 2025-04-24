@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/ProfileComponent";
+import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 
 export class ProfilePageComponent extends HTMLElement {
@@ -20,6 +21,7 @@ export class ProfilePageComponent extends HTMLElement {
                 <div>
                     <webshop-profile></webshop-profile>
                 </div>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
