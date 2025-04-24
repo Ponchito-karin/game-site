@@ -12,7 +12,7 @@ h1 {
     margin: 1rem;
     border: 4px solid #373E98;
     border-radius: 0.5rem;
-    width: 400px;
+    width: 350px;
     cursor: pointer;
 }
 
