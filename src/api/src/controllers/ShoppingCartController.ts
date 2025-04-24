@@ -12,18 +12,18 @@ export class ShoppingCartController {
     private _cartService = new ShoppingCartDatabaseService();
 
     public async addToCart(req: AddToCartRequest, res: Response): Promise<void> {
-        const { sku } = req.body; // ✅ veilig, geen eslint warnings meer
-
+        console.log("Ontvangen body in controller:", req.body);
+        const { sku } = req.body;
         const sessionId: string | undefined = req.sessionId;
-        if (!sessionId) {
-            res.status(400).send("Session ID ontbreekt");
+
+        // Log de sessionId om te zien of deze correct wordt meegegeven
+        console.log("Session ID:", sessionId);
+        if (!sku || !sessionId) {
+            res.status(400).send("SKU of session ID ontbreekt");
             return;
         }
 
-        if (!sku) {
-            res.status(400).send("SKU ontbreekt");
-            return;
-        }
+        console.log("Ontvangen sku vanuit request body:", sku);
 
         try {
             await this._cartService.addItemToCart(sessionId, sku);

@@ -1,32 +1,32 @@
-import { css } from "@web/helpers/webComponents";
+import { css, html } from "@web/helpers/webComponents";
+import { ShoppingCartService } from "../services/ShoppingCartService"; // Importeer de service
 
 const styles: string = css`
-    .shopping-cart {
-        border: 1px solid #ccc;
-        padding: 20px;
-        width: 600px; /* Vergroot de breedte */
-        height: 400px; /* Vergroot de hoogte */
-        background-color: #f0f0f0;
-        color: #333;
-        margin: 0 auto; /* Zorgt ervoor dat het in het midden staat */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-        position: absolute; /* Veranderd naar absolute positionering */
-        top: 50%; /* Plaatst het in het midden van het scherm */
-        left: 50%; /* Plaatst het in het midden van het scherm */
-        transform: translate(-50%, -50%); /* Corrigeert de positie */
-        transition: transform 0.3s ease, opacity 0.3s ease;
-        opacity: 1;
-    }
+   .shopping-cart {
+    border: 1px solid #ccc;
+    padding: 16px;
+    width: 160px;
+    height: 300px;
+    background-color: rgb(255, 255, 255);
+    color: #333;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+}
 
-    .shopping-cart h2 {
-        margin-bottom: 20px;
+    h1 {
         font-family: 'Arial', sans-serif;
-        font-size: 24px;
-        color: #007BFF;
+        font-size: 20px;
+        text-align: center;
+        margin: 0 0 20px 0; /* ruimte onder de titel */
     }
 
     .shopping-items {
@@ -36,6 +36,8 @@ const styles: string = css`
         display: flex;
         flex-direction: column;
         align-items: center;
+        flex-grow: 1;
+        overflow-y: auto;
     }
 
     .shopping-items li {
@@ -56,55 +58,64 @@ const styles: string = css`
         left: 20px;
     }
 
-    .payment-button {
-        background-color: #007BFF;
-        color: #fff;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 16px;
-        transition: background-color 0.3s ease;
-        position: absolute;
-        bottom: 20px;
-        right: 20px;
-    }
+   .payment-button {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
 
-    .payment-button:hover {
-        background-color: #0056b3;
-    }
+.payment-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
 `;
 
 export class ShoppingCartComponent extends HTMLElement {
-    public constructor() {
-        super();
+    private shoppingCartService!: ShoppingCartService; // De service voor het ophalen van data
+
+    public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
-        this.render();
+        this.shoppingCartService = new ShoppingCartService(this);
+        await this.render();
     }
 
-    public render(): void {
-        const shadowRoot: ShadowRoot | null = this.shadowRoot;
-        if (shadowRoot === null) {
-            console.error("ShadowRoot is null");
-        }
-        else {
-            shadowRoot.innerHTML = `
+    // De service wordt hier aangemaak
+
+    // Render de basis structuur van de component
+    public async render(): Promise<void> {
+        if (!this.shadowRoot) return;
+
+        const element: HTMLElement = html`
+            <div>
                 <style>${styles}</style>
-                <div class="shopping-cart hidden">
-                    <h2>Shopping Cart</h2>
-                    <ul class="shopping-items"></ul>
-                    <p class="total-price">Total: <span id="total-price">€0,00</span></p>
-                    <button class="payment-button">Payment</button>
+                <h1>Shopping Cart</h1>
+                <div id="productContainer" class="shopping-items">
+                    <!-- Winkelwagenitems worden hier weergegeven -->
                 </div>
-            `;
-        }
-    }
+                <p class="total-price">Total: <span id="total-price">€0,00</span></p>
+                <button class="payment-button">Payment</button>
+            </div>
+        `;
 
-    public openShoppingCart(): void {
-        const shoppingCart: Element | null | undefined = this.shadowRoot?.querySelector(".shopping-cart");
-        if (shoppingCart) {
-            console.log("Shopping cart gevonden");
-        }
+        // Verwijder eerst het oude element uit de shadow DOM (als het al bestaat)
+        this.shadowRoot.firstChild?.remove();
+
+        // Voeg het nieuwe element toe aan de shadow root
+        this.shadowRoot.append(element);
+
+        // Verkrijg de container waar we de items moeten plaatsen
+        const container: HTMLElement = this.shadowRoot.querySelector("#productContainer")!;
+
+        // Roep de service aan die de producten weergeeft in de container
+        await this.shoppingCartService.renderCart(container); // Geef de container door aan de service
     }
 }
 

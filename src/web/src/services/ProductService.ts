@@ -32,6 +32,9 @@ export class ProductService {
     }
 
     public async renderProductList(): Promise<void> {
+        await fetch(`${VITE_API_URL}session`, {
+            credentials: "include",
+        });
         const response: Response = await fetch(`${VITE_API_URL}products`, {
             credentials: "include",
         });
@@ -71,6 +74,7 @@ export class ProductService {
 
                     // Verstuur naar backend:
                     try {
+                        console.log("Verstuur naar backend:", productSku);
                         const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
                             method: "POST",
                             credentials: "include",
