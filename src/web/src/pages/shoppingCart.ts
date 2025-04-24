@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
+import "@web/components/ShoppingCartComponent";
 
 import { html } from "@web/helpers/webComponents";
 
@@ -20,13 +21,7 @@ class ExamplePageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
 
                 <div>
-                    <h1>
-                        Welkom bij de LucaStars Webshop!
-                    </h1>
-
-                    <p>
-                        Dit is example.html!
-                    </p>
+                   <shopping-cart></shopping-cart>
                 </div>
             </div>
         `;

@@ -4,82 +4,77 @@ const styles: string = css`
     .shopping-cart {
         border: 1px solid #ccc;
         padding: 20px;
-        width: 400px; /* Kleiner gemaakt */
-        height: 300px; /* Kleiner in de lengte */
-        background-color: #f0f0f0; /* Lichtgrijze achtergrond */
-        color: #333; /* Donkere tekst */
-        margin: 0 auto; /* In het midden van het scherm */
+        width: 400px;
+        height: 300px;
+        background-color: #f0f0f0;
+        color: #333;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
-        align-items: center; /* Center de inhoud horizontaal */
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Schaduw toegevoegd */
-        border-radius: 10px; /* Ronde hoeken */
-        position: relative; /* Voor absolute positionering van kinderen */
-        transition: transform 0.3s ease, opacity 0.3s ease; /* Overgang toegevoegd */
-        opacity: 1; /* Zichtbaar */
-    }
-
-    .shopping-cart.hidden {
-        opacity: 0; /* Onzichtbaar */
-        transform: scale(0.95); /* Kleiner bij verbergen */
-        pointer-events: none; /* Voorkom interactie wanneer verborgen */
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        position: relative;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        opacity: 1;
     }
 
     .shopping-cart h2 {
-        margin-bottom: 20px; /* Ruimte onder de titel */
-        font-family: 'Arial', sans-serif; /* Modern lettertype */
-        font-size: 24px; /* Grotere tekst */
-        color: #007BFF; /* Blauwe titel */
+        margin-bottom: 20px;
+        font-family: 'Arial', sans-serif;
+        font-size: 24px;
+        color: #007BFF;
     }
 
     .shopping-items {
         list-style-type: none;
         padding: 0;
-        width: 100%; /* Volledige breedte */
+        width: 100%;
         display: flex;
         flex-direction: column;
-        align-items: center; /* Center de items horizontaal */
+        align-items: center;
     }
 
     .shopping-items li {
         display: flex;
         justify-content: space-between;
-        width: 100%; /* Volledige breedte */
+        width: 100%;
         margin-bottom: 10px;
-        font-family: 'Arial', sans-serif; /* Modern lettertype */
-        color: #333; /* Donkere tekst */
+        font-family: 'Arial', sans-serif;
+        color: #333;
     }
 
     .total-price {
-        font-family: 'Arial', sans-serif; /* Modern lettertype */
-        font-size: 18px; /* Grotere tekst */
-        color: #007BFF; /* Blauwe tekst */
-        position: absolute; /* Absoluut positioneren */
-        bottom: 20px; /* 20px vanaf de onderkant */
-        left: 20px; /* 20px vanaf de linkerkant */
+        font-family: 'Arial', sans-serif;
+        font-size: 18px;
+        color: #007BFF;
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
     }
 
     .payment-button {
-        background-color: #007BFF; /* Blauwe achtergrond */
-        color: #fff; /* Witte tekst */
+        background-color: #007BFF;
+        color: #fff;
         padding: 10px 20px;
         border: none;
-        border-radius: 5px; /* Ronde hoeken */
+        border-radius: 5px;
         cursor: pointer;
         font-size: 16px;
-        transition: background-color 0.3s ease; /* Overgang toegevoegd */
-        position: absolute; /* Absoluut positioneren */
-        bottom: 20px; /* 20px vanaf de onderkant */
-        right: 20px; /* 20px vanaf de rechterkant */
+        transition: background-color 0.3s ease;
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
     }
 
     .payment-button:hover {
-        background-color: #0056b3; /* Donkerdere blauwe kleur bij hover */
+        background-color: #0056b3;
     }
 `;
 
 export class ShoppingCartComponent extends HTMLElement {
-    public connectedCallback(): void {
+    public constructor() {
+        super();
         this.attachShadow({ mode: "open" });
         this.render();
     }
@@ -98,20 +93,14 @@ export class ShoppingCartComponent extends HTMLElement {
                     <p class="total-price">Total: <span id="total-price">€0,00</span></p>
                     <button class="payment-button">Payment</button>
                 </div>
-                <button id="toggle-cart">Toggle Cart</button>
             `;
-            this.addEventListeners();
         }
     }
 
-    private addEventListeners(): void {
-        const toggleButton: Element | null | undefined = this.shadowRoot?.querySelector("#toggle-cart");
+    public openShoppingCart(): void {
         const shoppingCart: Element | null | undefined = this.shadowRoot?.querySelector(".shopping-cart");
-
-        if (toggleButton && shoppingCart) {
-            toggleButton.addEventListener("click", () => {
-                shoppingCart.classList.toggle("hidden");
-            });
+        if (shoppingCart) {
+            console.log("Shopping cart gevonden");
         }
     }
 }

@@ -4,6 +4,7 @@ import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/ProductComponent";
+import "@web/components/ShoppingCartComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html, css } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
@@ -135,6 +136,7 @@ export class IndexPageComponent extends HTMLElement {
                     <!-- <webshop-welcome></webshop-welcome> -->
                     </main>
                 <webshop-footer></webshop-footer>
+                
             </div>
         `;
 
