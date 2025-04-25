@@ -2,11 +2,14 @@ import { Request, Response } from "express";
 import { User } from "@shared/types";
 import { ProfileService } from "@api/services/ProfileService";
 import { IProfileService } from "@api/interfaces/IProfileServices";
+import { ISessionService } from "@api/interfaces/ISessionService";
+import { SessionService } from "@api/services/SessionService";
 /**
  * Controller to handle user profile operations.
  */
 export class UserController {
     private readonly _profileService: IProfileService;
+    private readonly _sessionService: ISessionService = new SessionService();
 
     // Constructor to initialize the ProfileService
     public constructor() {
@@ -28,11 +31,32 @@ export class UserController {
             }
 
             const user: User = await this._profileService.getUserProfile(userId);
-            res.status(200).json(user);
+            const sessionId: string | undefined = await this._sessionService.createSession(userId);
+
+            if (sessionId) {
+                res
+                    .cookie("session", sessionId)
+                    .status(200)
+                    .json({
+                        success: true,
+                        customerId: user.customerId,
+                        message: "User profile retrieved successfully.",
+                        user,
+                    });
+            }
+            else {
+                res.status(500).json({
+                    success: false,
+                    message: "Failed to create session.",
+                });
+            }
         }
         catch (error) {
             console.error("[UserController] Failed to fetch user:", error);
-            res.status(500).json({ error: "Internal server error while fetching user profile." });
+            res.status(500).json({
+                success: false,
+                message: "Internal server error while fetching user profile.",
+            });
         }
     }
 
