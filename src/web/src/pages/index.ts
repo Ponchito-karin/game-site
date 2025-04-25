@@ -3,9 +3,10 @@ import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
 import "@web/components/WelcomeComponent";
-import "@web/components/ProductComponent";
+import "@web/components/LoginComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html, css } from "@web/helpers/webComponents";
+
 import { WebshopEventService } from "@web/services/WebshopEventService";
 
 export class IndexPageComponent extends HTMLElement {
@@ -133,6 +134,7 @@ export class IndexPageComponent extends HTMLElement {
                     </div>
                     <webshop-slider></webshop-slider>
                     <!-- <webshop-welcome></webshop-welcome> -->
+                    <webshop-product></webshop-product>
                     </main>
                 <webshop-footer></webshop-footer>
             </div>
