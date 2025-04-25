@@ -24,8 +24,33 @@ export type SecretResponse = {
     userId: string;
 };
 
+/**
+ * Represents the data required for user registration.
+ */
+export type RegisterRequest = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    countryName: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: string;
+};
+
+/**
+ * Represents the response after a successful registration.
+ */
+export type RegisterResponse = {
+    success: boolean;
+    customerId?: number;
+    message?: string;
+    sessionId?: string;
+};
+
 export interface Product {
-    SKU: string;
+    sku: string;
     title: string;
     thumbnail: string;
     images: string[];
@@ -44,4 +69,12 @@ export interface Reviews {
     ReviewHtml: string;
     Recommended: boolean;
     Created: number;
+}
+
+
+export interface CartItem {
+    sku: string; // Unieke identifier voor het product
+    title: string; // Naam van het product
+    price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
+    images: string[]; // Een array van afbeeldings-URL's van het product
 }
