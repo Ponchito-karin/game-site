@@ -50,7 +50,7 @@ export type RegisterResponse = {
 };
 
 export interface Product {
-    SKU: string;
+    sku: string;
     title: string;
     thumbnail: string;
     images: string[];
