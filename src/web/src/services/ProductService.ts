@@ -2,11 +2,9 @@ import { Product } from "@shared/types";
 export class ProductService {
     private _productview?: HTMLElement;
 
-    public constructor(productview?: HTMLElement) {
+    public constructor(productview: HTMLElement) {
         this._productview = productview;
-        if (this._productview) {
-            void this.render();
-        }
+        void this.render();
     }
 
     public async render(): Promise<void> {
@@ -40,7 +38,7 @@ export class ProductService {
                 </div>            
             `;
 
-            this._productview.appendChild(productDiv);
+            this._productview?.appendChild(productDiv);
 
             const orderButton: HTMLButtonElement = productDiv.querySelector(".order-button") as HTMLButtonElement;
 
