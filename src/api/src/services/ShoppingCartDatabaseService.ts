@@ -7,6 +7,14 @@ interface CartItemDB {
     sku: string;
     title: string;
     price: number;
+    images: string;
+}
+
+interface CartItem {
+    sku: string;
+    title: string;
+    price: number;
+    images: string[]; // array van image-URLs
 }
 
 export class ShoppingCartDatabaseService {
@@ -64,23 +72,46 @@ export class ShoppingCartDatabaseService {
     }
 
     // Haal items op uit winkelwagentje
-    public async getCartItems(sessionId: string | undefined): Promise<CartItemDB[]> {
+    public async getCartItems(sessionId: string | undefined): Promise<CartItem[]> {
         const connection: PoolConnection = await this._db.openConnection();
 
         try {
-            // Typeer de query resultaten als CartItemDB[]
             const results: CartItemDB[] = await this._db.query<CartItemDB[]>(
                 connection,
                 "SELECT sku, title, price, images FROM cart WHERE session_id = ?",
                 sessionId
             );
 
-            // Map de resultaten naar CartItem, waarbij de images worden geparsed van string naar een array
             return results.map(item => ({
                 sku: item.sku,
                 title: item.title,
                 price: item.price,
+                images: (() => {
+                    try {
+                        return JSON.parse(item.images) as string[];
+                    }
+                    catch {
+                        console.warn(`Kon images niet parsen voor SKU ${item.sku}`, item.images);
+                        return [];
+                    }
+                })(),
             }));
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async removeItemFromCart(sessionId: string, sku: string): Promise<void> {
+        const connection: PoolConnection = await this._db.openConnection();
+
+        try {
+            await this._db.query(
+                connection,
+                "DELETE FROM cart WHERE session_id = ? AND sku = ?",
+                sessionId,
+                sku
+            );
         }
         finally {
             connection.release();

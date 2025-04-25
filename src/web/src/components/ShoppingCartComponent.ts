@@ -24,7 +24,7 @@ const styles: string = css`
 
     h1 {
         font-family: 'Arial', sans-serif;
-        font-size: 20px;
+        font-size: 40px;
         text-align: center;
         margin: 0 0 20px 0; /* ruimte onder de titel */
     }
@@ -76,6 +76,41 @@ const styles: string = css`
     background-color: #0056b3;
     transform: scale(1.05);
 }
+
+.cart-item {
+      display: flex;
+      align-items: center;
+      background-color: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      gap: 10px;
+  }
+
+  .cart-item img {
+      border-radius: 6px;
+      object-fit: cover;
+  }
+
+  .cart-item div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+  }
+
+  .cart-item h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+  }
+
+  .cart-item p {
+      margin: 2px 0;
+      font-size: 14px;
+      color: #666;
+  }
 `;
 
 export class ShoppingCartComponent extends HTMLElement {

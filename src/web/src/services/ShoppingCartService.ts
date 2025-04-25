@@ -3,12 +3,10 @@ import { CartItem } from "@shared/types";
 export class ShoppingCartService {
     private _cartComponentview: HTMLElement;
 
-    // De webcomponent (container) wordt hier doorgegeven
     public constructor(cartComponentview: HTMLElement) {
         this._cartComponentview = cartComponentview;
     }
 
-    // Haal de winkelwagenitems op van de server en render ze in de webcomponent
     public async renderCart(container: HTMLElement): Promise<void> {
         try {
             const response: Response = await fetch(`${VITE_API_URL}cart`, {
@@ -20,14 +18,16 @@ export class ShoppingCartService {
                 return;
             }
 
-            // Haal de items op
             const cartItems: CartItem[] = await response.json() as CartItem[];
-            console.log(cartItems); // Log de cartItems
+            console.log("Ontvangen winkelwagenitems:", cartItems);
 
-            // Render de items in de container
+            // Check of het echt een array is
+            if (!Array.isArray(cartItems)) {
+                console.error("Verwachte array van items maar kreeg:", cartItems);
+                return;
+            }
+
             this.fillCartItems(container, cartItems);
-
-            // Bereken de totaalprijs en werk dit bij
             this.updateTotal(cartItems);
         }
         catch (error) {
@@ -35,33 +35,62 @@ export class ShoppingCartService {
         }
     }
 
-    // Vul de items in de container
     private fillCartItems(container: HTMLElement, cartItems: CartItem[]): void {
-        // Maak de container leeg voordat we nieuwe items renderen
         container.innerHTML = "";
 
         cartItems.forEach(item => {
+            const imageUrl: string = Array.isArray(item.images) && item.images.length > 0
+                ? item.images[0]
+                : "https://via.placeholder.com/50"; // fallback image
+
+            console.log("Afbeelding URL:", imageUrl); // Log de
             const li: HTMLElement = document.createElement("li");
             li.innerHTML = `
                 <div class="cart-item">
-                    <img src="${item.images[0]}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
+                    <img src="${imageUrl}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
                     <div>
                         <h3>${item.title}</h3>
                         <p>Prijs: €${item.price}</p>
-                        <p>SKU: ${item.sku}</p>
+                        <button class="remove-button" data-sku="${item.sku}">Verwijder</button>
                     </div>
                 </div>
             `;
+
+            // Voeg event listener toe aan de verwijderknop
+            const removeButton: Element = li.querySelector(".remove-button")!;
+            removeButton.addEventListener("click", async () => {
+                // Verwijder het item uit de winkelwagen
+                await this.removeItem(item.sku);
+                // Herlaad de winkelwagen na verwijderen
+                await this.renderCart(container);
+            });
+
             container.appendChild(li);
         });
     }
 
-    // Werk de totaalprijs bij
     private updateTotal(cartItems: CartItem[]): void {
         const total: number = cartItems.reduce((sum, item) => sum + parseFloat(item.price), 0);
         const totalEl: Element | null | undefined = this._cartComponentview.shadowRoot?.querySelector("#total-price");
         if (totalEl) {
             totalEl.textContent = `€${total.toFixed(2)}`;
+        }
+    }
+
+    // Verwijder item uit de winkelwagen
+    public async removeItem(sku: string): Promise<void> {
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}cart/${sku}`, {
+                method: "DELETE",
+                credentials: "include",
+            });
+
+            if (!response.ok) {
+                console.error("Verwijderen mislukt:", response.status, response.statusText);
+            }
+        }
+        catch (error) {
+            console.error("Netwerkfout bij verwijderen:", error);
         }
     }
 }
