@@ -3,11 +3,22 @@ import { html, css } from "@web/helpers/webComponents";
 export class NavigationComponent extends HTMLElement {
     private navElement: HTMLElement | null = null;
     private toggleButton: HTMLButtonElement | null = null;
+    private _hasSession: boolean = false;
 
     public connectedCallback(): void {
+        // Check session status before rendering
+        this._checkSessionStatus();
+
         this.attachShadow({ mode: "open" });
         this.render();
         this.setupEventListeners(); // Setup event listeners after rendering
+    }
+
+    private _checkSessionStatus(): void {
+        // Check if the 'session' cookie exists
+        const cookies: string[] = document.cookie.split(";");
+        this._hasSession = cookies.some(cookie => cookie.trim().startsWith("session="));
+        console.log("Session status checked:", this._hasSession);
     }
 
     private render(): void {
@@ -251,11 +262,32 @@ export class NavigationComponent extends HTMLElement {
                         <li><a href="/example.html">Example</a></li>
                         <li><a href="/product-page.html">Games</a></li>
                     </ul>
-                    <div class="auth-buttons-mobile">
-                        <button>Login</button>
-                        <button>Sign Up</button>
-                    </div>
+                    ${this._hasSession
+? ""
+: `
+                      <div class="auth-buttons-mobile">
+                          <a href="/login.html"><button>Login</button></a>
+                          <a href="/register.html"><button>Sign Up</button></a>
+                      </div>
+                    `}
                 </nav>
+                ${this._hasSession
+? `
+                  <div class="auth-buttons-desktop">
+                      <a href="/cart" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                      </a>
+                  </div>
+                `
+: `
+                  <div class="auth-buttons-desktop">
+                      <a href="/login.html"><button>Login</button></a>
+                      <a href="/register.html"><button>Sign Up</button></a>
+                      <a href="/cart" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                      </a>
+                  </div>
+                `}
                 <div class="auth-buttons-desktop">
                     <button>Login</button>
                     <button>Sign Up</button>
