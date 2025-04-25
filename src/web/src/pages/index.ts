@@ -135,6 +135,7 @@ export class IndexPageComponent extends HTMLElement {
                     <webshop-slider></webshop-slider>
                     <!-- <webshop-welcome></webshop-welcome> -->
                     <webshop-product></webshop-product>
+                    <webshop-product></webshop-product>
                     </main>
                 <webshop-footer></webshop-footer>
             </div>
