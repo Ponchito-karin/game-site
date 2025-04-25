@@ -50,7 +50,7 @@ export type RegisterResponse = {
 };
 
 export interface Product {
-    SKU: string;
+    sku: string;
     title: string;
     thumbnail: string;
     images: string[];
@@ -71,3 +71,10 @@ export interface Reviews {
     Created: number;
 }
 
+
+export interface CartItem {
+    sku: string; // Unieke identifier voor het product
+    title: string; // Naam van het product
+    price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
+    images: string[]; // Een array van afbeeldings-URL's van het product
+}

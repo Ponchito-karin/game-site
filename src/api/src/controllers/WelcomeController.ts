@@ -24,6 +24,8 @@ export class WelcomeController {
             .json({
                 sessionId: sessionId,
             });
+
+        console.log("Nieuwe sessie gegenereerd:", sessionId);
     }
 
     public async deleteSession(req: Request, res: Response): Promise<void> {
