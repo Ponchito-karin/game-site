@@ -29,22 +29,51 @@ export class ProductService {
             const shortDescriptionProduct: string = this.shortDescriptionProduct(product.description_html, 2);
             const productDiv: HTMLElement = document.createElement("div");
             productDiv.classList.add("product-container");
+
             productDiv.innerHTML = `
-                <h2>${product.title}</h2>
-                <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
-                <p>${shortDescriptionProduct}</p>
-                <div class="price-button">
-                    <span class="price">€${product.price}</span>
-                    <button class="order-button">Bestellen</button>
-                 </div>
+               <h2>${product.title}</h2>
+               <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
+               <p>${shortDescriptionProduct}</p>
+               <div class="price-button">
+                   <span class="price">€${product.price}</span>
+                   <button class="order-button" data-sku="${product.sku}">Bestellen</button>
+                </div>            
             `;
-            container.appendChild(productDiv);
+
+            this._productview.appendChild(productDiv);
 
             const orderButton: HTMLButtonElement = productDiv.querySelector(".order-button") as HTMLButtonElement;
-            orderButton.addEventListener("click", () => {
-                // Handle order logic or navigation
-                console.log(`Order button clicked for product: ${product.title}`);
-                window.location.href = "/example.html";
+
+            orderButton.addEventListener("click", async event => {
+                const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+                const productSku: string | null = button.getAttribute("data-sku");
+
+                if (productSku) {
+                    console.log("Product sku:", productSku);
+
+                    // Verstuur naar backend:
+                    try {
+                        console.log("Verstuur naar backend:", productSku);
+                        const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({ sku: productSku }),
+                        });
+
+                        if (!response.ok) {
+                            console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
+                        }
+                        else {
+                            console.log("Product succesvol toegevoegd aan winkelwagen");
+                        }
+                    }
+                    catch (error) {
+                        console.error("Netwerkfout bij toevoegen aan winkelwagen:", error);
+                    }
+                }
             });
         });
     }

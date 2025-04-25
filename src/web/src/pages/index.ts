@@ -138,6 +138,7 @@ export class IndexPageComponent extends HTMLElement {
                     <webshop-product></webshop-product>
                     </main>
                 <webshop-footer></webshop-footer>
+                
             </div>
         `;
 
