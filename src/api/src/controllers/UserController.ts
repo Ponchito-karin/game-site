@@ -4,6 +4,7 @@ import { ProfileService } from "@api/services/ProfileService";
 import { IProfileService } from "@api/interfaces/IProfileServices";
 import { ISessionService } from "@api/interfaces/ISessionService";
 import { SessionService } from "@api/services/SessionService";
+
 /**
  * Controller to handle user profile operations.
  */
@@ -23,33 +24,30 @@ export class UserController {
      */
     public async getUserById(req: Request, res: Response): Promise<void> {
         try {
-            const userId: number | undefined = req.userId;
+            const sessionId: string | undefined = req.cookies.session || req.headers["session-id"];
 
-            if (typeof userId !== "number") {
-                res.status(401).json({ error: "Unauthorized: User not authenticated." });
+            if (!sessionId) {
+                res.status(401).json({ error: "Unauthorized: No session found." });
                 return;
             }
 
-            const user: User = await this._profileService.getUserProfile(userId);
-            const sessionId: string | undefined = await this._sessionService.createSession(userId);
+            // Call getUserIdBySession to get the userId based on the sessionId
+            const userId: number | undefined = await this._sessionService.getUserIdBySession(sessionId);
 
-            if (sessionId) {
-                res
-                    .cookie("session", sessionId)
-                    .status(200)
-                    .json({
-                        success: true,
-                        customerId: user.customerId,
-                        message: "User profile retrieved successfully.",
-                        user,
-                    });
+            if (typeof userId !== "number") {
+                res.status(401).json({ error: "Unauthorized: Invalid session." });
+                return;
             }
-            else {
-                res.status(500).json({
-                    success: false,
-                    message: "Failed to create session.",
-                });
-            }
+
+            // Fetch user profile using userId
+            const user: User = await this._profileService.getUserProfile(userId);
+
+            res.status(200).json({
+                success: true,
+                customerId: user.customerId,
+                message: "User profile retrieved successfully.",
+                user,
+            });
         }
         catch (error) {
             console.error("[UserController] Failed to fetch user:", error);
@@ -79,7 +77,7 @@ export class UserController {
         }
         catch (error) {
             console.error("Error updating user:", error);
-            res.status(500).json({ error: "Fail to update user" });
+            res.status(500).json({ error: "Failed to update user" });
         }
     }
 }
