@@ -59,7 +59,8 @@ export class SliderComponent extends HTMLElement {
             return;
         }
 
-        const productService: ProductService = new ProductService();
+        const productViewElement: HTMLElement = document.createElement("div");
+        const productService: ProductService = new ProductService(productViewElement);
         const allProducts: Product[] | undefined = await productService.fetchProducts();
 
         if (!allProducts || allProducts.length === 0) {
