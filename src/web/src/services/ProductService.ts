@@ -32,16 +32,6 @@ export class ProductService {
     }
 
     public async renderProductList(): Promise<void> {
-        const sessionCheck: Response = await fetch(`${VITE_API_URL}session`, {
-            credentials: "include",
-        });
-
-        if (!sessionCheck.ok) {
-            console.warn("Geen sessie → producten worden niet opgehaald");
-            this._productview.innerHTML = "<p>Log in om producten te bekijken.</p>";
-            return;
-        }
-
         const response: Response = await fetch(`${VITE_API_URL}products`, {
             credentials: "include",
         });
