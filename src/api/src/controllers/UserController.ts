@@ -18,13 +18,54 @@ export class UserController {
     }
 
     /**
+     * Retrieve session information based on session ID.
+     */
+    public async getSession(req: Request, res: Response): Promise<void> {
+        try {
+            const cookieSessionId: string | undefined = typeof req.cookies.session === "string" ? req.cookies.session : undefined;
+            const headerSessionId: string | undefined = typeof req.headers["session-id"] === "string" ? req.headers["session-id"] : undefined;
+            const sessionId: string | undefined = cookieSessionId || headerSessionId;
+
+            if (!sessionId) {
+                res.status(401).json({ error: "Unauthorized: No session found." });
+                return;
+            }
+
+            const userId: number | undefined = await this._sessionService.getUserIdBySession(sessionId);
+
+            if (typeof userId !== "number") {
+                res.status(401).json({ error: "Unauthorized: Invalid session." });
+                return;
+            }
+
+            res.status(200).json({
+                success: true,
+                message: "Session retrieved successfully.",
+                session: {
+                    sessionId,
+                    userId,
+                },
+            });
+        }
+        catch (error) {
+            console.error("[UserController] Failed to fetch session:", error);
+            res.status(500).json({
+                success: false,
+                message: "Internal server error while fetching session.",
+            });
+        }
+    }
+
+    /**
      * Get the user by ID
      * @param req - The request object containing the userId in session.
      * @param res - The response object to send the user data.
      */
     public async getUserById(req: Request, res: Response): Promise<void> {
         try {
-            const sessionId: string | undefined = req.cookies.session || req.headers["session-id"];
+            const cookieSessionId: string | undefined = typeof req.cookies.session === "string" ? req.cookies.session : undefined;
+            const headerSessionId: string | undefined = typeof req.headers["session-id"] === "string" ? req.headers["session-id"] : undefined;
+            const sessionId: string | undefined = cookieSessionId || headerSessionId;
 
             if (!sessionId) {
                 res.status(401).json({ error: "Unauthorized: No session found." });
@@ -60,12 +101,24 @@ export class UserController {
 
     public async updateUser(req: Request, res: Response): Promise<void> {
         try {
-            const userId: number | undefined = req.userId;
+            const cookieSessionId: string | undefined = typeof req.cookies.session === "string" ? req.cookies.session : undefined;
+            const headerSessionId: string | undefined = typeof req.headers["session-id"] === "string" ? req.headers["session-id"] : undefined;
+            const sessionId: string | undefined = cookieSessionId || headerSessionId;
 
-            if (!userId) {
-                res.status(401).json({ error: "User not found in session" });
+            if (!sessionId) {
+                res.status(401).json({ error: "Unauthorized: No session found." });
                 return;
             }
+
+            const userId: number | undefined = await this._sessionService.getUserIdBySession(sessionId);
+
+            if (typeof userId !== "number") {
+                res.status(401).json({ error: "Unauthorized: Invalid session." });
+                return;
+            }
+
+            // Set the userId on the req object
+            req.userId = userId;
 
             const updateData: User = {
                 ...req.body,
