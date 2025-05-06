@@ -78,3 +78,10 @@ export type User = {
     email: string;
     countryName: string;
 };
+
+export type UpdateUserBody = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    countryName: string;
+};
