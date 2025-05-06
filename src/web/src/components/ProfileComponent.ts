@@ -1,23 +1,39 @@
 import { html, css } from "@web/helpers/webComponents";
 import { UserService } from "@web/services/UserService";
 
+/**
+ * CSS styles applied to the profile component.
+ * Provides layout, typography, and form styling for a user profile page.
+ */
 const styles: string = css`
 h1 {
     text-align: center;
     color: #373E98;
 }
 
+
+.main-content {
+    flex-grow: 1; 
+    padding: 0 2rem 2rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
 .profile-container {
     background-color: #f5f5f5;
-    padding: 2rem;
+    padding: 2.5rem;
     margin: 2rem auto;
     display: flex;
+    min-height: 56vh;
     flex-direction: column;
     align-items: flex-start;
     border-radius: 1rem;
-    width: 400px;
+    width: 450px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     font-family: Arial, sans-serif;
+    box-sizing: border-box;
 }
 
 .profile-container h2 {
@@ -74,15 +90,29 @@ button {
 button:hover {
     background-color: #2c317a;
 }
+
 `;
 
+/**
+ * Custom Web Component that renders the user profile page.
+ * This component is responsible for mounting the profile UI
+ * and instantiating the UserService to manage user data operations.
+ */
 export class ProfileComponent extends HTMLElement {
+    /**
+     * Lifecycle method invoked when the component is attached to the DOM.
+     * Initializes the shadow DOM and renders the component layout.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
         this.render();
     }
 
+    /**
+     * Renders the profile component layout including styles and container element.
+     * Delegates user profile logic to the UserService, passing the container as target.
+     */
     public render(): void {
         if (!this.shadowRoot) {
             return;
@@ -105,4 +135,5 @@ export class ProfileComponent extends HTMLElement {
     }
 }
 
+// Define the custom element for the browser
 window.customElements.define("webshop-profile", ProfileComponent);
