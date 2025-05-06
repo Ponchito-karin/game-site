@@ -1,24 +1,33 @@
 import { Request, Response } from "express";
-import { User } from "@shared/types";
+import { UpdateUserBody, User } from "@shared/types";
 import { ProfileService } from "@api/services/ProfileService";
 import { IProfileService } from "@api/interfaces/IProfileServices";
 import { ISessionService } from "@api/interfaces/ISessionService";
 import { SessionService } from "@api/services/SessionService";
+import { DatabaseService } from "@api/services/DatabaseService";
 
 /**
- * Controller to handle user profile operations.
+ * Controller responsible for handling user-related operations,
+ * such as getting session data, fetching user profiles, and updating user data.
  */
 export class UserController {
     private readonly _profileService: IProfileService;
     private readonly _sessionService: ISessionService = new SessionService();
 
-    // Constructor to initialize the ProfileService
+    /**
+     * Starts a new instance of the UserController class.
+     * Instantiates the profile service with a database dependency.
+     */
     public constructor() {
-        this._profileService = new ProfileService();
+        this._profileService = new ProfileService(new DatabaseService());
     }
 
     /**
-     * Retrieve session information based on session ID.
+     * Handles retrieval of session information based on either a cookie or request header.
+     * Responds with the session ID and corresponding user ID if available.
+     *
+     * @param req - Express Request object, containing cookies or headers.
+     * @param res - Express Response object to return session data or an error.
      */
     public async getSession(req: Request, res: Response): Promise<void> {
         try {
@@ -57,9 +66,11 @@ export class UserController {
     }
 
     /**
-     * Get the user by ID
-     * @param req - The request object containing the userId in session.
-     * @param res - The response object to send the user data.
+     * Retrieves a user profile based on a valid session.
+     * Validates the session and fetches user data from the profile service.
+     *
+     * @param req - Express Request object with a valid session.
+     * @param res - Express Response object to return user data or error.
      */
     public async getUserById(req: Request, res: Response): Promise<void> {
         try {
@@ -72,7 +83,6 @@ export class UserController {
                 return;
             }
 
-            // Call getUserIdBySession to get the userId based on the sessionId
             const userId: number | undefined = await this._sessionService.getUserIdBySession(sessionId);
 
             if (typeof userId !== "number") {
@@ -80,7 +90,6 @@ export class UserController {
                 return;
             }
 
-            // Fetch user profile using userId
             const user: User = await this._profileService.getUserProfile(userId);
 
             res.status(200).json({
@@ -99,8 +108,17 @@ export class UserController {
         }
     }
 
+    /**
+     * Updates user profile data based on input from the request body.
+     * Requires a valid session and validates all required fields before updating.
+     *
+     * @param req - Express Request object containing the new user data and session info.
+     * @param res - Express Response object to confirm success or return an error.
+     */
     public async updateUser(req: Request, res: Response): Promise<void> {
         try {
+            console.log("Request body:", req.body);
+            console.log("Profile service instance:", this._profileService);
             const cookieSessionId: string | undefined = typeof req.cookies.session === "string" ? req.cookies.session : undefined;
             const headerSessionId: string | undefined = typeof req.headers["session-id"] === "string" ? req.headers["session-id"] : undefined;
             const sessionId: string | undefined = cookieSessionId || headerSessionId;
@@ -117,20 +135,32 @@ export class UserController {
                 return;
             }
 
-            // Set the userId on the req object
-            req.userId = userId;
+            const { firstName, lastName, email, countryName }: UpdateUserBody = req.body as UpdateUserBody;
+
+            if (!firstName || !lastName || !email || !countryName) {
+                res.status(400).json({ error: "Missing required fields." });
+                return;
+            }
 
             const updateData: User = {
-                ...req.body,
                 customerId: userId,
-            } as User;
+                firstName: String(firstName),
+                lastName: String(lastName),
+                email: String(email),
+                countryName: String(countryName),
+            };
 
             await this._profileService.updateUserProfile(updateData);
-            res.status(200).json({ message: "User profile updated successfully." });
+
+            res.status(200).json({ message: "Profile updated successfully.", user: updateData });
         }
-        catch (error) {
-            console.error("Error updating user:", error);
-            res.status(500).json({ error: "Failed to update user" });
+        catch (error: unknown) {
+            console.error("Error updating user profile:", error);
+            if (error instanceof Error) {
+                console.error("Error message: ", error.message);
+                console.error("Error stack: ", error.stack);
+            }
+            res.status(500).json({ error: "Internal Server Error while updating profile." });
         }
     }
 }

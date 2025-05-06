@@ -9,6 +9,11 @@ import { ResultSetHeader } from "mysql2/promise";
  */
 export class ProfileService implements IProfileService {
     private _databaseService = new DatabaseService();
+
+    public constructor(databaseService: DatabaseService) {
+        this._databaseService = databaseService;
+    }
+
     /**
      * Get the user profile by userId
      * @param userId - The ID of the user whose profile is to be retrieved.
@@ -34,7 +39,7 @@ export class ProfileService implements IProfileService {
     }
 
     public async updateUserProfile(updateData: User): Promise<void> {
-        const { customerId, firstName, lastName, email, countryName } = updateData;
+        const { firstName, lastName, email, countryName, customerId } = updateData;
         const connection: PoolConnection = await this._databaseService.openConnection();
         try {
             const updateQuery: string = `
@@ -43,11 +48,12 @@ export class ProfileService implements IProfileService {
                 WHERE customerId = ?
             `;
 
-            const [result]: [ResultSetHeader] = await this._databaseService.query(
+            const result: ResultSetHeader = await this._databaseService.query<ResultSetHeader>(
                 connection,
                 updateQuery,
-                [firstName, lastName, email, countryName, customerId]
+                firstName, lastName, email, countryName, customerId
             );
+            console.log("Database update result:", result);
 
             if (result.affectedRows === 0) {
                 throw new Error (`User with Id: ${customerId} not found`);

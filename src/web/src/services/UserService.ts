@@ -1,9 +1,19 @@
 import { User } from "@shared/types";
 import { IProfileService } from "@web/interfaces/IProfileService";
 
+/**
+ * Service responsible for managing user profile operations on the client side.
+ *
+ * Implements methods to load, render, and update the user's profile.
+ */
 export class UserService implements IProfileService {
     private _profileView: HTMLElement;
 
+    /**
+     * Constructs the UserService and immediately attempts to load the user profile.
+     *
+     * @param profileView - The DOM element where the profile should be rendered.
+     */
     public constructor(profileView: HTMLElement) {
         this._profileView = profileView;
         this.loadProfile().catch((_error: unknown) => {
@@ -11,6 +21,14 @@ export class UserService implements IProfileService {
         });
     }
 
+    /**
+     * Fetches the user's session and profile data from the backend.
+     *
+     * If the session is missing or the profile request fails, it updates the DOM accordingly.
+     * On success, it renders the profile in the view.
+     *
+     * @returns A promise that resolves with the loaded user data.
+     */
     public async loadProfile(): Promise<User> {
         const sessionCheck: Response = await fetch(`${VITE_API_URL}session`, {
             headers: { "Content-Type": "application/json" },
@@ -30,6 +48,7 @@ export class UserService implements IProfileService {
             console.error("Error trying to retrieve user's information:", response.status, response.statusText);
             this._profileView.innerHTML = "<p>Error trying to retrieve user's information.</p>";
         }
+
         const responseData: { user: User } = await response.json() as { user: User };
         const user: User = responseData.user;
 
@@ -37,6 +56,11 @@ export class UserService implements IProfileService {
         return user;
     }
 
+    /**
+     * Renders the user profile details and an editable form in the provided view container.
+     *
+     * @param user - The user data to display.
+     */
     public renderUserProfile(user: User): void {
         this._profileView.innerHTML = `
             <div id="userProfileDisplay">
@@ -79,6 +103,14 @@ export class UserService implements IProfileService {
         form.addEventListener("submit", this.handleUpdateUser.bind(this));
     }
 
+    /**
+     * Handles the submission of the profile update form.
+     *
+     * Sends a PUT request to the backend to update the user's profile,
+     * and re-renders the view with the updated data upon success.
+     *
+     * @param event - The form submission event.
+     */
     public async handleUpdateUser(event: Event): Promise<void> {
         event.preventDefault();
 
@@ -113,8 +145,10 @@ export class UserService implements IProfileService {
                 return;
             }
 
-            const user: User = await response.json() as User;
+            const responseData: { user: User } = await response.json() as { user: User };
+            const user: User = responseData.user;
             this.renderUserProfile(user);
+            console.log("Updated user data:", updatedUser);
         }
         catch (error: unknown) {
             if (error instanceof Error) {
