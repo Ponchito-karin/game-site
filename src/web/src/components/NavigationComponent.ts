@@ -107,6 +107,28 @@ export class NavigationComponent extends HTMLElement {
             display: block;
         }
 
+        .profile-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #191A23;
+        padding: 0.5rem;
+        transition: color 0.3s ease;
+        }
+
+        .profile-icon:hover {
+            color: #373E98;
+        }
+
+        .profile-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke-width: 2; 
+            margin: 0 auto;
+        }
+
 
         .header-nav {
           display: none;
@@ -248,6 +270,13 @@ export class NavigationComponent extends HTMLElement {
                         <img src="../assets/css/images/logo.png" alt="Webshop Logo" class="logo">
                     </div>
                     <div class="header-right-icons">
+                    <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" 
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M16 3.13a4 4 0 1 1-8 0
+                            4 4 0 0 1 8 0z" />
+                        </svg>
+                    </a>
                          <a href="/cart" class="cart-icon cart-icon-mobile" aria-label="Shopping Cart">
                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                         </a>
@@ -259,7 +288,6 @@ export class NavigationComponent extends HTMLElement {
                 <nav class="header-nav">
                     <ul>
                         <li><a href="/index.html">Home</a></li>
-                        <li><a href="/profile.html">Profile</a></li>
                         <li><a href="/product-page.html">Games</a></li>
                     </ul>
                     ${this._hasSession
@@ -274,6 +302,13 @@ export class NavigationComponent extends HTMLElement {
                 ${this._hasSession
 ? `
                   <div class="auth-buttons-desktop">
+                      <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" 
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+            <path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M16 3.13a4 4 0 1 1-8 0
+            4 4 0 0 1 8 0z" />
+        </svg>
+    </a>
                       <a href="/cart" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                       </a>
