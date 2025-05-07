@@ -7,24 +7,6 @@ export type SessionResponse = {
 };
 
 /**
- * Represents a welcome message
- */
-export type WelcomeResponse = {
-    /** Contents of the welcome message */
-    message: string;
-};
-
-/**
- * Represents a secret message
- */
-export type SecretResponse = {
-    /** ID of the session */
-    sessionId: string;
-    /** ID of the user */
-    userId: string;
-};
-
-/**
  * Represents the data required for user registration.
  */
 export type RegisterRequest = {
