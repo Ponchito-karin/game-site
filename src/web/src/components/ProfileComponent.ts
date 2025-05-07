@@ -8,89 +8,84 @@ import { UserService } from "@web/services/UserService";
 const styles: string = css`
 h1 {
     text-align: center;
-    color: #373E98;
-}
-
-
-.main-content {
-    flex-grow: 1; 
-    padding: 0 2rem 2rem 2rem;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    color: #ECAE20;
+    font-size: 2rem;
+    margin-bottom: 2rem;
 }
 
 .profile-container {
-    background-color: #f5f5f5;
-    padding: 2.5rem;
+    background-color: #373E98;
+    border: 4px solid #ECAE20;
+    padding: 2rem 2.5rem;
+    color: white;
     margin: 2rem auto;
     display: flex;
-    min-height: 56vh;
     flex-direction: column;
-    align-items: flex-start;
+    min-height: 56vh;
+    gap: 2rem;
     border-radius: 1rem;
-    width: 450px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    font-family: Arial, sans-serif;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     box-sizing: border-box;
 }
 
-.profile-container h2 {
-    color: #373E98;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+#userProfileDisplay p,
+.profile-field {
+    margin: 0.5rem 0;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.25rem;
+}
+
+#userProfileDisplay strong,
+.profile-field label {
+    flex: 1;
+    font-weight: bold;
+    color: white;
+    text-align: left;
+    font-size: 1.05rem;
+}
+
+#userProfileDisplay p span,
+.profile-field input {
+    flex: 2;
+    text-align: right;
+    font-size: 1.05rem;
+    color: white;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    font-weight: 500;
 }
 
 #updateUserForm {
     display: flex;
     flex-direction: column;
-    align-items: center;
-}
-
-.profile-field {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    margin-bottom: 1rem;
-}
-
-.profile-field p {
-    margin-top: 0.5rem;
-    color: #555;
-}
-
-.profile-field label {
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 0.25rem;
-}
-
-.profile-field input {
-    width: 100%;
-    padding: 0.5rem;
-    border-radius: 0.25rem;
-    border: 1px solid #ccc;
-    font-size: 1rem;
+    gap: 1rem;
 }
 
 button {
-    background-color: #373E98;
-    color: white;
+    align-self: center;
+    background-color: #ECAE20;
+    color: #191A23;
     border: none;
     padding: 0.75rem 1.5rem;
     border-radius: 0.5rem;
-    cursor: pointer;
     font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
     transition: background-color 0.3s ease;
     margin-top: 1rem;
 }
 
 button:hover {
-    background-color: #2c317a;
+    background-color: #b07d05;
 }
-
 `;
 
 /**
@@ -121,7 +116,7 @@ export class ProfileComponent extends HTMLElement {
         const element: HTMLElement = html`
         <div>
             <style>${styles}</style>
-            <h1>My profile</h1>
+            <h1>Profile</h1>
             <div id="profileContainer" class="profile-container">
             </div>
         </div>

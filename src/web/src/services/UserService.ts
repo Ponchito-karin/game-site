@@ -62,34 +62,34 @@ export class UserService implements IProfileService {
      * @param user - The user data to display.
      */
     public renderUserProfile(user: User): void {
-        this._profileView.innerHTML = `
-            <div id="userProfileDisplay">
-                <p><strong>First Name:</strong> ${user.firstName}</p>
-                <p><strong>Last Name:</strong> ${user.lastName}</p>
-                <p><strong>Email:</strong> ${user.email}</p>
-                <p><strong>Country:</strong> ${user.countryName}</p>
-                <button id="editProfileBtn">Edit</button>
-            </div>
-            <form id="updateUserForm" style="display: none;">
-                <div class="profile-field">
-                    <label for="firstName">First Name:</label>
-                    <input type="text" id="firstName" name="firstName" value="${user.firstName}" />
-                </div>
-                <div class="profile-field">
-                    <label for="lastName">Last Name:</label>
-                    <input type="text" id="lastName" name="lastName" value="${user.lastName}" />
-                </div>
-                <div class="profile-field">
-                    <label for="email">E-mailadres:</label>
-                    <input type="email" id="email" name="email" value="${user.email}" />
-                </div>
-                <div class="profile-field">
-                    <label for="country">Country:</label>
-                    <input type="text" id="country" name="country" value="${user.countryName}" />
-                </div>
-                <button type="submit">Save</button>
-            </form>
-        `;
+        this._profileView.innerHTML = ` 
+    <div id="userProfileDisplay">
+        <p><strong>First Name:</strong> <span>${user.firstName}</span></p>
+        <p><strong>Last Name:</strong> <span>${user.lastName}</span></p>
+        <p><strong>E-mailadres:</strong> <span>${user.email}</span></p>
+        <p><strong>Country:</strong> <span>${user.countryName}</span></p>
+        <button id="editProfileBtn">Edit</button>
+    </div>
+    <form id="updateUserForm" style="display: none;">
+        <div class="profile-field">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" value="${user.firstName}" />
+        </div>
+        <div class="profile-field">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" value="${user.lastName}" />
+        </div>
+        <div class="profile-field">
+            <label for="email">E-mailadres:</label>
+            <input type="email" id="email" name="email" value="${user.email}" />
+        </div>
+        <div class="profile-field">
+            <label for="country">Country:</label>
+            <input type="text" id="country" name="country" value="${user.countryName}" />
+        </div>
+        <button type="submit">Save</button>
+    </form>
+`;
 
         const editButton: HTMLButtonElement = this._profileView.querySelector("#editProfileBtn") as HTMLButtonElement;
         const form: HTMLFormElement = this._profileView.querySelector("#updateUserForm") as HTMLFormElement;
