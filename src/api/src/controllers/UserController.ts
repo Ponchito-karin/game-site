@@ -18,8 +18,12 @@ export class UserController {
      * Starts a new instance of the UserController class.
      * Instantiates the profile service with a database dependency.
      */
-    public constructor() {
-        this._profileService = new ProfileService(new DatabaseService());
+    public constructor(
+        sessionService: ISessionService = new SessionService(),
+        profileService: IProfileService = new ProfileService(new DatabaseService())
+    ) {
+        this._sessionService = sessionService;
+        this._profileService = profileService;
     }
 
     /**
@@ -155,11 +159,9 @@ export class UserController {
             res.status(200).json({ message: "Profile updated successfully.", user: updateData });
         }
         catch (error: unknown) {
-            console.error("Error updating user profile:", error);
-            if (error instanceof Error) {
-                console.error("Error message: ", error.message);
-                console.error("Error stack: ", error.stack);
-            }
+            const err: Error = error instanceof Error ? error : new Error("Unknown error");
+
+            console.error("Failed to update user profile:", err.message, err.stack);
             res.status(500).json({ error: "Internal Server Error while updating profile." });
         }
     }
