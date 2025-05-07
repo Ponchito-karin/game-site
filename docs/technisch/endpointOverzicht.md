@@ -208,9 +208,7 @@ Bij interne serverfout (HTTP Status Code: 500 Internal Server Error) Er is een o
 
 {
 
-  "success": false,
-
-  "message": "Internal server error while updating profile."
+  "Error": "*Internal server error while updating profile.*"
 
 }
 
