@@ -7,24 +7,6 @@ export type SessionResponse = {
 };
 
 /**
- * Represents a welcome message
- */
-export type WelcomeResponse = {
-    /** Contents of the welcome message */
-    message: string;
-};
-
-/**
- * Represents a secret message
- */
-export type SecretResponse = {
-    /** ID of the session */
-    sessionId: string;
-    /** ID of the user */
-    userId: string;
-};
-
-/**
  * Represents the data required for user registration.
  */
 export type RegisterRequest = {
@@ -71,6 +53,20 @@ export interface Reviews {
     Created: number;
 }
 
+export type User = {
+    customerId: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+    countryName: string;
+};
+
+export type UpdateUserBody = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    countryName: string;
+};
 
 export interface CartItem {
     sku: string; // Unieke identifier voor het product

@@ -2,23 +2,12 @@ import "@web/components/SliderComponent";
 import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
-import "@web/components/WelcomeComponent";
 import "@web/components/LoginComponent";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html, css } from "@web/helpers/webComponents";
 
-import { WebshopEventService } from "@web/services/WebshopEventService";
-
 export class IndexPageComponent extends HTMLElement {
-    private _webshopEventService: WebshopEventService = new WebshopEventService();
-
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
-        // NOTE: This is just an example event, remove it!
-        this._webshopEventService.addEventListener<string>(WebshopEvent.Welcome, message => {
-            console.log(`Welcome event triggered: ${message}`);
-        });
 
         this.render();
     }

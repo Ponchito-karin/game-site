@@ -1,51 +1,83 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import { createMockDatabaseService } from "./__helpers__/databaseService.helpers";
+const { query } = createMockDatabaseService();
+import { app } from "@api/index";
 import { createTestApp, TestApp, TestResponse } from "./__helpers__/express.helpers";
 
-import { app } from "@api/index";
-import { SessionService } from "@api/services/SessionService";
-import { WelcomeResponse } from "@shared/types";
+// Mock session service
+vi.mock("@services/session.service", () => {
+    return {
+        getUserIdBySession: vi.fn().mockResolvedValue(1),
+    };
+});
 
 beforeEach(() => {
-    // Clear and reset all mocks
     vi.clearAllMocks();
     vi.resetAllMocks();
 });
 
-describe("Routes", () => {
-    test("/welcome returns default text", async () => {
-        // Arrange
+describe("User Routes", () => {
+    test("PUT /user should update user profile successfully", async () => {
         const testApp: TestApp = createTestApp(app);
+        const mockUserData: {
+            customerId: number;
+            firstName: string;
+            lastName: string;
+            email: string;
+            countryName: string;
+        } = {
+            customerId: 1,
+            firstName: "Jane",
+            lastName: "Doe",
+            email: "jane.doe@example.com",
+            countryName: "Netherlands",
+        };
 
-        // Act
+        console.log("Test 1 - Mock user data:", mockUserData);
+
+        query.mockResolvedValue([{ affectedRows: 1 }]);
+
         const response: TestResponse = await testApp
-            .get("/welcome")
-            .send();
+            .put("/user")
+            .send(mockUserData)
+            .set("session-id", "valid-session-id");
 
-        // Assert
+        console.log("Test 1 - Response status:", response.status);
+        console.log("Test 1 - Response body:", response.body);
+
         expect(response.status).toBe(200);
-
-        const responseJson: WelcomeResponse = response.body as WelcomeResponse;
-        expect(responseJson.message).toBe("Hello world!");
+        expect(response.body).toEqual({ message: "User updated successfully", user: mockUserData });
     });
 
-    test("/welcome returns user specific text", async () => {
-        // Arrange
+    test("PUT /user should throw error if no rows affected", async () => {
         const testApp: TestApp = createTestApp(app);
+        const mockUserData: {
+            customerId: number;
+            firstName: string;
+            lastName: string;
+            email: string;
+            countryName: string;
+        } = {
+            customerId: 1,
+            firstName: "Jane",
+            lastName: "Doe",
+            email: "jane.doe@example.com",
+            countryName: "Netherlands",
+        };
 
-        vi.spyOn(SessionService.prototype, "getUserIdBySession").mockResolvedValue(1337);
+        console.log("Test 2 - Mock user data:", mockUserData);
 
-        // Act
+        query.mockResolvedValue([{ affectedRows: 0 }]);
+
         const response: TestResponse = await testApp
-            .get("/welcome")
-            .set({
-                "x-session": "test-session",
-            })
-            .send();
+            .put("/user")
+            .send(mockUserData)
+            .set("session-id", "valid-session-id");
 
-        // Assert
-        expect(response.status).toBe(200);
+        console.log("Test 2 - Response status:", response.status);
+        console.log("Test 2 - Response body:", response.body);
 
-        const responseJson: WelcomeResponse = response.body as WelcomeResponse;
-        expect(responseJson.message).toBe("Hello 1337!");
+        expect(response.status).toBe(400);
+        expect((response.body as { message: string }).message).toBe("User with Id: 1 not found");
     });
 });
