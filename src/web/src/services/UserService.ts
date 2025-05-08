@@ -46,7 +46,7 @@ export class UserService implements IProfileService {
 
         if (!response.ok) {
             console.error("Error trying to retrieve user's information:", response.status, response.statusText);
-            this._profileView.innerHTML = "<p>Login/Register to see your profile's information.</p>";
+            this._profileView.innerHTML = "<p>Login to see your profile's information.</p>";
         }
 
         const responseData: { user: User } = await response.json() as { user: User };
