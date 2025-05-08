@@ -1,10 +1,15 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-
 import { createMockDatabaseService } from "./__helpers__/databaseService.helpers";
 const { query } = createMockDatabaseService();
-
 import { app } from "@api/index";
 import { createTestApp, TestApp, TestResponse } from "./__helpers__/express.helpers";
+
+// Mock session service
+vi.mock("@services/session.service", () => {
+    return {
+        getUserIdBySession: vi.fn().mockResolvedValue(1),
+    };
+});
 
 beforeEach(() => {
     vi.clearAllMocks();
@@ -31,12 +36,11 @@ describe("User Routes", () => {
         console.log("Test 1 - Mock user data:", mockUserData);
 
         query.mockResolvedValue([{ affectedRows: 1 }]);
-        console.log("Test 1 - Mocked query resolved with affectedRows: 1");
 
         const response: TestResponse = await testApp
             .put("/user")
             .send(mockUserData)
-            .set("x-session", "valid-session-id");
+            .set("session-id", "valid-session-id");
 
         console.log("Test 1 - Response status:", response.status);
         console.log("Test 1 - Response body:", response.body);
@@ -64,12 +68,11 @@ describe("User Routes", () => {
         console.log("Test 2 - Mock user data:", mockUserData);
 
         query.mockResolvedValue([{ affectedRows: 0 }]);
-        console.log("Test 2 - Mocked query resolved with affectedRows: 0");
 
         const response: TestResponse = await testApp
             .put("/user")
             .send(mockUserData)
-            .set("x-session", "valid-session-id");
+            .set("session-id", "valid-session-id");
 
         console.log("Test 2 - Response status:", response.status);
         console.log("Test 2 - Response body:", response.body);
