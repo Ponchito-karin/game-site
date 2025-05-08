@@ -2,7 +2,6 @@ import "@web/components/SliderComponent";
 import "@web/components/NavigationComponent";
 import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
-import "@web/components/WelcomeComponent";
 import "@web/components/LoginComponent";
 import { html, css } from "@web/helpers/webComponents";
 
