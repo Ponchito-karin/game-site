@@ -4,10 +4,7 @@ import "@web/components/FooterComponent";
 import "@web/components/ProductFilterComponent";
 import "@web/components/WelcomeComponent";
 import "@web/components/LoginComponent";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html, css } from "@web/helpers/webComponents";
-
-import { WebshopEventService } from "@web/services/WebshopEventService";
 
 export class IndexPageComponent extends HTMLElement {
     public connectedCallback(): void {

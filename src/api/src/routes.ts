@@ -4,6 +4,7 @@ import { LoginController } from "./controllers/LoginController";
 import { RegisterController } from "./controllers/RegisterController";
 import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
+import { UserController } from "./controllers/UserController";
 
 // Create a router
 export const router: Router = Router();
@@ -15,7 +16,7 @@ router.get("/", (_, res) => {
 
 // Forward endpoints to other routers
 const shoppingCartController: ShoppingCartController = new ShoppingCartController();
-const welcomeController: WelcomeController = new WelcomeController();
+const userController: UserController = new UserController();
 // // Instantiate the new registerController
 const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
@@ -29,6 +30,8 @@ router.get("/products", (req, res) => productController.getProducts(req, res));
 router.post("/login", (req, res) => loginController.postLogin(req, res));
 router.post("/cart/add", (req, res) => shoppingCartController.addToCart(req, res));
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
+router.get("/session", (req, res) => userController.getSession(req, res));
+router.get("/user", (req, res) => userController.getUserById(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
