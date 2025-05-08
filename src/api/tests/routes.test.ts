@@ -45,8 +45,8 @@ describe("UserController - updateUser", () => {
         countryName: "Netherlands",
     };
 
-    let mockSessionService: SessionService;
-    let mockProfileService: ProfileService;
+    let mockSessionService: Partial<SessionService>;
+    let mockProfileService: Partial<ProfileService>;
     let controller: UserController;
 
     beforeEach(() => {
