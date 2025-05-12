@@ -29,14 +29,24 @@ export class ProductService {
             productDiv.classList.add("product-container");
 
             productDiv.innerHTML = `
-               <h2>${product.title}</h2>
+               <h2 class="product-title clickable" data-sku="${product.sku}">${product.title}</h2>
                <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
-               <p>${shortDescriptionProduct}</p>
+               <p id="product-description" class="product-description clickable" data-sku="${product.sku}">${shortDescriptionProduct}</p>
                <div class="price-button">
                    <span class="price">€${product.price}</span>
                    <button class="order-button" data-sku="${product.sku}">Bestellen</button>
                 </div>            
             `;
+
+            const clickableElements: NodeListOf<Element> = productDiv.querySelectorAll(".clickable");
+            clickableElements.forEach(element => {
+                element.addEventListener("click", () => {
+                    const sku: string = element.getAttribute("data-sku")!;
+                    if (sku) {
+                        window.location.href = `/product-detail-page.html?sku=${product.sku}`;
+                    }
+                });
+            });
 
             this._productview?.appendChild(productDiv);
 
@@ -106,6 +116,6 @@ export class ProductService {
         const sentences: string[] = plainText.split(/(?<=[.!?])\s+/);
         const shortText: string = sentences.slice(0, count).join(" ");
 
-        return shortText + (sentences.length > count ? "..." : "");
+        return shortText + (sentences.length > count ? "... (Read More)" : "");
     }
 }

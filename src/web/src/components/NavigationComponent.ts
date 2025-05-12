@@ -287,6 +287,7 @@ export class NavigationComponent extends HTMLElement {
                     <ul>
                         <li><a href="/index.html">Home</a></li>
                         <li><a href="/product-page.html">Games</a></li>
+                        <li><a href="/product-detail-page">Details</a></li>
                     </ul>
                     ${this._hasSession
 ? ""
