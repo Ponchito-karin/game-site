@@ -1,4 +1,4 @@
-import type { User, OrderDetails } from "@shared/types";
+import type { User, Orders } from "@shared/types";
 
 export class EmailService {
     private apiKey: string = "pb4sed2425_puuqaakiixoo63.AuCzsp4Uuv0gIcVY";
@@ -12,7 +12,7 @@ export class EmailService {
      * @param user - The user who placed the order.
      * @param order - The order details.
      */
-    public async sendOrderConfirmationEmail(user: User, order: OrderDetails): Promise<void> {
+    public async sendOrderConfirmationEmail(user: User, order: Orders): Promise<void> {
         const emailPayload: {
             from: {
                 name: string;
@@ -49,7 +49,7 @@ export class EmailService {
      * @param order - The order details.
      * @returns The email payload object.
      */
-    private createEmailPayload(user: User, order: OrderDetails): { from: { name: string; address: string }; to: { name: string; address: string }[]; subject: string; html: string } {
+    private createEmailPayload(user: User, order: Orders): { from: { name: string; address: string }; to: { name: string; address: string }[]; subject: string; html: string } {
         const htmlContent: string = this.composeEmailContent(user, order);
 
         return {
@@ -75,7 +75,7 @@ export class EmailService {
      */
     private async sendEmailRequest(emailPayload: object): Promise<Response> {
         try {
-            const response: Response = await fetch(`${VITE_API_URL}email/order-confirmation`, {
+            const response: Response = await fetch("https://api.hbo-ict.cloud/mail", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -106,8 +106,8 @@ export class EmailService {
      * @param order - The order details.
      * @returns The HTML content string.
      */
-    private composeEmailContent(user: User, order: OrderDetails): string {
-        const productListHtml: string = this.createProductListHtml(order.products);
+    private composeEmailContent(user: User, order: Orders): string {
+        const productListHtml: string = this.createProductListHtml(order.sku);
 
         return `
             <h1>Bedankt voor je bestelling, ${user.firstName}!</h1>
@@ -137,7 +137,7 @@ export class EmailService {
      * @param products - The list of products in the order.
      * @returns The HTML string representing the product list.
      */
-    private createProductListHtml(products: OrderDetails["products"]): string {
+    private createProductListHtml(products: Orders["sku"]): string {
         return products.map(product => `
             <tr>
                 <td>${product.title}</td>
