@@ -75,12 +75,11 @@ export interface CartItem {
     images: string[]; // Een array van afbeeldings-URL's van het product
 }
 
-export interface OrderDetails {
+export interface Orders {
     orderId: number;
-    firstName: string;
-    lastName: string;
-    email: string;
-    sku: string;
-    products: Product[];
+    customerId: number;
     totalAmount: string;
+    orderDate: number;
+    discountId: number;
+    sku: string;
 }
