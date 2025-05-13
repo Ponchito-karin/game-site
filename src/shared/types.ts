@@ -81,5 +81,5 @@ export interface Orders {
     totalAmount: string;
     orderDate: number;
     discountId: number;
-    sku: string;
+    sku: Product[];
 }
