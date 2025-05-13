@@ -1,13 +1,18 @@
-import { describe, test, expect, vi, beforeEach } from "vitest";
+import { describe, test, expect, vi, beforeEach, Mock } from "vitest";
 import { UserController } from "@api/controllers/UserController";
-import { SessionService } from "@api/services/SessionService";
 import { ProfileService } from "@api/services/ProfileService";
 import { Response, Request } from "express";
+import { ISessionService } from "@api/interfaces/ISessionService";
 
 export type MockRequest = Partial<Request> & {
     body?: unknown;
-    headers?: unknown;
-    cookies?: unknown;
+    headers: Record<string, string | string[]>;
+    cookies: Record<string, unknown>;
+    signedCookies: Record<string, unknown>;
+    get: {
+        (name: "set-cookie"): string[] | undefined;
+        (name: string): string | undefined;
+    };
 };
 
 export type MockResponse = Partial<Response> & {
@@ -16,10 +21,29 @@ export type MockResponse = Partial<Response> & {
 };
 
 export function createMockRequest(data: Partial<MockRequest> = {}): MockRequest {
+    const headers: Record<string, string | string[]> = data.headers ?? {};
+
     return {
-        body: data.body || {},
-        headers: data.headers || {},
-        cookies: data.cookies || {},
+        body: data.body ?? {},
+        headers,
+        cookies: data.cookies ?? {},
+        signedCookies: data.signedCookies ?? {},
+        get: ((name: string) => {
+            const headerKey: string | undefined = Object.keys(headers).find(
+                key => key.toLowerCase() === name.toLowerCase()
+            );
+            const value: string | string[] | undefined = headerKey ? headers[headerKey] : undefined;
+
+            if (name.toLowerCase() === "set-cookie") {
+                return Array.isArray(value) ? value : value ? [value] : undefined;
+            }
+
+            return typeof value === "string"
+                ? value
+                : Array.isArray(value)
+                    ? value.join(", ")
+                    : undefined;
+        }) as MockRequest["get"],
     };
 }
 
@@ -45,19 +69,27 @@ describe("UserController - updateUser", () => {
         countryName: "Netherlands",
     };
 
-    let mockSessionService: Partial<SessionService>;
+    let mockSessionService: ISessionService;
     let mockProfileService: Partial<ProfileService>;
     let controller: UserController;
+    const getUserIdBySessionMock: Mock = vi.fn().mockResolvedValue(1);
 
     beforeEach(() => {
-        vi.clearAllMocks();
         mockSessionService = {
-            getUserIdBySession: vi.fn().mockResolvedValue(1),
+            createSession: vi.fn(),
+            getUserIdBySession: getUserIdBySessionMock,
+            deleteSession: vi.fn(),
+            deleteExpiredSessions: vi.fn(),
         };
+
         mockProfileService = {
             updateUserProfile: vi.fn().mockResolvedValue(undefined),
         };
-        controller = new UserController(mockSessionService, mockProfileService);
+
+        controller = new UserController(
+            mockSessionService,
+            mockProfileService as ProfileService
+        );
     });
 
     test("should update user profile successfully", async () => {
@@ -67,9 +99,9 @@ describe("UserController - updateUser", () => {
         });
         const res: MockResponse = createMockResponse();
 
-        await controller.updateUser(req, res);
+        await controller.updateUser(req as Request, res as Response);
 
-        expect(mockSessionService.getUserIdBySession).toHaveBeenCalledWith("valid-session-id");
+        expect(getUserIdBySessionMock).toHaveBeenCalledWith("valid-session-id");
         expect(mockProfileService.updateUserProfile).toHaveBeenCalledWith({
             ...mockUser,
             customerId: 1,
@@ -88,7 +120,7 @@ describe("UserController - updateUser", () => {
         });
         const res: MockResponse = createMockResponse();
 
-        await controller.updateUser(req, res);
+        await controller.updateUser(req as Request, res as Response);
 
         expect(res.status).toHaveBeenCalledWith(400);
         expect(res.json).toHaveBeenCalledWith({ error: "Missing required fields." });
