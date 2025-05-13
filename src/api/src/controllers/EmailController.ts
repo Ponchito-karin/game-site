@@ -1,33 +1,31 @@
 import { Request, Response } from "express";
 import { EmailService } from "../services/EmailService";
-import { OrderDetails } from "@shared/types";
+import { Orders, User } from "@shared/types";
 import { DatabaseService } from "../services/DatabaseService";
 
 export class EmailController {
-    private emailService: EmailService;
+    private readonly emailService: EmailService;
 
     public constructor(databaseService: DatabaseService) {
-        this.emailService = new EmailService(databaseService); // Pass the database service to the EmailService
+        this.emailService = new EmailService(databaseService);
     }
 
     // Method to handle sending order confirmation emails
-    public async sendOrderConfirmationEmail(req: Request, res: Response): Promise<void> {
+    public async getOrderDetails(req: Request, res: Response): Promise<void> {
         try {
-            const orderDetails: OrderDetails = req.body;
+            const orderDetails: Orders = req.body as Orders;
 
-            if (!orderDetails) {
-                res.status(400).json({ error: "Order ID and order details are required" });
+            if (!orderDetails.orderId) {
+                res.status(400).json({ error: "Invalid/Incomplete order " });
                 return;
             }
+            const getOrder: User | null = await this.emailService.getOrderDetails(orderDetails);
 
-            const emailSent: boolean =
- await this.emailService.sendOrderConfirmationEmail(orderDetails);
-
-            if (emailSent) {
+            if (getOrder) {
                 res.status(200).json({ message: "Order confirmation email sent successfully" });
             }
             else {
-                res.status(500).json({ error: "Failed to send order confirmation email" });
+                res.status(502).json({ error: "Failed to send order confirmation email" });
             }
         }
         catch (error) {
