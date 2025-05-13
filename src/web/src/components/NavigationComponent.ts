@@ -267,7 +267,7 @@ export class NavigationComponent extends HTMLElement {
             <header class="site-header">
                 <div class="header-top">
                     <div class="header-left">
-                        <img src="../assets/css/images/logo.png" alt="Webshop Logo" class="logo">
+                        <img src="../assets/css/images/logo.png" alt="Webshop Logo" style="cursor: pointer;" class="logo" onclick="window.location.href='/index'">
                     </div>
                     <div class="header-right-icons">
                     <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
