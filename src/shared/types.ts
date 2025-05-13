@@ -74,3 +74,13 @@ export interface CartItem {
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
     images: string[]; // Een array van afbeeldings-URL's van het product
 }
+
+export interface OrderDetails {
+    orderId: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+    sku: string;
+    products: Product[];
+    totalAmount: string;
+}
