@@ -5,6 +5,7 @@ import { RegisterController } from "./controllers/RegisterController";
 import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
+import { EmailController } from "./controllers/EmailController";
 
 // Create a router
 export const router: Router = Router();
@@ -21,9 +22,11 @@ const userController: UserController = new UserController();
 const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
 const loginController: LoginController = new LoginController();
+const emailController: EmailController = new EmailController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
+router.post("/email/order-confirmation", (req, res) => emailController.sendOrderConfirmationEmail(req, res));
 // the registration route
 router.post("/register", (req, res) => registerController.register(req, res));
 router.get("/products", (req, res) => productController.getProducts(req, res));
