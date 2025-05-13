@@ -1,5 +1,4 @@
 import "@web/components/NavigationComponent";
-import "@web/components/WelcomeComponent";
 import "@web/components/ShoppingCartComponent";
 
 import { html } from "@web/helpers/webComponents";
