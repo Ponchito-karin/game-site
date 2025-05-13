@@ -54,7 +54,7 @@ export class ProductService {
                <p id="product-description" class="product-description clickable" data-sku="${product.sku}">${shortDescriptionProduct}</p>
                <div class="price-button">
                    <span class="price">€${product.price}</span>
-                   <button class="order-button" data-sku="${product.sku}">Bestellen</button>
+                   <button class="order-button" data-sku="${product.sku}">Put in cart</button>
                 </div> 
             `;
 
@@ -143,6 +143,6 @@ export class ProductService {
         /* Paste two sentences together */
         const shortText: string = sentences.slice(0, count).join(" ");
         /* Displays a maximum of two sentences and ends with ... if there are multiple sentences. */
-        return shortText + (sentences.length > count ? "... (Read more)" : "(Read more)");
+        return shortText + (sentences.length > count ? "... (Read more)" : " (Read more)");
     }
 }

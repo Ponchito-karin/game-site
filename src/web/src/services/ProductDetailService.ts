@@ -1,5 +1,4 @@
 import { Product } from "@shared/types";
-import { g } from "vitest/dist/chunks/suite.d.FvehnV49.js";
 
 export class ProductDetailService {
     private _detailview: HTMLElement;
@@ -45,19 +44,26 @@ export class ProductDetailService {
         detailDiv.classList.add("detail-container");
 
         detailDiv.innerHTML = `
-            <h2>${product.title}</h2>
-            <img class="product-image" src="${product.thumbnail}" alt="${product.title}"/>
-            <p>${product.description_html}</p>
-            <p>${product.authors}</p>
-            <p>${product.tags}</p>
-            <div class="price-button">
-                   <span class="price">€${product.price}</span>
-                   <button class="order-button" data-sku="${product.sku}">Bestellen</button>
-            </div>  
-            `;
+            <div class="container">
+               <h2 class="title">${product.title}</h2>
+               <div class="detail-containerr">
+                   <div class="image-container">
+                       <img class="product-image" src="${product.thumbnail}" alt="${product.title}"/>
+                   </div> 
+                   <div class="info-container">
+                       <span class="price">€${product.price}</span>
+                       <button class="order-button" data-sku="${product.sku}">Put in cart</button>
+                   </div> 
+                </div>
+                <div class="description-container">           
+                   <p>${product.description_html}</p>
+                   <p>${product.authors}</p>
+                   <p>${product.tags}</p>
+                </div>  
+            </div>     
+        `;
 
         detailview.appendChild(detailDiv);
-        ;
     }
 
     public async fetchGames(): Promise<Product[] | undefined> {
