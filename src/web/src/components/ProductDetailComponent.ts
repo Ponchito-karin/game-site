@@ -3,19 +3,21 @@ import { ProductDetailService } from "@web/services/ProductDetailService";
 
 const styles: string = css`
 .container {
-  background-color: white;
   padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  max-width: 1400px;  
+  max-width: 1200px;  
   margin: 2rem auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: #373E98;
+  border: 4px solid #ECAE20;
+  border-radius: 0.5rem;
 }
 
-.detail-containerr {
+.head-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -28,27 +30,26 @@ const styles: string = css`
 
 .title {
   font-size: 2.5rem;
-  color: black;
+  color: white;
   font-weight: bold;
   margin-bottom: 1rem;
   text-align: center;
+  text-decoration: underline;
 }
 
 .product-image {
   width: 100%;
+  object-fit: contain;
   border: 2px solid #ECAE20;
   border-radius: 1rem;
+  background-color: white;
 }
 
 .image-container {
-  flex: 1;
-}
-
-.detail-containerr p {
-  font-size: 0.9rem;
-  color: black;
-  margin-bottom: 0.5rem;
-  text-align: center;
+  flex: none;
+  width: 500px;
+  display: flex;
+  justify-content: center;
 }
 
 .info-container {
@@ -57,7 +58,6 @@ const styles: string = css`
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 1rem;
   font-family: 'Roboto', sans-serif;
   color: #333;
   max-width: 800px;
@@ -88,12 +88,49 @@ const styles: string = css`
 }
 
 .description-container {
-  max-width: 1000px;
-  margin: 2rem auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #373E98;
+    border-radius: 0.5rem;
+}
+
+.product-description {
+    text-decoration: underline;
+}
+
+.description {
+    flex: 3;
   padding: 1rem;
   text-align: left;
   font-size: 1rem;
-  color: #333;
+  color: white;
+}
+
+.side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.title-authors {
+    text-decoration: underline;
+}
+
+.authors,
+.reviews {
+    color: white;
+    padding: 1rem;
+}
+
+.title-reviews {
+    color: white;
 }
 
 .error {
@@ -116,8 +153,11 @@ const styles: string = css`
     color: #373E98;
     padding: 0.5rem 1rem;
     font-weight: bold;
+    font-size: 1.2rem;
     cursor: pointer;
     position: static;
+    margin-top: 30px;
+    margin-left: 30px;
 }
 
 .back-button:hover {

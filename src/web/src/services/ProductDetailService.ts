@@ -45,21 +45,32 @@ export class ProductDetailService {
 
         detailDiv.innerHTML = `
             <div class="container">
-               <h2 class="title">${product.title}</h2>
-               <div class="detail-containerr">
+               <div class="head-container">
                    <div class="image-container">
                        <img class="product-image" src="${product.thumbnail}" alt="${product.title}"/>
                    </div> 
                    <div class="info-container">
-                       <span class="price">€${product.price}</span>
-                       <button class="order-button" data-sku="${product.sku}">Put in cart</button>
+                        <h2 class="title">${product.title}</h2>
+                        <span class="price">€${product.price}</span>
+                        <button class="order-button" data-sku="${product.sku}">Put in cart</button>
                    </div> 
                 </div>
-                <div class="description-container">           
-                   <p>${product.description_html}</p>
-                   <p>${product.authors}</p>
-                   <p>${product.tags}</p>
-                </div>  
+                <div class="description-container">
+                    <div class="description"> 
+                        <h2 class="product-description">Product description</h2>       
+                        <p>${product.description_html}</p>
+                    </div>
+                    <div class="side">
+                        <div class="authors">
+                            <h2 class="title-authors">Author(s) of the game</h2>
+                            <p>${product.authors}</p>
+                        </div> 
+                        <div class="reviews">
+                            <h2 class="title-reviews">REVIEWS</h2>
+                            <p>Hier komen de reviews te staan</p>
+                        </div>
+                    </div>  
+                </div>
             </div>     
         `;
 
