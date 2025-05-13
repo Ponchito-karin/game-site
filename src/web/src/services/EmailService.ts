@@ -1,4 +1,4 @@
-import type { User, Orders } from "@shared/types";
+import type { User, Orders, Product } from "@shared/types";
 
 export class EmailService {
     private apiKey: string = "pb4sed2425_puuqaakiixoo63.AuCzsp4Uuv0gIcVY";
@@ -137,11 +137,11 @@ export class EmailService {
      * @param products - The list of products in the order.
      * @returns The HTML string representing the product list.
      */
-    private createProductListHtml(products: Orders["sku"]): string {
+    private createProductListHtml(products: Product[]): string {
         return products.map(product => `
             <tr>
                 <td>${product.title}</td>
-                <td style="text-align:right;">€${product.price.toFixed(2)}</td>
+            <td style="text-align:right;">€${Number(product.price).toFixed(2)}</td>
             </tr>
         `).join("");
     }
