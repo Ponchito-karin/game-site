@@ -15,6 +15,9 @@ export class ProductPageComponent extends HTMLElement {
             return;
         }
 
+        /**
+         * Style for products on page
+         */
         const styleElement: HTMLStyleElement = document.createElement("style");
         styleElement.textContent = css`
             .page-container {
@@ -48,6 +51,9 @@ export class ProductPageComponent extends HTMLElement {
         </div>
         `;
 
+        /**
+         * append style en html elements
+         */
         this.shadowRoot.append(styleElement, htmlElement);
     }
 }

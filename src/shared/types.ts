@@ -31,8 +31,11 @@ export type RegisterResponse = {
     sessionId?: string;
 };
 
+/**
+ * Interface of products in database
+ */
 export interface Product {
-    sku: string;
+    sku: number;
     title: string;
     thumbnail: string;
     images: string[];
@@ -45,6 +48,9 @@ export interface Product {
     Reviews?: [];
 }
 
+/**
+ * Interface of reviews from the games
+ */
 export interface Reviews {
     Author: string;
     ReviewMarkdown: string;
