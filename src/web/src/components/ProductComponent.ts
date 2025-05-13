@@ -105,6 +105,26 @@ h1 {
 .error p {
     margin: 5px 0;
 }
+
+.feedback {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4BB543;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.feedback.show {
+    opacity: 1;
+}
 `;
 
 /**
@@ -115,10 +135,13 @@ export class ProductComponent extends HTMLElement {
         this.attachShadow({ mode: "open" });
 
         this.render();
+        document.addEventListener("product-added", event => {
+            this.handleProductAdded(event as CustomEvent<{ title: string }>);
+        });
     }
 
     /**
-     * Builds ans injects component's template into shadow root
+     * Builds and injects component's template into shadow root
      */
     public render(): void {
         if (!this.shadowRoot) {
@@ -133,6 +156,7 @@ export class ProductComponent extends HTMLElement {
                 <!-- Producten worden hier weergeven -->
             </div>
             <div id="error" class="error"></div>
+            <div id="feedback" class="feedback">Item toegevoegd aan winkelmand!</div>
         </div>
         `;
 
@@ -141,6 +165,26 @@ export class ProductComponent extends HTMLElement {
         const productContainer: HTMLElement = this.shadowRoot.querySelector("#productContainer")!;
         const errorElement: HTMLElement = this.shadowRoot.querySelector("#error")!;
         new ProductService(productContainer, errorElement);
+    }
+
+    private handleProductAdded(event: CustomEvent<{ title: string }>): void {
+        const { title } = event.detail;
+        this.showFeedback(`Product ${title} is added to your cart`);
+    }
+
+    public showFeedback(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const feedback: HTMLElement = this.shadowRoot.querySelector(".feedback") as HTMLElement;
+        if (feedback instanceof HTMLElement) {
+            feedback.textContent = message;
+            feedback.classList.add("show");
+
+            // Verberg na 3 seconden
+            setTimeout(() => {
+                feedback.classList.remove("show");
+            }, 3000);
+        }
     }
 }
 

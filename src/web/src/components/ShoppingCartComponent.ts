@@ -72,6 +72,25 @@ const styles: string = css`
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
+ .Itemfeedback {
+  display: none; /* standaard verborgen */
+  background-color: #28a745;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  position: absolute;
+  bottom: 150px;
+  right: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+.Itemfeedback.show {
+  display: block;
+}
+
 .payment-button:hover {
     background-color: #0056b3;
     transform: scale(1.05);
@@ -137,6 +156,7 @@ export class ShoppingCartComponent extends HTMLElement {
                 </div>
                 <p class="total-price">Total: <span id="total-price">€0,00</span></p>
                 <button class="payment-button">Payment</button>
+                <div class = "Itemfeedback">item in cart</div>
             </div>
         `;
 
@@ -152,6 +172,21 @@ export class ShoppingCartComponent extends HTMLElement {
         // Roep de service aan die de producten weergeeft in de container
         await this.shoppingCartService.renderCart(container); // Geef de container door aan de service
     }
+
+    /* public showFeedback(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const feedback: HTMLElement = this.shadowRoot.querySelector(".Itemfeedback") as HTMLElement;
+        if (feedback instanceof HTMLElement) {
+            feedback.textContent = message;
+            feedback.classList.add("show");
+
+            // Verberg na 3 seconden
+            setTimeout(() => {
+                feedback.classList.remove("show");
+            }, 3000);
+        }
+    }  */
 }
 
 window.customElements.define("shopping-cart", ShoppingCartComponent);

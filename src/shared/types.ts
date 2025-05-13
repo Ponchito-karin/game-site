@@ -78,5 +78,5 @@ export interface CartItem {
     sku: string; // Unieke identifier voor het product
     title: string; // Naam van het product
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
-    images: string[]; // Een array van afbeeldings-URL's van het product
+    thumbnail: string; // Een array van afbeeldings-URL's van het product
 }
