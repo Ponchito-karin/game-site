@@ -29,6 +29,7 @@ router.post("/register", (req, res) => registerController.register(req, res));
 router.get("/products", (req, res) => productController.getProducts(req, res));
 router.post("/login", (req, res) => loginController.postLogin(req, res));
 router.post("/cart/add", (req, res) => shoppingCartController.addToCart(req, res));
+router.delete("/cart/delete", (req, res) => shoppingCartController.removeItemFromCart(req, res));
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));

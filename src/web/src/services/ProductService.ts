@@ -69,7 +69,7 @@ export class ProductService {
                 if (productSku) {
                     console.log("Product sku:", productSku);
 
-                    // Verstuur naar backend:
+                    // Verstuur sku naar backend:
                     try {
                         console.log("Verstuur naar backend:", productSku);
                         const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
@@ -84,8 +84,13 @@ export class ProductService {
                         if (!response.ok) {
                             console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
                         }
-                        else {
-                            console.log("Product succesvol toegevoegd aan winkelwagen");
+                        if (response.ok) {
+                            const productevent: CustomEvent<{
+                                title: string;
+                            }> = new CustomEvent("product-added", {
+                                detail: { title: product.title },
+                            });
+                            document.dispatchEvent(productevent);
                         }
                     }
                     catch (error) {
