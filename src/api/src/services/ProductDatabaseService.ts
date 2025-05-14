@@ -1,6 +1,6 @@
 import { PoolConnection } from "mysql2/promise";
 import { DatabaseService } from "./DatabaseService";
-import { Product } from "@shared/types";
+import { Product, Reviews } from "@shared/types";
 import { IProductDatabaseService } from "@api/interfaces/IProductDatabaseService";
 
 /**
@@ -27,20 +27,16 @@ export class ProductDatabaseService implements IProductDatabaseService {
         }
     }
 
-    public async getProductId(sku: string): Promise<Product> {
+    public async getReviewOfProduct(sku: string): Promise<Reviews[]> {
         const connection: PoolConnection = await this._database.openConnection();
         try {
-            const ProductId: Product[] = await this._database.query<Product[]>(
+            const reviewOfProduct: Reviews[] = await this._database.query<Reviews[]>(
                 connection,
-                "SELECT sku FROM product WHERE sku = ?",
+                "SELECT sku, author, review_html, recommended, created FROM review WHERE sku = ?",
                 sku
             );
 
-            if (ProductId.length === 0) {
-                throw new Error(`Game with ID ${sku} not found.`);
-            }
-
-            return ProductId[0];
+            return reviewOfProduct;
         }
         finally {
             connection.release();

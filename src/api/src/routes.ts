@@ -35,7 +35,7 @@ router.delete("/cart/delete", (req, res) => shoppingCartController.removeItemFro
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));
-router.get("/products/:sku", (req, res) => productDetailController.getProductId(req, res));
+router.get("/reviews", (req, res) => productDetailController.getReviewOfProduct(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

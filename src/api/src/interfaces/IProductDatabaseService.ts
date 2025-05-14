@@ -1,7 +1,7 @@
-import { Product } from "@shared/types";
+import { Product, Reviews } from "@shared/types";
 
 @Interface
 export abstract class IProductDatabaseService {
     public abstract getAllProducts(): Promise<Product[]>;
-    public abstract getProductId(sku: string): Promise<Product>;
+    public abstract getReviewOfProduct(sku: string): Promise<Reviews[]>;
 }

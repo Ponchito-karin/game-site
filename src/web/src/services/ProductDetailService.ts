@@ -1,4 +1,4 @@
-import { Product } from "@shared/types";
+import { Product, Reviews } from "@shared/types";
 
 export class ProductDetailService {
     private _detailview: HTMLElement;
@@ -15,29 +15,35 @@ export class ProductDetailService {
     }
 
     public async renderDetailGame(detailview: HTMLElement, errorElement?: HTMLElement): Promise<void> {
+        detailview.innerHTML = "";
+
         const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
         const sku: string = urlParams.get("sku")!;
         const games: Product[] | undefined = await this.fetchGames();
         const product: Product | undefined = games?.find(g => g.sku.toString() === sku);
-        // const reviews: Reviews[] | undefined = await this.fetchReviews();
 
-        if (!sku) {
+        if (!sku || !product) {
             errorElement!.textContent = "An error occurred while loading the games...";
             errorElement!.classList.add("errorMessage");
             errorElement!.style.display = "block";
             return;
         }
 
-        if (!product) {
-            console.error("Product niet gevonden met sku:", sku);
-            errorElement!.textContent = "Product niet gevonden.";
+        const allReviews: Reviews[] = await this.fetchReviews(product.sku) ?? [] as Reviews[];
+        const review: string = allReviews.map(r => `
+            <div class="single-review">
+                <p class="review-author">Door: ${r.author}</p>
+                <div class="review-body">${r.review_html}</div>
+                <small>${r.created}</small>
+                <small>${r.recommended}</small>
+            </div>
+            `)
+            .join("");
+
+        if (!review) {
+            errorElement!.textContent = "An error occurred while loading the reviews...";
             errorElement!.classList.add("errorMessage");
             errorElement!.style.display = "block";
-            return;
-        }
-
-        if (errorElement) {
-            errorElement.style.display = "none";
         }
 
         const detailDiv: HTMLElement = document.createElement("div");
@@ -64,10 +70,13 @@ export class ProductDetailService {
                         <div class="authors">
                             <h2 class="title-authors">Author(s) of the game</h2>
                             <p>${product.authors}</p>
-                        </div> 
-                        <div class="reviews">
-                            <h2 class="title-reviews">REVIEWS</h2>
-                            <p>Hier komen de reviews te staan</p>
+                        </div>
+                        <div class="review">
+                            <h2>Review</h2>
+                            ${review.length
+                ? review
+                : "<p>Nog geen review(s) beschikbaar</p>"
+            }
                         </div>
                     </div>  
                 </div>
@@ -89,7 +98,6 @@ export class ProductDetailService {
             }
 
             const products: Product[] = await response.json() as Product[];
-            console.log("Opgehaalde producten uit API:", products);
             return products;
         }
         catch (error) {
@@ -98,8 +106,21 @@ export class ProductDetailService {
         }
     }
 
-    /* public async fetchReviews(): Promise<Reviews[] | undefined> {
-        await return undefined;
+    public async fetchReviews(sku: string): Promise<Reviews[] | undefined> {
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}reviews?sku=${encodeURIComponent(sku)}`, {
+                credentials: "include",
+            });
+            if (!response.ok) {
+                console.error("Fout bij het ophalen van producten:", response.status, response.statusText);
+                return [];
+            }
+
+            return (await response.json()) as Reviews[];
+        }
+        catch (error) {
+            console.error("Fetching reviews failed", error);
+            return [];
+        }
     }
-    */
 }

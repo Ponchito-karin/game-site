@@ -35,7 +35,7 @@ export type RegisterResponse = {
  * Interface of products in database
  */
 export interface Product {
-    sku: number;
+    sku: string;
     title: string;
     thumbnail: string;
     images: string[];
@@ -45,18 +45,18 @@ export interface Product {
     authors: string[];
     tags: string[];
     price: number;
-    Reviews?: [];
+    review: Reviews;
 }
 
 /**
  * Interface of reviews from the games
  */
 export interface Reviews {
-    Author: string;
-    ReviewMarkdown: string;
-    ReviewHtml: string;
-    Recommended: boolean;
-    Created: number;
+    sku: string;
+    author: string;
+    review_html: string;
+    recommended: boolean;
+    created: Date;
 }
 
 export type User = {
