@@ -1,83 +1,128 @@
-import { beforeEach, describe, expect, test, vi } from "vitest";
-import { createMockDatabaseService } from "./__helpers__/databaseService.helpers";
-const { query } = createMockDatabaseService();
-import { app } from "@api/index";
-import { createTestApp, TestApp, TestResponse } from "./__helpers__/express.helpers";
+import { describe, test, expect, vi, beforeEach, Mock } from "vitest";
+import { UserController } from "@api/controllers/UserController";
+import { ProfileService } from "@api/services/ProfileService";
+import { Response, Request } from "express";
+import { ISessionService } from "@api/interfaces/ISessionService";
 
-// Mock session service
-vi.mock("@services/session.service", () => {
-    return {
-        getUserIdBySession: vi.fn().mockResolvedValue(1),
+export type MockRequest = Partial<Request> & {
+    body?: unknown;
+    headers: Record<string, string | string[]>;
+    cookies: Record<string, unknown>;
+    signedCookies: Record<string, unknown>;
+    get: {
+        (name: "set-cookie"): string[] | undefined;
+        (name: string): string | undefined;
     };
-});
+};
 
-beforeEach(() => {
-    vi.clearAllMocks();
-    vi.resetAllMocks();
-});
+export type MockResponse = Partial<Response> & {
+    status: ReturnType<typeof vi.fn>;
+    json: ReturnType<typeof vi.fn>;
+};
 
-describe("User Routes", () => {
-    test("PUT /user should update user profile successfully", async () => {
-        const testApp: TestApp = createTestApp(app);
-        const mockUserData: {
-            customerId: number;
-            firstName: string;
-            lastName: string;
-            email: string;
-            countryName: string;
-        } = {
-            customerId: 1,
-            firstName: "Jane",
-            lastName: "Doe",
-            email: "jane.doe@example.com",
-            countryName: "Netherlands",
+export function createMockRequest(data: Partial<MockRequest> = {}): MockRequest {
+    const headers: Record<string, string | string[]> = data.headers ?? {};
+
+    return {
+        body: data.body ?? {},
+        headers,
+        cookies: data.cookies ?? {},
+        signedCookies: data.signedCookies ?? {},
+        get: ((name: string) => {
+            const headerKey: string | undefined = Object.keys(headers).find(
+                key => key.toLowerCase() === name.toLowerCase()
+            );
+            const value: string | string[] | undefined = headerKey ? headers[headerKey] : undefined;
+
+            if (name.toLowerCase() === "set-cookie") {
+                return Array.isArray(value) ? value : value ? [value] : undefined;
+            }
+
+            return typeof value === "string"
+                ? value
+                : Array.isArray(value)
+                    ? value.join(", ")
+                    : undefined;
+        }) as MockRequest["get"],
+    };
+}
+
+export function createMockResponse(): MockResponse {
+    const res: Partial<Response> = {};
+    res.status = vi.fn().mockReturnValue(res);
+    res.json = vi.fn().mockReturnValue(res);
+    return res as MockResponse;
+}
+
+describe("UserController - updateUser", () => {
+    const mockUser: {
+        customerId: number;
+        firstName: string;
+        lastName: string;
+        email: string;
+        countryName: string;
+    } = {
+        customerId: 1,
+        firstName: "Jane",
+        lastName: "Doe",
+        email: "jane.doe@example.com",
+        countryName: "Netherlands",
+    };
+
+    let mockSessionService: ISessionService;
+    let mockProfileService: Partial<ProfileService>;
+    let controller: UserController;
+    const getUserIdBySessionMock: Mock = vi.fn().mockResolvedValue(1);
+
+    beforeEach(() => {
+        mockSessionService = {
+            createSession: vi.fn(),
+            getUserIdBySession: getUserIdBySessionMock,
+            deleteSession: vi.fn(),
+            deleteExpiredSessions: vi.fn(),
         };
 
-        console.log("Test 1 - Mock user data:", mockUserData);
+        mockProfileService = {
+            updateUserProfile: vi.fn().mockResolvedValue(undefined),
+        };
 
-        query.mockResolvedValue([{ affectedRows: 1 }]);
-
-        const response: TestResponse = await testApp
-            .put("/user")
-            .send(mockUserData)
-            .set("session-id", "valid-session-id");
-
-        console.log("Test 1 - Response status:", response.status);
-        console.log("Test 1 - Response body:", response.body);
-
-        expect(response.status).toBe(200);
-        expect(response.body).toEqual({ message: "User updated successfully", user: mockUserData });
+        controller = new UserController(
+            mockSessionService,
+            mockProfileService as ProfileService
+        );
     });
 
-    test("PUT /user should throw error if no rows affected", async () => {
-        const testApp: TestApp = createTestApp(app);
-        const mockUserData: {
-            customerId: number;
-            firstName: string;
-            lastName: string;
-            email: string;
-            countryName: string;
-        } = {
+    test("should update user profile successfully", async () => {
+        const req: MockRequest = createMockRequest({
+            body: mockUser,
+            headers: { "session-id": "valid-session-id" },
+        });
+        const res: MockResponse = createMockResponse();
+
+        await controller.updateUser(req as Request, res as Response);
+
+        expect(getUserIdBySessionMock).toHaveBeenCalledWith("valid-session-id");
+        expect(mockProfileService.updateUserProfile).toHaveBeenCalledWith({
+            ...mockUser,
             customerId: 1,
-            firstName: "Jane",
-            lastName: "Doe",
-            email: "jane.doe@example.com",
-            countryName: "Netherlands",
-        };
+        });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith({
+            message: "Profile updated successfully.",
+            user: { ...mockUser, customerId: 1 },
+        });
+    });
 
-        console.log("Test 2 - Mock user data:", mockUserData);
+    test("should return 400 if required fields are missing", async () => {
+        const req: MockRequest = createMockRequest({
+            body: { firstName: "Jane" },
+            headers: { "session-id": "valid-session-id" },
+        });
+        const res: MockResponse = createMockResponse();
 
-        query.mockResolvedValue([{ affectedRows: 0 }]);
+        await controller.updateUser(req as Request, res as Response);
 
-        const response: TestResponse = await testApp
-            .put("/user")
-            .send(mockUserData)
-            .set("session-id", "valid-session-id");
-
-        console.log("Test 2 - Response status:", response.status);
-        console.log("Test 2 - Response body:", response.body);
-
-        expect(response.status).toBe(400);
-        expect((response.body as { message: string }).message).toBe("User with Id: 1 not found");
+        expect(res.status).toHaveBeenCalledWith(400);
+        expect(res.json).toHaveBeenCalledWith({ error: "Missing required fields." });
     });
 });
