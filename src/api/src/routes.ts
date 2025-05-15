@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
-import { LoginController } from "./controllers/LoginController";
 import { RegisterController } from "./controllers/RegisterController";
 import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
+import { LoginController } from "./controllers/LoginController";
 
 // Create a router
 export const router: Router = Router();
