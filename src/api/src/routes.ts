@@ -5,7 +5,7 @@ import { RegisterController } from "./controllers/RegisterController";
 import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
-import { ProductDetailController } from "./controllers/ProductDetailController";
+import { ProductDetailController, ReviewController } from "./controllers/ReviewController";
 
 // Create a router
 export const router: Router = Router();
@@ -22,7 +22,7 @@ const userController: UserController = new UserController();
 const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
 const loginController: LoginController = new LoginController();
-const productDetailController: ProductDetailController = new ProductDetailController();
+const reviewController: ReviewController = new ReviewController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -35,7 +35,7 @@ router.delete("/cart/delete", (req, res) => shoppingCartController.removeItemFro
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));
-router.get("/reviews", (req, res) => productDetailController.getReviewOfProduct(req, res));
+router.get("/reviews", (req, res) => reviewController.getReviewOfProduct(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

@@ -1,15 +1,15 @@
-import { IProductDatabaseService } from "@api/interfaces/IProductDatabaseService";
-import { ProductDatabaseService } from "@api/services/ProductDatabaseService";
+import { IReviewService } from "@api/interfaces/IReviewService";
+import { ReviewService } from "@api/services/ReviewService";
 import { Reviews } from "@shared/types";
 import { Response, Request } from "express";
 
-export class ProductDetailController {
-    private readonly _productService: IProductDatabaseService = new ProductDatabaseService();
+export class ReviewController {
+    private readonly _reviewService: IReviewService = new ReviewService();
 
     public async getReviewOfProduct(req: Request, res: Response): Promise<void> {
         const sku: string = req.query.sku as string;
         try {
-            const reviewId: Reviews[] = await this._productService.getReviewOfProduct(sku);
+            const reviewId: Reviews[] = await this._reviewService.getReviewOfProduct(sku);
             res.status(200).json(reviewId);
         }
         catch (error) {
