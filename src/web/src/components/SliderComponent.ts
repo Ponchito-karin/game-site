@@ -95,29 +95,65 @@ export class SliderComponent extends HTMLElement {
         productsToDisplay.forEach(product => {
             const shortDescriptionProduct: string = productService.shortDescriptionProduct(product.description_html, 2); // Use the service helper
             const productSlideHtml: HTMLElement = html`
-                 <div class="slide">
+                 <div class="slide clickable" data-sku="${product.sku}">
                      <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
                      <h3>${product.title}</h3>
                      <p>${shortDescriptionProduct}</p>
-                     <div class="price-button"> <span class="price">€${product.price}</span> <button class="order-button" data-sku="${product.sku}">Bestellen</button> </div>
+                     <div class="price-button"> <span class="price">€${product.price}</span> <button class="order-button" data-sku="${product.sku}">Put in cart</button> </div>
                  </div>
              `;
+
             if (productSlideHtml instanceof HTMLElement) {
                 this.sliderContainer!.appendChild(productSlideHtml);
                 // Optionally add a click listener to the buy button here
                 const orderButton: HTMLButtonElement = productSlideHtml.querySelector(".order-button") as HTMLButtonElement;
-                orderButton.addEventListener("click", () => {
-                    console.log(`'Bestellen' clicked for SKU: ${product.sku}`);
-                    this.dispatchEvent(new CustomEvent("order-product", {
-                        detail: { sku: product.sku, product: product },
-                        bubbles: true, // Allows event to bubble up the DOM tree
-                        composed: true, // Allows event to cross the shadow DOM boundary
-                    }));
+                orderButton.addEventListener("click", async event => {
+                    event.stopPropagation();
+                    const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+                    const productSku: string | null = button.getAttribute("data-sku");
+
+                    if (productSku) {
+                        console.log("Product sku:", productSku);
+
+                        // Verstuur sku naar backend:
+                        try {
+                            console.log("Verstuur naar backend:", productSku);
+                            const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
+                                method: "POST",
+                                credentials: "include",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify({ sku: productSku }),
+                            });
+
+                            if (!response.ok) {
+                                console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
+                            }
+                            if (response.ok) {
+                                const productevent: CustomEvent<{
+                                    title: string;
+                                }> = new CustomEvent("product-added", {
+                                    detail: { title: product.title },
+                                });
+                                document.dispatchEvent(productevent);
+                                window.location.href = "/shoppingCart";
+                            }
+                        }
+                        catch (error) {
+                            console.error("Netwerkfout bij toevoegen aan winkelwagen:", error);
+                        }
+                    }
                 });
             }
             else {
                 console.error("html helper did not return an HTMLElement.");
             }
+
+            const clickableElement: HTMLElement | null = this.sliderContainer!.querySelector(`[data-sku="${product.sku}"]`);
+            clickableElement?.addEventListener("click", () => {
+                window.location.href = `/product-detail-page.html?sku=${product.sku}`;
+            });
         });
 
         // After rendering the slides, update the NodeList and setup the slider
@@ -169,7 +205,9 @@ export class SliderComponent extends HTMLElement {
             min-height: 280px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             width: 50%;
+            cursor: pointer;
         }
+
         .product-image {
         width: 100%;
         height: 300px;

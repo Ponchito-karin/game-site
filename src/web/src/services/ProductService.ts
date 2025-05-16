@@ -49,13 +49,15 @@ export class ProductService {
             productDiv.classList.add("product-container");
 
             productDiv.innerHTML = `
-               <h2 class="product-title clickable" data-sku="${product.sku}">${product.title}</h2>
-               <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
-               <p id="product-description" class="product-description clickable" data-sku="${product.sku}">${shortDescriptionProduct}</p>
-               <div class="price-button">
-                   <span class="price">€${product.price}</span>
-                   <button class="order-button" data-sku="${product.sku}">Put in cart</button>
-                </div> 
+               <div class="productDiv clickable" data-sku="${product.sku}">
+                    <h2 class="product-title">${product.title}</h2>
+                    <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
+                    <p id="product-description" class="product-description">${shortDescriptionProduct}</p>
+                    <div class="price-button">
+                        <span class="price">€${product.price}</span>
+                        <button class="order-button" data-sku="${product.sku}">Put in cart</button>
+                    </div> 
+                </div>
             `;
 
             const clickableElements: NodeListOf<Element> = productDiv.querySelectorAll(".clickable");
@@ -63,7 +65,7 @@ export class ProductService {
                 element.addEventListener("click", () => {
                     const sku: string = element.getAttribute("data-sku")!;
                     if (sku) {
-                        window.location.href = `/product-detail-page.html?sku=${product.sku}`;
+                        window.location.href = `/product-detail-page.html?sku=${sku}`;
                     }
                 });
             });
@@ -71,8 +73,8 @@ export class ProductService {
             productsContainer.appendChild(productDiv);
 
             const orderButton: HTMLButtonElement = productDiv.querySelector(".order-button") as HTMLButtonElement;
-
             orderButton.addEventListener("click", async event => {
+                event.stopPropagation();
                 const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
                 const productSku: string | null = button.getAttribute("data-sku");
 

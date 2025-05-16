@@ -73,8 +73,9 @@ const styles: string = css`
 .order-button {
     background-color: #ECAE20;
     border-radius: 1rem;
-    color: #373E98;
+    color: black;
     padding: 0.5rem 1rem;
+    font-size: 1.5rem;
     font-weight: bold;
     cursor: pointer;
     position: static;
@@ -94,14 +95,19 @@ const styles: string = css`
     align-items: flex-start;
     gap: 2rem;
     max-width: 1000px;
-    margin: 2rem auto;
     padding: 1rem;
     background-color: #373E98;
     border-radius: 0.5rem;
 }
 
 .product-description {
-    text-decoration: underline;
+    background-color: #ECAE20;
+    padding: 1rem;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+    border-radius: 0.5rem;
+    color: black;
 }
 
 .description {
@@ -120,16 +126,60 @@ const styles: string = css`
 }
 
 .title-authors {
-    text-decoration: underline;
+    background-color: #ECAE20;
+    padding: 1rem;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+    border-radius: 0.5rem;
+    color: black;
 }
 
-.authors,
-.reviews {
+.authors {
     color: white;
     padding: 1rem;
 }
 
 .title-reviews {
+    background-color: #ECAE20;
+    padding: 1rem;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+    border-radius: 0.5rem;
+    color: black;
+}
+
+.link-reviews {
+    text-decoration: underline;
+    color: white;
+    cursor: pointer;
+    background-color: #373E98;
+    margin: 1rem 0;
+    font-size: 1.5rem;
+}
+
+.link-reviews:hover {
+    color: #ECAE20;
+    text-decoration: none;
+}
+
+.single-review {
+    color: white;
+}
+
+.review-author {
+    background-color: grey;
+    padding: 1rem;
+    margin-top: 2rem;
+    text-align: center;
+    width: 50%;
+    border-radius: 0.5rem;
+    color: white;
+    font-weight: bold;
+}
+
+.noReview {
     color: white;
 }
 
@@ -157,7 +207,7 @@ const styles: string = css`
     cursor: pointer;
     position: static;
     margin-top: 30px;
-    margin-left: 30px;
+    margin-left: 127px;
 }
 
 .back-button:hover {
@@ -188,7 +238,6 @@ export class ProductDetailComponent extends HTMLElement {
                 <!-- Detail van game worden hier weergeven -->
             </div>
             <div id="error" class="error"></div>
-            <p>REVIEWS!</p>
         </div>
         `;
 

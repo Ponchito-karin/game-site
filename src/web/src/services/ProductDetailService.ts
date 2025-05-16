@@ -32,19 +32,11 @@ export class ProductDetailService {
         const allReviews: Reviews[] = await this.fetchReviews(product.sku) ?? [] as Reviews[];
         const review: string = allReviews.map(r => `
             <div class="single-review">
-                <p class="review-author">Door: ${r.author}</p>
+                <p class="review-author">${r.author}</p>
                 <div class="review-body">${r.review_html}</div>
-                <small>${r.created}</small>
-                <small>${r.recommended}</small>
             </div>
             `)
             .join("");
-
-        if (!review) {
-            errorElement!.textContent = "An error occurred while loading the reviews...";
-            errorElement!.classList.add("errorMessage");
-            errorElement!.style.display = "block";
-        }
 
         const detailDiv: HTMLElement = document.createElement("div");
         detailDiv.classList.add("detail-container");
@@ -58,7 +50,8 @@ export class ProductDetailService {
                    <div class="info-container">
                         <h2 class="title">${product.title}</h2>
                         <span class="price">€${product.price}</span>
-                        <button class="order-button" data-sku="${product.sku}">Put in cart</button>
+                        <button id="order-button" class="order-button" data-sku="${product.sku}">Put in cart</button>
+                        <a class="link-reviews">View reviews</a>
                    </div> 
                 </div>
                 <div class="description-container">
@@ -72,10 +65,10 @@ export class ProductDetailService {
                             <p>${product.authors}</p>
                         </div>
                         <div class="review">
-                            <h2>Review</h2>
+                            <h2 class="title-reviews" id="reviews">Review(s)</h2>
                             ${review.length
                 ? review
-                : "<p>Nog geen review(s) beschikbaar</p>"
+                : "<p class='noReview'>Nog geen review(s) beschikbaar</p>"
             }
                         </div>
                     </div>  
@@ -83,7 +76,51 @@ export class ProductDetailService {
             </div>     
         `;
 
+        detailDiv.querySelector(".link-reviews")?.addEventListener("click", () => {
+            const linkReview: Element | null = detailDiv.querySelector("#reviews");
+            linkReview?.scrollIntoView({ behavior: "smooth" });
+        });
+
         detailview.appendChild(detailDiv);
+
+        const orderButton: HTMLButtonElement = detailview.querySelector(".order-button") as HTMLButtonElement;
+        orderButton.addEventListener("click", async event => {
+            const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+            const productSku: string | null = button.getAttribute("data-sku");
+
+            if (productSku) {
+                console.log("Product sku:", productSku);
+
+                // Verstuur sku naar backend:
+                try {
+                    console.log("Verstuur naar backend:", productSku);
+                    const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ sku: productSku }),
+                    });
+
+                    if (!response.ok) {
+                        console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
+                    }
+                    if (response.ok) {
+                        const productevent: CustomEvent<{
+                            title: string;
+                        }> = new CustomEvent("product-added", {
+                            detail: { title: product.title },
+                        });
+                        document.dispatchEvent(productevent);
+                        window.location.href = "/shoppingCart";
+                    }
+                }
+                catch (error) {
+                    console.error("Netwerkfout bij toevoegen aan winkelwagen:", error);
+                }
+            }
+        });
     }
 
     public async fetchGames(): Promise<Product[] | undefined> {
@@ -112,7 +149,7 @@ export class ProductDetailService {
                 credentials: "include",
             });
             if (!response.ok) {
-                console.error("Fout bij het ophalen van producten:", response.status, response.statusText);
+                console.error("Fout bij het ophalen van reviews:", response.status, response.statusText);
                 return [];
             }
 
