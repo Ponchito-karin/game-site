@@ -27,4 +27,21 @@ describe("ReviewController", () => {
         const returned: Reviews[] = response._getJSONData() as Reviews[];
         expect(returned).toEqual(testReview);
     });
+
+    test("ReviewController failes", async () => {
+        // Arange
+        vi.spyOn(ReviewService.prototype, "getReviewOfProduct").mockRejectedValue(new Error("Database down"));
+        const reviewController: ReviewController = new ReviewController();
+        const request: MockRequest = createMockRequest();
+        const response: MockResponse = createMockResponse();
+
+        // Act
+        await reviewController.getReviewOfProduct(request, response);
+
+        // Assert
+        expect(response._getStatusCode()).toBe(500);
+
+        const body: { error: string } = response._getJSONData() as { error: string };
+        expect(body).toHaveProperty("error");
+    });
 });
