@@ -50,14 +50,6 @@ h1 {
     justify-content: center;
 }
 
-.product-title:hover {
-    text-decoration: underline;
-}
-
-.product-description:hover {
-    text-decoration: underline;
-}
-
 .price-button {
     display: flex;
     justify-content: space-between;
