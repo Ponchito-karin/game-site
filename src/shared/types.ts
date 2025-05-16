@@ -45,7 +45,6 @@ export interface Product {
     authors: string[];
     tags: string[];
     price: number;
-    review: Reviews;
 }
 
 /**
@@ -56,7 +55,7 @@ export interface Reviews {
     author: string;
     review_html: string;
     recommended: boolean;
-    created: Date;
+    created: string;
 }
 
 export type User = {

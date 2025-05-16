@@ -34,6 +34,7 @@ export class ProductDetailService {
             <div class="single-review">
                 <p class="review-author">${r.author}</p>
                 <div class="review-body">${r.review_html}</div>
+                <small>${r.created}</small>
             </div>
             `)
             .join("");
