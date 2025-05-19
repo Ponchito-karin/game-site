@@ -3,13 +3,13 @@ import type { User, Orders, Product } from "@shared/types";
 export class EmailService {
     private apiKey: string = "pb4sed2425_puuqaakiixoo63.AuCzsp4Uuv0gIcVY";
 
-    public constructor(_emailComponentView: HTMLElement, apiKey: string) {
+    public constructor(_emailComponentView: HTMLElement | null, apiKey: string) {
         this.apiKey = apiKey;
     }
 
     /**
-     * Sends an order confirmation email to the user.
-     * @param user - The user who placed the order.
+     * Sends an order confirmation email to the customer.
+     * @param user - The customer who placed the order.
      * @param order - The order details.
      */
     public async sendOrderConfirmationEmail(user: User, order: Orders): Promise<void> {
@@ -24,7 +24,8 @@ export class EmailService {
             }[];
             subject: string;
             html: string;
-        } = this.createEmailPayload(user, order);
+        } =
+ this.createEmailPayload(user, order);
 
         try {
             const response: Response = await this.sendEmailRequest(emailPayload);
@@ -34,27 +35,29 @@ export class EmailService {
                 this.handleError(error);
             }
             else {
-                console.log("Orderbevestiging succesvol verzonden naar:", user.email);
+                console.log("Order confirmation successfully sent to:", user.email);
             }
         }
         catch (err) {
-            console.error("Netwerkfout bij het verzenden van e-mail:", err);
-            alert("E-mailverzending is mislukt. Probeer het later opnieuw.");
+            console.error(" Network error while sending email:", err);
+            alert("Email sending failed. Please try again later.");
         }
     }
 
     /**
-     * Creates the email payload including recipient, subject, and content.
-     * @param user - The user to whom the email will be sent.
-     * @param order - The order details.
-     * @returns The email payload object.
+     * Constructs the email payload including sender, recipient, subject, and HTML content.
      */
-    private createEmailPayload(user: User, order: Orders): { from: { name: string; address: string }; to: { name: string; address: string }[]; subject: string; html: string } {
+    private createEmailPayload(user: User, order: Orders): {
+        from: { name: string; address: string };
+        to: { name: string; address: string }[];
+        subject: string;
+        html: string;
+    } {
         const htmlContent: string = this.composeEmailContent(user, order);
 
         return {
             from: {
-                name: "Webshop Team",
+                name: "LucaStars Team",
                 address: "you@hbo-ict.cloud",
             },
             to: [
@@ -63,15 +66,13 @@ export class EmailService {
                     address: user.email,
                 },
             ],
-            subject: `Orderbevestiging - Bestelling ${order.sku}`,
+            subject: `Order Confirmation - Order ${order.sku}`,
             html: htmlContent,
         };
     }
 
     /**
-     * Sends the email request to the backend.
-     * @param emailPayload - The email payload to be sent.
-     * @returns The response from the email service.
+     * Sends the constructed email via HTTP POST request.
      */
     private async sendEmailRequest(emailPayload: object): Promise<Response> {
         try {
@@ -86,62 +87,56 @@ export class EmailService {
             return response;
         }
         catch (err) {
-            console.error("Error sending email:", err);
-            throw new Error("E-mailverzending mislukt door netwerkfout.");
+            console.error("Failed to call email endpoint:", err);
+            throw new Error("Email sending failed due to a network error.");
         }
     }
 
     /**
-     * Handles errors that occur during email sending.
-     * @param errorMessage - The error message to be logged.
+     * Logs and alerts an error message if sending fails.
      */
     private handleError(errorMessage: string): void {
-        console.error("E-mailverzending mislukt:", errorMessage);
-        alert("Fout bij verzenden van orderbevestiging per e-mail.");
+        console.error("Email sending failed:", errorMessage);
+        alert("An error occurred while sending the order confirmation email.");
     }
 
     /**
-     * Composes the HTML content of the order confirmation email.
-     * @param user - The user who placed the order.
-     * @param order - The order details.
-     * @returns The HTML content string.
+     * Generates the full HTML content for the confirmation email.
      */
     private composeEmailContent(user: User, order: Orders): string {
-        const productListHtml: string = this.createProductListHtml(order.sku);
+        const productListHtml: string = this.createProductListHtml(order.products);
 
         return `
-            <h1>Bedankt voor je bestelling, ${user.firstName}!</h1>
-            <p>Hieronder vind je de details van je bestelling <strong>#${order.sku}</strong>.</p>
+            <h1>Thank you for your order, ${user.firstName}!</h1>
+            <p>Here are the details for your order <strong>#${order.sku}</strong>.</p>
             <table style="width:100%; border-collapse: collapse;" border="1" cellpadding="8">
                 <thead>
                     <tr>
                         <th>Product</th>
-                        <th>Prijs</th>
+                        <th>Price</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${productListHtml}
                     <tr>
-                        <td style="text-align:right;"><strong>Totaal:</strong></td>
+                        <td style="text-align:right;"><strong>Total:</strong></td>
                         <td style="text-align:right;"><strong>€${parseFloat(order.totalAmount).toFixed(2)}</strong></td>
                     </tr>
                 </tbody>
             </table>
-            <p>Je bestelling wordt binnenkort verwerkt. Dank voor je vertrouwen in onze webshop!</p>
-            <p><em>Met vriendelijke groet,<br>Webshop Team</em></p>
+            <p>Your order is being processed. Thank you for shopping with us!</p>
+            <p><em>Kind regards,<br>The LucaStars Team</em></p>
         `;
     }
 
     /**
-     * Creates the HTML for the list of products in the order.
-     * @param products - The list of products in the order.
-     * @returns The HTML string representing the product list.
+     * Creates the HTML rows for each product in the order.
      */
     private createProductListHtml(products: Product[]): string {
         return products.map(product => `
             <tr>
                 <td>${product.title}</td>
-            <td style="text-align:right;">€${Number(product.price).toFixed(2)}</td>
+                <td style="text-align:right;">€${Number(product.price).toFixed(2)}</td>
             </tr>
         `).join("");
     }
