@@ -76,10 +76,11 @@ export interface CartItem {
 }
 
 export interface Orders {
+    products: Product[];
     orderId: number;
     customerId: number;
     totalAmount: string;
     orderDate: number;
     discountId: number;
-    sku: Product[];
+    sku: string;
 }
