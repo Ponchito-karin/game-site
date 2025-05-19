@@ -6,8 +6,8 @@ import { DatabaseService } from "../services/DatabaseService";
 export class EmailController {
     private readonly emailService: EmailService;
 
-    public constructor(databaseService: DatabaseService) {
-        this.emailService = new EmailService(databaseService);
+    public constructor(databaseService: DatabaseService, emailService?: EmailService) {
+        this.emailService = emailService ?? new EmailService(databaseService);
     }
 
     // Method to handle sending order confirmation emails
