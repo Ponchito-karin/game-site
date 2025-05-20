@@ -13,23 +13,18 @@ export class EmailController {
     // Method to handle sending order confirmation emails
     public async getOrderDetails(req: Request, res: Response): Promise<void> {
         try {
-            const orderDetails: Orders = req.body as Orders;
+            const { user, order } = req.body as { user?: User; order?: Orders };
 
-            if (!orderDetails.orderId) {
+            if (!user || !order || !order.orderId) {
                 res.status(400).json({ error: "Invalid/Incomplete order " });
                 return;
             }
-            const getOrder: User | null = await this.emailService.getOrderDetails(orderDetails);
 
-            if (getOrder) {
-                res.status(200).json({ message: "Order confirmation email sent successfully" });
-            }
-            else {
-                res.status(502).json({ error: "Failed to send order confirmation email" });
-            }
+            await this.emailService.sendOrderConfirmationEmail(user, order);
+            res.status(200).json({ message: "Order confirmation email sent successfully" });
         }
         catch (error) {
-            console.error("Error sending email:", error);
+            console.error("[EmailController] Email sending failed:", error);
             res.status(500).json({ error: "Failed to send order confirmation email" });
         }
     }

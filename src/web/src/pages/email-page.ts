@@ -5,7 +5,7 @@ const mockUser: User = {
     customerId: 14,
     firstName: "Judith",
     lastName: "Tester",
-    email: "judith.rodriguez.martin@hva.com",
+    email: "judith.rodriguez.martin@hva.nl",
     countryName: "",
 };
 
