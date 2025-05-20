@@ -91,7 +91,7 @@ describe("<webshop-email>", () => {
                 detail: error,
             })
         );
-        expect(consoleErrorSpy).toHaveBeenCalledWith("Error sending e-mail:", error);
+        expect(consoleErrorSpy).toHaveBeenCalledWith("Email sending failed:", error);
 
         consoleErrorSpy.mockRestore();
     });
