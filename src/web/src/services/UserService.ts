@@ -67,7 +67,12 @@ export class UserService implements IProfileService {
         <p><strong>First Name:</strong> <span>${user.firstName}</span></p>
         <p><strong>Last Name:</strong> <span>${user.lastName}</span></p>
         <p><strong>E-mailadres:</strong> <span>${user.email}</span></p>
+        <p><strong>Postoce:</strong> <span>${user.postcode}</span></p>
+        <p><strong>City:</strong> <span>${user.city}</span></p>
+        <p><strong>Street name:</strong> <span>${user.street_name}</span></p>
+        <p><strong>Street Number:</strong> <span>${user.street_number}</span></p>
         <p><strong>Country:</strong> <span>${user.countryName}</span></p>
+
         <button id="editProfileBtn">Edit</button>
     </div>
     <form id="updateUserForm" style="display: none;">
@@ -84,6 +89,22 @@ export class UserService implements IProfileService {
             <input type="email" id="email" name="email" value="${user.email}" />
         </div>
         <div class="profile-field">
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" name="postcode" value="${user.postcode}" />
+        </div>
+         <div class="profile-field">
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city" value="${user.city}" />
+        </div>
+         <div class="profile-field">
+            <label for="street_name">Street name:</label>
+            <input type="text" id="street_name" name="street_name" value="${user.street_name}" />
+        </div>
+         <div class="profile-field">
+            <label for="street_number">Street number:</label>
+            <input type="text" id="street_number" name="street_number" value="${user.street_number}" />
+        </div>
+         <div class="profile-field">
             <label for="country">Country:</label>
             <input type="text" id="country" name="country" value="${user.countryName}" />
         </div>
@@ -121,11 +142,19 @@ export class UserService implements IProfileService {
             firstName: FormDataEntryValue;
             lastName: FormDataEntryValue;
             email: FormDataEntryValue;
+            postcode: FormDataEntryValue;
+            city: FormDataEntryValue;
+            street_name: FormDataEntryValue;
+            street_number: FormDataEntryValue;
             countryName: FormDataEntryValue;
         } = {
             firstName: formData.get("firstName") ?? "",
             lastName: formData.get("lastName") ?? "",
             email: formData.get("email") ?? "",
+            postcode: formData.get("postcode") ?? "",
+            city: formData.get("city") ?? "",
+            street_name: formData.get("street_name") ?? "",
+            street_number: formData.get("street_number") ?? "",
             countryName: formData.get("country") ?? "",
         };
 
