@@ -17,7 +17,7 @@ export class UserService implements IProfileService {
     public constructor(profileView: HTMLElement) {
         this._profileView = profileView;
         this.loadProfile().catch((_error: unknown) => {
-            console.error("error");
+            this.showError("There is an error trying to load profile.");
         });
     }
 
@@ -29,15 +29,19 @@ export class UserService implements IProfileService {
      *
      * @returns A promise that resolves with the loaded user data.
      */
+
     public async loadProfile(): Promise<User> {
+        this.clearError();
+
         const sessionCheck: Response = await fetch(`${VITE_API_URL}session`, {
             headers: { "Content-Type": "application/json" },
             credentials: "include",
         });
 
         if (!sessionCheck.ok) {
-            console.warn("No sessions found = profile is not retrieved");
-            this._profileView.innerHTML = "<p>Log in to see your profile.</p>";
+            this.showError("No found active sessions. Login to see your profile.");
+            this._profileView.innerHTML = "<p>Login to see your profile.</p>";
+            throw new Error("No active session.");
         }
 
         const response: Response = await fetch(`${VITE_API_URL}user`, {
@@ -45,8 +49,9 @@ export class UserService implements IProfileService {
         });
 
         if (!response.ok) {
-            console.error("Error trying to retrieve user's information:", response.status, response.statusText);
-            this._profileView.innerHTML = "<p>Login to see your profile's information.</p>";
+            this.showError("Cannot retrieve user's personal data.");
+            this._profileView.innerHTML = "<p>Cannot retrieve user's personal data</p>";
+            throw new Error("Error retrieving user's info.");
         }
 
         const responseData: { user: User } = await response.json() as { user: User };
@@ -63,6 +68,7 @@ export class UserService implements IProfileService {
      */
     public renderUserProfile(user: User): void {
         this._profileView.innerHTML = ` 
+    <div id="errorMessage"></div>
     <div id="userProfileDisplay">
         <p><strong>First Name:</strong> <span>${user.firstName}</span></p>
         <p><strong>Last Name:</strong> <span>${user.lastName}</span></p>
@@ -132,61 +138,104 @@ export class UserService implements IProfileService {
      *
      * @param event - The form submission event.
      */
+
     public async handleUpdateUser(event: Event): Promise<void> {
         event.preventDefault();
+        this.clearError();
 
         const form: HTMLFormElement = event.target as HTMLFormElement;
         const formData: FormData = new FormData(form);
 
+        const firstName: string = formData.get("firstName")?.toString().trim() ?? "";
+        const lastName: string = formData.get("lastName")?.toString().trim() ?? "";
+        const email: string = formData.get("email")?.toString().trim() ?? "";
+        const postcode: string = formData.get("postcode")?.toString().trim() ?? "";
+        const city: string = formData.get("city")?.toString().trim() ?? "";
+        const street_name: string = formData.get("street_name")?.toString().trim() ?? "";
+        const street_number: string = formData.get("street_number")?.toString().trim() ?? "";
+        const countryName: string = formData.get("country")?.toString().trim() ?? "";
+
+        const nameRegex: RegExp = /^[A-Za-zÀ-ÿ' ]+$/;
+        const numberRegex: RegExp = /^[0-9]+$/;
+
+        if (!nameRegex.test(firstName)) {
+            this.showError("First name cannot contain numbers or special characters.");
+            return;
+        }
+        if (!nameRegex.test(lastName)) {
+            this.showError("Last name cannot contain numbers or special characters.");
+            return;
+        }
+        if (!nameRegex.test(street_name)) {
+            this.showError("Street name cannot contain numbers or special characters.");
+            return;
+        }
+        if (!numberRegex.test(street_number)) {
+            this.showError("Street number must contain digits only.");
+            return;
+        }
+        if (!nameRegex.test(countryName)) {
+            this.showError("Country name cannot contain numbers or special characters.");
+            return;
+        }
+        if (!nameRegex.test(city)) {
+            this.showError("City name cannot contain numbers or special characters.");
+            return;
+        }
+
         const updatedUser: {
-            firstName: FormDataEntryValue;
-            lastName: FormDataEntryValue;
-            email: FormDataEntryValue;
-            postcode: FormDataEntryValue;
-            city: FormDataEntryValue;
-            street_name: FormDataEntryValue;
-            street_number: FormDataEntryValue;
-            countryName: FormDataEntryValue;
+            firstName: string;
+            lastName: string;
+            email: string;
+            postcode: string;
+            city: string;
+            street_name: string;
+            street_number: string;
+            countryName: string;
         } = {
-            firstName: formData.get("firstName") ?? "",
-            lastName: formData.get("lastName") ?? "",
-            email: formData.get("email") ?? "",
-            postcode: formData.get("postcode") ?? "",
-            city: formData.get("city") ?? "",
-            street_name: formData.get("street_name") ?? "",
-            street_number: formData.get("street_number") ?? "",
-            countryName: formData.get("country") ?? "",
+            firstName,
+            lastName,
+            email,
+            postcode,
+            city,
+            street_name,
+            street_number,
+            countryName,
         };
 
         try {
             const response: Response = await fetch(`${VITE_API_URL}user`, {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 credentials: "include",
                 body: JSON.stringify(updatedUser),
             });
 
             if (!response.ok) {
-                console.error("Failed to update user:", response.statusText);
-                alert("Failed to update profile.");
+                this.showError("Email address is already in used");
                 return;
             }
 
             const responseData: { user: User } = await response.json() as { user: User };
-            const user: User = responseData.user;
-            this.renderUserProfile(user);
-            console.log("Updated user data:", updatedUser);
+            this.renderUserProfile(responseData.user);
         }
         catch (error: unknown) {
-            if (error instanceof Error) {
-                console.error("Error updating user:", error.message);
-            }
-            else {
-                console.error("Error updating user:", error);
-            }
-            alert("Something went wrong while updating your profile.");
+            console.error("Error during profile update:", error);
+            this.showError("There is an error when trying to update user's profile.");
+        }
+    }
+
+    private showError(message: string): void {
+        const errorDiv: Element | null = this._profileView.querySelector("#errorMessage");
+        if (errorDiv) {
+            errorDiv.innerHTML = `<p class="error-message">${message}</p>`;
+        }
+    }
+
+    private clearError(): void {
+        const errorDiv: Element | null = this._profileView.querySelector("#errorMessage");
+        if (errorDiv) {
+            errorDiv.innerHTML = "";
         }
     }
 }

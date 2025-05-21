@@ -75,6 +75,16 @@ button {
 button:hover {
     background-color: #c49109;
 }
+
+.error-message {
+    color: #b00020;
+    background-color: #ffe0e0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
 `;
 
 /**
