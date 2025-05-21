@@ -13,7 +13,7 @@ describe("UserController - updateUser", () => {
     let mockSessionService: MockProxy<SessionService>;
     let mockProfileService: MockProxy<ProfileService>;
     const getUserIdBySessionMock: Mock = vi.fn().mockResolvedValue(1);
-    const updateUserProfileMock: Mock = vi.fn().mockResolvedValue(undefined);
+    const updateUserMock: Mock = vi.fn().mockResolvedValue(undefined);
 
     beforeEach(() => {
         // Mock services with bound methods
@@ -21,7 +21,7 @@ describe("UserController - updateUser", () => {
             getUserIdBySession: getUserIdBySessionMock,
         });
         mockProfileService = mock<ProfileService>({
-            updateUserProfile: updateUserProfileMock,
+            updateUserProfile: updateUserMock,
         });
 
         userController = new UserController(mockSessionService, mockProfileService);
@@ -52,7 +52,7 @@ describe("UserController - updateUser", () => {
         await userController.updateUser(req, res);
 
         expect(getUserIdBySessionMock).toHaveBeenCalledWith("valid-session-id");
-        expect(updateUserProfileMock).toHaveBeenCalledWith({
+        expect(updateUserMock).toHaveBeenCalledWith({
             customerId: mockUserId,
             firstName: "Jane",
             lastName: "Doe",

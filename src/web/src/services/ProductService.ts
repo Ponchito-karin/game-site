@@ -1,27 +1,47 @@
 import { Product } from "@shared/types";
-export class ProductService {
-    private _productview?: HTMLElement;
 
-    public constructor(productview: HTMLElement) {
+/**
+ * Fetch and sets data from products in a div in a container
+ */
+export class ProductService {
+    private _productview: HTMLElement;
+    private _errorElement?: HTMLElement;
+
+    public constructor(productview: HTMLElement, errorElement?: HTMLElement) {
         this._productview = productview;
+        this._errorElement = errorElement;
+
         void this.render();
     }
 
     public async render(): Promise<void> {
-        if (this._productview) {
-            await this.renderProductList(this._productview);
-        }
+        await this.renderProductList(this._productview, this._errorElement);
     }
 
-    public async renderProductList(container: HTMLElement): Promise<void> {
+    /**
+     * Fetches products and creates element for each product
+     * @param productss - The HTMLElement to fill with product
+     * @param error - Error
+     * @async
+     * @returns A promise that resolves when all products have been rendered
+     */
+    public async renderProductList(productsContainer: HTMLElement, errorElement?: HTMLElement): Promise<void> {
         const products: Product[] | undefined = await this.fetchProducts();
 
         if (!products) {
             console.error("No products fetched to render list.");
+
+            if (errorElement) {
+                errorElement.textContent = "An error occurred while loading the games...";
+                errorElement.classList.add("errorMessage");
+                errorElement.style.display = "block";
+            }
             return;
         }
 
-        container.innerHTML = ""; // Clear existing content before rendering
+        if (errorElement) {
+            errorElement.style.display = "none";
+        }
 
         products.forEach(product => {
             const shortDescriptionProduct: string = this.shortDescriptionProduct(product.description_html, 2);
@@ -35,10 +55,10 @@ export class ProductService {
                <div class="price-button">
                    <span class="price">€${product.price}</span>
                    <button class="order-button" data-sku="${product.sku}">Bestellen</button>
-                </div>            
+                </div> 
             `;
 
-            this._productview?.appendChild(productDiv);
+            productsContainer.appendChild(productDiv);
 
             const orderButton: HTMLButtonElement = productDiv.querySelector(".order-button") as HTMLButtonElement;
 
@@ -49,7 +69,7 @@ export class ProductService {
                 if (productSku) {
                     console.log("Product sku:", productSku);
 
-                    // Verstuur naar backend:
+                    // Verstuur sku naar backend:
                     try {
                         console.log("Verstuur naar backend:", productSku);
                         const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
@@ -64,8 +84,13 @@ export class ProductService {
                         if (!response.ok) {
                             console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
                         }
-                        else {
-                            console.log("Product succesvol toegevoegd aan winkelwagen");
+                        if (response.ok) {
+                            const productevent: CustomEvent<{
+                                title: string;
+                            }> = new CustomEvent("product-added", {
+                                detail: { title: product.title },
+                            });
+                            document.dispatchEvent(productevent);
                         }
                     }
                     catch (error) {
@@ -90,7 +115,6 @@ export class ProductService {
             }
 
             const products: Product[] = await response.json() as Product[];
-            console.log("Opgehaalde producten uit API:", products);
             return products;
         }
         catch (error) {
@@ -100,12 +124,21 @@ export class ProductService {
         }
     }
 
+    /**
+     * Strips html and returns the first 2 sentences of a product descript
+     * @param html the full html string
+     * @param count - number of sentences to include
+     * @returns A plain text form 2 sentences and ends with ...
+     */
     public shortDescriptionProduct(html: string, count: number = 2): string {
+        /* it removes al html tags, like <strong></strong>. You get normal text. */
         const plainText: string = html.replace(/<\/?[^>]+(>|$)/g, "");
-        // Split by sentence endings followed by one or more spaces
+        /* Sees characters(.,!) It splits the text after each sentence. */
         const sentences: string[] = plainText.split(/(?<=[.!?])\s+/);
+        /* Paste two sentences together */
         const shortText: string = sentences.slice(0, count).join(" ");
 
+        /* Displays a maximum of two sentences and ends with ... if there are multiple sentences. */
         return shortText + (sentences.length > count ? "..." : "");
     }
 }

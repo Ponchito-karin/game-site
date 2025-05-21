@@ -85,6 +85,7 @@ describe("UserController - updateUser", () => {
     beforeEach(() => {
         mockSessionService = {
             createSession: vi.fn(),
+            getSessionIdByUserId: getUserIdBySessionMock,
             getUserIdBySession: getUserIdBySessionMock,
             deleteSession: vi.fn(),
             deleteExpiredSessions: vi.fn(),

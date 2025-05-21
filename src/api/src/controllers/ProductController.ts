@@ -1,12 +1,28 @@
 import { ProductDatabaseService } from "@api/services/ProductDatabaseService";
+import { Product } from "@shared/types";
 import { Response, Request } from "express";
 
+/**
+ * Controller for al product related endpoints
+ *
+ * @remarks
+ * - Uses ProductDatabaseService to fetch product data.
+ */
 export class ProductController {
+    /** Service to fetch data of products from database */
     private readonly productService = new ProductDatabaseService();
 
+    /**
+     * Fetches all products and sends them as JSON response.
+     *
+     * @param _req - Express request object (unused)
+     * @param res - Express response object for sending data
+     * @returns - A promise that resolves to void after responding
+     * @throws - Send HTPP 500 if product retrieval fails.
+     */
     public async getProducts(_req: Request, res: Response): Promise<void> {
         try {
-            const products: unknown[] = await this.productService.getAllProducts();
+            const products: Product[] = await this.productService.getAllProducts();
             res.status(200).json(products);
         }
         catch (error) {

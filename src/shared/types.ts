@@ -31,8 +31,11 @@ export type RegisterResponse = {
     sessionId?: string;
 };
 
+/**
+ * Interface of products in database
+ */
 export interface Product {
-    sku: string;
+    sku: number;
     title: string;
     thumbnail: string;
     images: string[];
@@ -45,6 +48,9 @@ export interface Product {
     Reviews?: [];
 }
 
+/**
+ * Interface of reviews from the games
+ */
 export interface Reviews {
     Author: string;
     ReviewMarkdown: string;
@@ -80,5 +86,11 @@ export interface CartItem {
     sku: string; // Unieke identifier voor het product
     title: string; // Naam van het product
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
-    images: string[]; // Een array van afbeeldings-URL's van het product
+    thumbnail: string; // Een array van afbeeldings-URL's van het product
 }
+/**
+ * Represents the response after a login.
+ */
+export type LoginResponse = {
+    userId: number;
+};
