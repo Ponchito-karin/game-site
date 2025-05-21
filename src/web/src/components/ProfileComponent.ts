@@ -17,7 +17,7 @@ h1 {
 .profile-container {
     background-color: #373E98;
     border: 4px solid #ECAE20;
-    padding: 2.5rem 2rem;
+    padding: 1rem 2rem;
     color: white;
     margin: 2rem auto;
     display: flex;
