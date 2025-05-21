@@ -3,6 +3,11 @@ import { EmailService } from "../services/EmailService";
 import { Orders, User } from "@shared/types";
 import { DatabaseService } from "../services/DatabaseService";
 
+interface EmailRequestBody {
+    user: User;
+    order: Orders;
+}
+
 export class EmailController {
     private readonly emailService: EmailService;
 
@@ -10,21 +15,26 @@ export class EmailController {
         this.emailService = emailService ?? new EmailService(databaseService);
     }
 
-    // Method to handle sending order confirmation emails
     public async getOrderDetails(req: Request, res: Response): Promise<void> {
         try {
-            const { user, order } = req.body as { user?: User; order?: Orders };
+            const { user, order } = req.body as Partial<EmailRequestBody>;
 
-            if (!user || !order || !order.orderId) {
-                res.status(400).json({ error: "Invalid/Incomplete order " });
+            if (!order?.orderId || !user) {
+                res.status(400).json({ error: "Invalid/Incomplete order" });
                 return;
             }
 
-            await this.emailService.sendOrderConfirmationEmail(user, order);
+            const result: true | null = await this.emailService.sendOrderConfirmationEmail(user, order);
+
+            if (result === null) {
+                res.status(502).json({ error: "Failed to send order confirmation email" });
+                return;
+            }
+
             res.status(200).json({ message: "Order confirmation email sent successfully" });
         }
         catch (error) {
-            console.error("[EmailController] Email sending failed:", error);
+            console.error("Error sending email:", error);
             res.status(500).json({ error: "Failed to send order confirmation email" });
         }
     }

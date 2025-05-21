@@ -2,6 +2,7 @@ import { Orders, User } from "@shared/types";
 import { DatabaseService } from "./DatabaseService";
 import { PoolConnection, RowDataPacket } from "mysql2/promise";
 import dotenv from "dotenv";
+
 dotenv.config();
 
 export class EmailService {
@@ -15,7 +16,8 @@ export class EmailService {
     public async getOrderDetails(order: Orders): Promise<User | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
         try {
-            const query: "\n                SELECT c.firstName, c.lastName, c.email\n                FROM orders o\n                JOIN customer c ON o.customerId = c.customerId\n                WHERE o.orderId = ?\n            " = `
+            const query: "\n                SELECT c.firstName, c.lastName, c.email\n                FROM orders o\n                JOIN customer c ON o.customerId = c.customerId\n                WHERE o.orderId = ?\n            " =
+ `
                 SELECT c.firstName, c.lastName, c.email
                 FROM orders o
                 JOIN customer c ON o.customerId = c.customerId
@@ -32,7 +34,7 @@ export class EmailService {
         }
     }
 
-    public async sendOrderConfirmationEmail(user: User, order: Orders): Promise<void> {
+    public async sendOrderConfirmationEmail(user: User, order: Orders): Promise<true | null> {
         console.log(`[EmailService] Attempting to send email to: ${user.email} for order ${order.sku}`);
 
         const payload: {
@@ -53,20 +55,24 @@ export class EmailService {
             html: this.composeEmailContent(user, order),
         };
 
-        const response: Response = await fetch("https://api.hbo-ict.cloud/mail", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${this.apiKey}`,
-            },
-            body: JSON.stringify(payload),
-        });
+        try {
+            const response: Response = await fetch("https://api.hbo-ict.cloud/mail", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${this.apiKey}`,
+                },
+                body: JSON.stringify(payload),
+            });
 
-        const responseText: string = await response.text();
-        console.log("[EmailService] Mail API response:", response.status, responseText);
+            const responseText: string = await response.text();
+            console.log("[EmailService] Mail API response:", response.status, responseText);
 
-        if (!response.ok) {
-            throw new Error(`Email sending failed: ${responseText}`);
+            return response.ok ? true : null;
+        }
+        catch (error) {
+            console.error("[EmailService] Email sending error:", error);
+            return null;
         }
     }
 
