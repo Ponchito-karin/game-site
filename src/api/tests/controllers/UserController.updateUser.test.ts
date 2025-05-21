@@ -13,6 +13,7 @@ describe("UserController - updateUser", () => {
     let mockSessionService: MockProxy<SessionService>;
     let mockProfileService: MockProxy<ProfileService>;
     const getUserIdBySessionMock: Mock = vi.fn().mockResolvedValue(1);
+    const updateUserProfileMock: Mock = vi.fn().mockResolvedValue(undefined);
 
     beforeEach(() => {
         // Mock services with bound methods
@@ -20,7 +21,7 @@ describe("UserController - updateUser", () => {
             getUserIdBySession: getUserIdBySessionMock,
         });
         mockProfileService = mock<ProfileService>({
-            updateUserProfile: vi.fn().mockResolvedValue(undefined),
+            updateUserProfile: updateUserProfileMock,
         });
 
         userController = new UserController(mockSessionService, mockProfileService);
@@ -32,6 +33,10 @@ describe("UserController - updateUser", () => {
                 firstName: "Jane",
                 lastName: "Doe",
                 email: "jane.doe@example.com",
+                postcode: "1012BA",
+                city: "Amsterdam",
+                street_name: "Zeedijk",
+                street_number: 69,
                 countryName: "Netherlands",
             } as UpdateUserBody,
             cookies: { session: "valid-session-id" },
@@ -47,11 +52,15 @@ describe("UserController - updateUser", () => {
         await userController.updateUser(req, res);
 
         expect(getUserIdBySessionMock).toHaveBeenCalledWith("valid-session-id");
-        expect(mockProfileService.updateUserProfile).toHaveBeenCalledWith({
+        expect(updateUserProfileMock).toHaveBeenCalledWith({
             customerId: mockUserId,
             firstName: "Jane",
             lastName: "Doe",
             email: "jane.doe@example.com",
+            postcode: "1012BA",
+            city: "Amsterdam",
+            street_name: "Zeedijk",
+            street_number: 69,
             countryName: "Netherlands",
         });
 
@@ -63,6 +72,10 @@ describe("UserController - updateUser", () => {
                 firstName: "Jane",
                 lastName: "Doe",
                 email: "jane.doe@example.com",
+                postcode: "1012BA",
+                city: "Amsterdam",
+                street_name: "Zeedijk",
+                street_number: 69,
                 countryName: "Netherlands",
             },
         });
@@ -99,6 +112,10 @@ describe("UserController - updateUser", () => {
                 firstName: "Jane",
                 lastName: "Doe",
                 email: "jane.doe@example.com",
+                postcode: "1012BA",
+                city: "Amsterdam",
+                street_name: "Zeedijk",
+                street_number: 69,
                 countryName: "Netherlands",
             },
             cookies: { session: "valid-session-id" },
