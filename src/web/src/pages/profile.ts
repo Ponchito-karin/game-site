@@ -29,6 +29,8 @@ export class ProfilePageComponent extends HTMLElement {
             return;
         }
 
+        this.shadowRoot.innerHTML = "";
+
         const styleElement: HTMLStyleElement = document.createElement("style");
         styleElement.textContent = css`
             .page-container {
@@ -58,8 +60,8 @@ export class ProfilePageComponent extends HTMLElement {
             </div>
         `;
 
-        this.shadowRoot.firstChild?.remove();
-        this.shadowRoot.append(element);
+        this.shadowRoot.appendChild(styleElement);
+        this.shadowRoot.appendChild(element);
     }
 }
 

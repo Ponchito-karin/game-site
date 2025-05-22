@@ -20,6 +20,9 @@ export class ShoppingCartService {
 
             const cartItems: CartItem[] = await response.json() as CartItem[];
             console.log("Ontvangen winkelwagenitems:", cartItems);
+            cartItems.forEach(item => {
+                console.log("Item:", item); // Log elk item afzonderlijk om te controleren of thumbnail aanwezig is
+            });
 
             // Check of het echt een array is
             if (!Array.isArray(cartItems)) {
@@ -39,15 +42,10 @@ export class ShoppingCartService {
         container.innerHTML = "";
 
         cartItems.forEach(item => {
-            const imageUrl: string = Array.isArray(item.images) && item.images.length > 0
-                ? item.images[0]
-                : "https://via.placeholder.com/50"; // fallback image
-
-            console.log("Afbeelding URL:", imageUrl); // Log de
             const li: HTMLElement = document.createElement("li");
             li.innerHTML = `
                 <div class="cart-item">
-                    <img src="${imageUrl}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
+                    <img src="${item.thumbnail}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
                     <div>
                         <h3>${item.title}</h3>
                         <p>Prijs: €${item.price}</p>
@@ -80,9 +78,13 @@ export class ShoppingCartService {
     // Verwijder item uit de winkelwagen
     public async removeItem(sku: string): Promise<void> {
         try {
-            const response: Response = await fetch(`${VITE_API_URL}cart/${sku}`, {
+            const response: Response = await fetch(`${VITE_API_URL}cart/delete`, {
                 method: "DELETE",
                 credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ sku }),
             });
 
             if (!response.ok) {

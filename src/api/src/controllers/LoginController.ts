@@ -23,7 +23,7 @@ export class LoginController {
             return;
         }
 
-        const sessionId: string | undefined = await this._sessionService.createSession(customerId);
+        const sessionId: string | undefined = await this._sessionService.getSessionIdByUserId(customerId);
         res.cookie("session", sessionId).status(200).json({ userId: customerId });
         console.log("Login POST endpoint aangeroepen");
     }

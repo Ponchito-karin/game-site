@@ -10,7 +10,7 @@ type SessionQueryResult = {
 
 export class SessionService implements ISessionService {
     private static readonly OneMinuteInMilliseconds = 60_000;
-    private static readonly ExpirationTimeInMinutes = 60;
+    private static readonly ExpirationTimeInMinutes = 240;
 
     private readonly _databaseService: DatabaseService = new DatabaseService();
 
@@ -35,6 +35,45 @@ export class SessionService implements ISessionService {
         catch (e: unknown) {
             throw new Error(`Failed to create session: ${e}`);
         }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async getSessionIdByUserId(userId: number): Promise<string | undefined> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+        try {
+            const result: SessionQueryResult[] = await this._databaseService.query<SessionQueryResult[]>(
+                connection,
+                `
+                SELECT id
+                FROM session
+                WHERE userId = ?
+                `,
+                userId
+            );
+
+            if (result.length === 0) {
+                await this.createSession(userId);
+
+                // Session gets retrieved again after creating a new one.
+                const result: SessionQueryResult[] = await this._databaseService.query<SessionQueryResult[]>(
+                    connection,
+                    `
+                    SELECT id
+                    FROM session
+                    WHERE userId = ?
+                    `,
+                    userId
+                );
+                return result[0].id;
+            }
+            return result[0].id;
+        }
+        catch (e: unknown) {
+            throw new Error(`Failed to get user from session: ${e}`);
+        }
+
         finally {
             connection.release();
         }

@@ -119,7 +119,7 @@ export class IndexPageComponent extends HTMLElement {
                         Welcome to the LucaStars Webshop!
                         Discover a world of exciting games tailored to your interests. Browse through our categories or use the search bar to quickly find exactly what you're looking for.
                         </p>
-                        <button>Shop Now</button>
+                        <button onclick="window.location.href = '/product-page.html'">Shop Now</button>
                     </div>
                     <webshop-slider></webshop-slider>
                     <!-- <webshop-welcome></webshop-welcome> -->
@@ -127,7 +127,7 @@ export class IndexPageComponent extends HTMLElement {
                     <webshop-product></webshop-product>
                     </main>
                 <webshop-footer></webshop-footer>
-                
+                <div id="slider-error" class="errorMessage" style="display:none;"></div>
             </div>
         `;
 
