@@ -5,6 +5,8 @@ import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
 import { LoginController } from "./controllers/LoginController";
+import { EmailController } from "./controllers/EmailController";
+import { DatabaseService } from "./services/DatabaseService";
 
 // Create a router
 export const router: Router = Router();

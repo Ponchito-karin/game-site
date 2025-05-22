@@ -94,3 +94,13 @@ export interface CartItem {
 export type LoginResponse = {
     userId: number;
 };
+
+export interface Orders {
+    products: Product[];
+    orderId: number;
+    customerId: number;
+    totalAmount: string;
+    orderDate: number;
+    discountId: number;
+    sku: string;
+}
