@@ -26,6 +26,10 @@ describe("ProfileService - getUserProfile", () => {
             firstName: "John",
             lastName: "Doe",
             email: "john.doe@example.com",
+            postcode: "1012AA",
+            city: "Madrid",
+            street_name: "Hama",
+            street_number: 32,
             countryName: "USA",
         };
 

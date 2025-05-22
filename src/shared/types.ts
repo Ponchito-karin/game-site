@@ -64,6 +64,10 @@ export type User = {
     firstName: string;
     lastName: string;
     email: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: number;
     countryName: string;
 };
 
@@ -71,6 +75,10 @@ export type UpdateUserBody = {
     firstName: string;
     lastName: string;
     email: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: number;
     countryName: string;
 };
 
