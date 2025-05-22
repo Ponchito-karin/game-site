@@ -19,12 +19,35 @@ export class SliderComponent extends HTMLElement {
         this.attachShadow({ mode: "open" });
         this.render(); // Render the basic slider structure (container, controls)
 
+        document.addEventListener("product-added", event => {
+            this.handleProductAdded(event as CustomEvent<{ title: string }>);
+        });
         // Load and render products asynchronously
         // Use requestAnimationFrame to ensure shadow DOM is ready before querying elements
         requestAnimationFrame(() => {
             void this.loadAndRenderProducts(); // Call the method
             this.addResizeListener(); // Add resize listener after initial setup
         });
+    }
+
+    private handleProductAdded(event: CustomEvent<{ title: string }>): void {
+        const { title } = event.detail;
+        this.showFeedback(`Product ${title} is added to your cart`);
+    }
+
+    public showFeedback(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const feedback: HTMLElement = this.shadowRoot.querySelector(".feedback") as HTMLElement;
+        if (feedback instanceof HTMLElement) {
+            feedback.textContent = message;
+            feedback.classList.add("show");
+
+            // Verberg na 3 seconden
+            setTimeout(() => {
+                feedback.classList.remove("show");
+            }, 3000);
+        }
     }
 
     public disconnectedCallback(): void {
@@ -137,7 +160,6 @@ export class SliderComponent extends HTMLElement {
                                     detail: { title: product.title },
                                 });
                                 document.dispatchEvent(productevent);
-                                window.location.href = "/shoppingCart";
                             }
                         }
                         catch (error) {
@@ -181,6 +203,7 @@ export class SliderComponent extends HTMLElement {
         }
 
         .slider-wrapper {
+             width: 100%;
             overflow: hidden;
         }
 
@@ -301,6 +324,26 @@ export class SliderComponent extends HTMLElement {
             cursor: not-allowed;
         }
 
+        .feedback {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4BB543;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .feedback.show {
+            opacity: 1;
+        }   
+
         /* Responsive Layout */
         @media (min-width: 992px) {
             .slide {
@@ -332,6 +375,7 @@ export class SliderComponent extends HTMLElement {
                     <button class="prev-button" aria-label="Previous Slide">&#10094;</button>
                     <button class="next-button" aria-label="Next Slide">&#10095;</button>
                 </div>
+                <div class="feedback">Item toegevoegd aan winkelmand!</div>
             </div>
         `;
 

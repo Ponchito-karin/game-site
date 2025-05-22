@@ -54,8 +54,6 @@ export interface Reviews {
     sku: string;
     author: string;
     review_html: string;
-    recommended: boolean;
-    created: string;
 }
 
 export type User = {

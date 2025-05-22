@@ -18,6 +18,10 @@ export class ReviewService implements IReviewService {
 
             return reviewOfProduct;
         }
+        catch (error) {
+            console.error("Gefaald om reviews van de games op te halen");
+            throw error;
+        }
         finally {
             connection.release();
         }
