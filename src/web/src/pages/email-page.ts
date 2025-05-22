@@ -6,12 +6,16 @@ const mockUser: User = {
     firstName: "Judith",
     lastName: "Tester",
     email: "judith.rodriguez.martin@hva.nl",
-    countryName: "",
+    countryName: "Spain",
+    postcode: "1012BA",
+    city: "Madrid",
+    street_name: "Hama",
+    street_number: 66,
 };
 
 const mockProducts: Product[] = [
     {
-        sku: "p1", title: "The detective", price: 19.99,
+        sku: 1, title: "The detective", price: 19.99,
         thumbnail: "",
         images: [],
         description_md: "",
@@ -21,7 +25,7 @@ const mockProducts: Product[] = [
         tags: [],
     },
     {
-        sku: "p2", title: "The mental hospital", price: 19.99,
+        sku: 2, title: "The mental hospital", price: 19.99,
         thumbnail: "",
         images: [],
         description_md: "",

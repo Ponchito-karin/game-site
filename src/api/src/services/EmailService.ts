@@ -16,9 +16,9 @@ export class EmailService {
     public async getOrderDetails(order: Orders): Promise<User | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
         try {
-            const query: "\n                SELECT c.firstName, c.lastName, c.email\n                FROM orders o\n                JOIN customer c ON o.customerId = c.customerId\n                WHERE o.orderId = ?\n            " =
+            const query: "\n                SELECT c.firstName, c.lastName, c.email, postcode, city, street_name, street_number, countryName\n                FROM orders o\n                JOIN customer c ON o.customerId = c.customerId\n                WHERE o.orderId = ?\n            " =
  `
-                SELECT c.firstName, c.lastName, c.email
+                SELECT c.firstName, c.lastName, c.email, postcode, city, street_name, street_number, countryName
                 FROM orders o
                 JOIN customer c ON o.customerId = c.customerId
                 WHERE o.orderId = ?
