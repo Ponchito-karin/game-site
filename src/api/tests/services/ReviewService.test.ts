@@ -11,7 +11,7 @@ describe("ReviewService", () => {
     test("getReviewOfProduct succeeds", async () => {
         // Arrange
         const testReview: Reviews[] = [
-            { sku: "g", author: "mick", review_html: "Werkt dite?", recommended: true, created: "2025-04-17T13:12:23.000Z" },
+            { sku: "g", author: "mick", review_html: "Werkt dite?" },
         ];
         const sku: string = testReview[0].sku;
 

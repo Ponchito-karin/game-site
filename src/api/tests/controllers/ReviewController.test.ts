@@ -12,7 +12,7 @@ describe("ReviewController", () => {
     test("ReviewController succeeds", async () => {
         // Arange
         const testReview: Reviews[] = [
-            { sku: "g", author: "mick", review_html: "Werkt dite?", recommended: true, created: "2025-04-17T13:12:23.000Z" },
+            { sku: "g", author: "mick", review_html: "Werkt dite?" },
         ];
         vi.spyOn(ReviewService.prototype, "getReviewOfProduct").mockResolvedValue(testReview);
         const reviewController: ReviewController = new ReviewController();

@@ -18,7 +18,7 @@ describe("ShoppingCartDatabaseService", () => {
 
         // Mock de query methode van de mockDatabaseService
         const expectedProduct: Product[] = [{
-            sku: 11,
+            sku: "11",
             title: "Mock Product",
             price: 49.99,
             thumbnail: "mock.jpg",
