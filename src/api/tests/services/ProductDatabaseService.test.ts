@@ -11,7 +11,7 @@ describe("ProductDatabaseService", () => {
     test("getAllProducts succeeds", async () => {
         // Arange
         const testProduct: Product[] = [
-            { sku: 1, title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: [""], tags: [""], price: 9.99 },
+            { sku: "g", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: [""], tags: [""], price: 9.99 },
         ];
 
         const productDatabaseService: ProductDatabaseService = new ProductDatabaseService();
