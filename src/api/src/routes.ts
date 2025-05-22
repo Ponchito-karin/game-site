@@ -5,12 +5,9 @@ import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
 import { LoginController } from "./controllers/LoginController";
-
+import { ReviewController } from "./controllers/ReviewController";
 import { ZipcodeController } from "./controllers/ZipcodeController";
 import { CountryController } from "./controllers/CountryController";
-
-import { ReviewController } from "./controllers/ReviewController";
-
 
 // Create a router
 export const router: Router = Router();
@@ -28,13 +25,11 @@ const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
 const loginController: LoginController = new LoginController();
 const reviewController: ReviewController = new ReviewController();
-
 const zipcodeController: ZipcodeController = new ZipcodeController();
 const countryController: CountryController = new CountryController();
 
 router.post("/zipcode", (req, res) => zipcodeController.lookupAddress(req, res));
 router.get("/countries", (req, res) => countryController.getCountries(req, res));
-
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
 // the registration route
