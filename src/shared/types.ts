@@ -19,6 +19,7 @@ export type RegisterRequest = {
     city: string;
     street_name: string;
     street_number: string;
+    state?: string;
 };
 
 /**
@@ -84,10 +85,39 @@ export interface CartItem {
     title: string; // Naam van het product
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
     thumbnail: string; // Een array van afbeeldings-URL's van het product
-}
+};
 /**
  * Represents the response after a login.
  */
 export type LoginResponse = {
     userId: number;
+};
+
+/**
+ * Interface of ZipcodeApiResponse
+ */
+export interface ZipcodeApiResponse {
+    countryCode: string;
+    postalCode: string;
+    houseNumber: string;
+    street: string;
+    city: string;
+    state: string;
+    [key: string]: unknown;
+};
+/**
+ * Interface of ZipcodeApiRequest
+ */
+export interface ZipcodeApiRequest {
+    countryCode: string;
+    postalCode: string;
+    houseNumber: string;
+};
+/**
+ * Interface of Country
+ */
+export interface Country {
+    id: number;
+    name: string;
+    code: string;
 };
