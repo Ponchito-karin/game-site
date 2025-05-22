@@ -5,6 +5,7 @@ import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
 import { LoginController } from "./controllers/LoginController";
+import { ZipcodeController } from "./controllers/ZipcodeController";
 
 // Create a router
 export const router: Router = Router();
@@ -21,6 +22,8 @@ const userController: UserController = new UserController();
 const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
 const loginController: LoginController = new LoginController();
+const zipcodeController: ZipcodeController = new ZipcodeController();
+router.post("/zipcode", (req, res) => zipcodeController.lookupAddress(req, res)); // <--- NEW ROUTE
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
