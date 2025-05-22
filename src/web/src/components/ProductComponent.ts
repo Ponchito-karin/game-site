@@ -55,6 +55,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
+    cursor: pointer;
 }
 
 .price {

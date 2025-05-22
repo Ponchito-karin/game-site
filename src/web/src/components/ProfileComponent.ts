@@ -17,7 +17,7 @@ h1 {
 .profile-container {
     background-color: #373E98;
     border: 4px solid #ECAE20;
-    padding: 2.5rem 2rem;
+    padding: 1rem 2rem;
     color: white;
     margin: 2rem auto;
     display: flex;
@@ -75,6 +75,16 @@ button {
 button:hover {
     background-color: #c49109;
 }
+
+.error-message {
+    color: #b00020;
+    background-color: #ffe0e0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
 `;
 
 /**
