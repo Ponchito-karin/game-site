@@ -319,7 +319,7 @@ export class NavigationComponent extends HTMLElement {
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
                         </svg>
                         </a>
-                      <a href="/shoppingCart" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
+                      <a href="/shoppingCart.html" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                       </a>
                   </div>

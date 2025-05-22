@@ -1,5 +1,5 @@
 variables:
-    DEPLOY_HIC: "true"
+    DEPLOY_HIC: "false"
     DEPLOY_PAGES: "true"
 
 workflow:

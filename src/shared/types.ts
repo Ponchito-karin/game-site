@@ -61,6 +61,10 @@ export type User = {
     firstName: string;
     lastName: string;
     email: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: number;
     countryName: string;
 };
 
@@ -68,6 +72,10 @@ export type UpdateUserBody = {
     firstName: string;
     lastName: string;
     email: string;
+    postcode: string;
+    city: string;
+    street_name: string;
+    street_number: number;
     countryName: string;
 };
 
@@ -77,3 +85,9 @@ export interface CartItem {
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
     thumbnail: string; // Een array van afbeeldings-URL's van het product
 }
+/**
+ * Represents the response after a login.
+ */
+export type LoginResponse = {
+    userId: number;
+};

@@ -9,64 +9,53 @@ const styles: string = css`
 h1 {
     text-align: center;
     color: #ECAE20;
-    font-size: 2rem;
-    margin-bottom: 2rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
 }
 
 .profile-container {
     background-color: #373E98;
     border: 4px solid #ECAE20;
-    padding: 2rem 2.5rem;
+    padding: 1rem 2rem;
     color: white;
     margin: 2rem auto;
     display: flex;
     flex-direction: column;
+    gap: 1.5rem;
     min-height: 56vh;
-    gap: 2rem;
-    border-radius: 1rem;
+    border-radius: 0.75rem;
     width: 100%;
-    max-width: 500px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    max-width: 480px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     box-sizing: border-box;
 }
 
-#userProfileDisplay p,
+
 .profile-field {
-    margin: 0.5rem 0;
-    font-size: 1.05rem;
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding-bottom: 0.25rem;
-}
-
-#userProfileDisplay strong,
-.profile-field label {
-    flex: 1;
-    font-weight: bold;
-    color: white;
-    text-align: left;
-    font-size: 1.05rem;
-}
-
-#userProfileDisplay p span,
-.profile-field input {
-    flex: 2;
-    text-align: right;
-    font-size: 1.05rem;
-    color: white;
-    background-color: transparent;
-    border: none;
-    outline: none;
-    padding: 0;
-    font-weight: 500;
-}
-
-#updateUserForm {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.25rem;
+}
+
+.profile-field label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: left;
+}
+
+.profile-field input {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.4rem 0;
+    outline: none;
+    transition: all 0.2s ease;
 }
 
 button {
@@ -75,8 +64,8 @@ button {
     color: #191A23;
     border: none;
     padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    font-size: 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease;
@@ -84,8 +73,18 @@ button {
 }
 
 button:hover {
-    background-color: #b07d05;
+    background-color: #c49109;
 }
+
+.error-message {
+    color: #b00020;
+    background-color: #ffe0e0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
 `;
 
 /**
