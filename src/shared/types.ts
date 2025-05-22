@@ -88,6 +88,9 @@ export type LoginResponse = {
     userId: number;
 };
 
+/**
+ * Interface of ZipcodeApiResponse
+ */
 export interface ZipcodeApiResponse {
     countryCode: string;
     postalCode: string;
@@ -97,9 +100,19 @@ export interface ZipcodeApiResponse {
     state: string;
     [key: string]: unknown;
 };
-
+/**
+ * Interface of ZipcodeApiRequest
+ */
 export interface ZipcodeApiRequest {
     countryCode: string;
     postalCode: string;
     houseNumber: string;
+};
+/**
+ * Interface of Country
+ */
+export interface Country {
+    id: number;
+    name: string;
+    code: string;
 };
