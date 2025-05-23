@@ -57,7 +57,7 @@ describe("<webshop-profile>", () => {
         const container: Element | null = shadow.querySelector("#profileContainer");
 
         // Assertions.
-        expect(heading?.textContent).toBe("Profielinformatie");
+        expect(heading?.textContent).toBe("Profile");
         expect(container?.innerHTML).toContain("testuser");
 
         // Clean up the DOM after the test.
