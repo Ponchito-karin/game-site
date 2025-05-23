@@ -184,7 +184,7 @@ export class ProfileComponent extends HTMLElement {
                         <p>${user.email}</p>
                     </div>
                     <div class="profile-content">
-                        <h1>Profielinformatie</h1>
+                        <h1>Profile</h1>
                         <div id="profileContainer"></div>
                     </div>
                 </div>
