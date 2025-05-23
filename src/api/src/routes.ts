@@ -5,6 +5,9 @@ import { ProductController } from "./controllers/ProductController";
 import { ShoppingCartController } from "./controllers/ShoppingCartController";
 import { UserController } from "./controllers/UserController";
 import { LoginController } from "./controllers/LoginController";
+import { ReviewController } from "./controllers/ReviewController";
+import { ZipcodeController } from "./controllers/ZipcodeController";
+import { CountryController } from "./controllers/CountryController";
 
 // Create a router
 export const router: Router = Router();
@@ -21,7 +24,12 @@ const userController: UserController = new UserController();
 const registerController: RegisterController = new RegisterController();
 const productController: ProductController = new ProductController();
 const loginController: LoginController = new LoginController();
+const reviewController: ReviewController = new ReviewController();
+const zipcodeController: ZipcodeController = new ZipcodeController();
+const countryController: CountryController = new CountryController();
 
+router.post("/zipcode", (req, res) => zipcodeController.lookupAddress(req, res));
+router.get("/countries", (req, res) => countryController.getCountries(req, res));
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
 // the registration route
@@ -33,14 +41,12 @@ router.delete("/cart/delete", (req, res) => shoppingCartController.removeItemFro
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));
+router.get("/reviews", (req, res) => reviewController.getReviewOfProduct(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
 router.put("/user", (req, res) => userController.updateUser(req, res));
 
 // TODO: The following endpoints have to be implemented in their own respective controller
-router.get("/products/:id", (_req, _res) => {
-    throw new Error("Return a specific product");
-});
 
 export default router;

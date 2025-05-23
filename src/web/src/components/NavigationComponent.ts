@@ -21,6 +21,15 @@ export class NavigationComponent extends HTMLElement {
         console.log("Session status checked:", this._hasSession);
     }
 
+    private _logout(): void {
+        console.log("Attempting to log out...");
+        // Set the session cookie to expire immediately
+        document.cookie = "session=; Max-Age=0; path=/";
+        console.log("Session cookie deleted.");
+        // Redirect to the homepage page after logout
+        window.location.href = "/index.html";
+    }
+
     private render(): void {
         if (!this.shadowRoot) {
             return;
@@ -194,7 +203,7 @@ export class NavigationComponent extends HTMLElement {
           }
 
           .header-right-icons {
-             display: none;
+            display: none;
           }
 
           .menu-toggle {
@@ -252,32 +261,37 @@ export class NavigationComponent extends HTMLElement {
           background-color: #2a317a;
         }
 
-        .auth-buttons-desktop button:last-child {
+        .auth-buttons-desktop button.primary,
+        .auth-buttons-mobile button.primary {
           background-color: #ECAE20;
           color: #191A23;
         }
 
-        .auth-buttons-desktop button:last-child:hover {
+        .auth-buttons-desktop button.primary:hover,
+        .auth-buttons-mobile button.primary:hover {
           background-color: #d49a1c;
         }
-      `;
+        `;
 
-        //  the HTML structure using the html helper
-        const htmlElement: HTMLElement = html`
+        const htmlContent: HTMLElement = html`
             <header class="site-header">
                 <div class="header-top">
                     <div class="header-left">
                         <img src="../assets/css/images/logo.png" alt="Webshop Logo" style="cursor: pointer;" class="logo" onclick="window.location.href='/index'">
                     </div>
                     <div class="header-right-icons">
-                    <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" class="feather feather-user-circle">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
-                        </svg>
-                    </a>
-                         <a href="/shoppingCart.html" class="cart-icon cart-icon-mobile" aria-label="Shopping Cart">
-                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                        </a>
+                        ${this._hasSession
+? html`
+                            <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" class="feather feather-user-circle">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
+                                </svg>
+                            </a>
+                            <a href="/shoppingCart.html" class="cart-icon cart-icon-mobile" aria-label="Shopping Cart">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            </a>
+                        `
+: ""}
                         <button class="menu-toggle" aria-label="Toggle navigation">
                             &#9776;
                         </button>
@@ -289,36 +303,46 @@ export class NavigationComponent extends HTMLElement {
                         <li><a href="/product-page.html">Games</a></li>
                     </ul>
                     ${this._hasSession
-? ""
-: `
-                      <div class="auth-buttons-mobile">
-                          <a href="/login.html"><button>Login</button></a>
-                          <a href="/register.html"><button>Sign Up</button></a>
-                      </div>
-                    `}
+                        ? html`
+                            <div class="auth-buttons-mobile">
+                                <button class="logout-button primary">Logout</button>
+                            </div>
+                          `
+                        : html`
+                            <div class="auth-buttons-mobile">
+                                <a href="/login.html"><button>Login</button></a>
+                                <a href="/register.html"><button class="primary">Sign Up</button></a>
+                            </div>
+                          `}
                 </nav>
                 ${this._hasSession
-? `
-                  <div class="auth-buttons-desktop">
-                     <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" class="feather feather-user-circle">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
-                        </svg>
-                    </a>
-                      <a href="/shoppingCart.html" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                      </a>
-                  </div>
-                `
-: `
-                  <div class="auth-buttons-desktop">
-                      <a href="/login.html"><button>Login</button></a>
-                      <a href="/register.html"><button>Sign Up</button></a>
-                      <a href="/cart" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                      </a>
-                  </div>
-                `}
+                    ? html`
+                        <div class="auth-buttons-desktop">
+                            <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" class="feather feather-user-circle">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
+                                </svg>
+                            </a>
+                            <a href="/shoppingCart.html" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            </a>
+                            <button class="logout-button primary">Logout</button>
+                        </div>
+                      `
+                    : html`
+                        <div class="auth-buttons-desktop">
+                            <a href="/login.html"><button>Login</button></a>
+                            <a href="/register.html"><button class="primary">Sign Up</button></a>
+                            <a href="/profile.html" class="profile-icon" aria-label="Profile Page">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24" class="feather feather-user-circle">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a8.2 8.2 0 0 1-6.8-3.6c.03-2.27 4.53-3.5 6.8-3.5s6.77 1.23 6.8 3.5a8.2 8.2 0 0 1-6.8 3.6z"/>
+                                </svg>
+                            </a>
+                            <a href="/shoppingCart.html" class="cart-icon cart-icon-desktop" aria-label="Shopping Cart">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            </a>
+                        </div>
+                      `}
             </header>
         `;
 
@@ -328,7 +352,7 @@ export class NavigationComponent extends HTMLElement {
         }
 
         // Append style and HTML elements
-        this.shadowRoot.append(styleElement, htmlElement); // Append both elements
+        this.shadowRoot.append(styleElement, htmlContent);
 
         // Get references after elements are added to the DOM
         this.navElement = this.shadowRoot.querySelector(".header-nav");
@@ -342,6 +366,12 @@ export class NavigationComponent extends HTMLElement {
                 this.toggleButton?.classList.toggle("is-active");
             });
         }
+
+        // event listener for the logout button
+        const logoutButtons: NodeListOf<Element> | undefined = this.shadowRoot?.querySelectorAll(".logout-button");
+        logoutButtons?.forEach(button => {
+            button.addEventListener("click", () => this._logout());
+        });
     }
 }
 
