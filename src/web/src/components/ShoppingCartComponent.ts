@@ -1,139 +1,154 @@
 import { css, html } from "@web/helpers/webComponents";
-import { ShoppingCartService } from "../services/ShoppingCartService"; // Importeer de service
+import { ShoppingCartService } from "../services/ShoppingCartService";
 
 const styles: string = css`
-   .shopping-cart {
-    border: 1px solid #ccc;
-    padding: 16px;
-    width: 160px;
-    height: 300px;
-    background-color: rgb(255, 255, 255);
-    color: #333;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    box-sizing: border-box;
-}
-
-    h1 {
-        font-family: 'Arial', sans-serif;
-        font-size: 40px;
-        text-align: center;
-        margin: 0 0 20px 0; /* ruimte onder de titel */
-    }
-
-    .shopping-items {
-        list-style-type: none;
-        padding: 0;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex-grow: 1;
-        overflow-y: auto;
-    }
-
-    .shopping-items li {
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        margin-bottom: 10px;
-        font-family: 'Arial', sans-serif;
-        color: #333;
-    }
-
-    .total-price {
-        font-family: 'Arial', sans-serif;
-        font-size: 18px;
-        color: #007BFF;
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-    }
-
-   .payment-button {
-    background-color: #007BFF;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
- .Itemfeedback {
-  display: none; /* standaard verborgen */
-  background-color: #28a745;
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  position: absolute;
-  bottom: 150px;
-  right: 20px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: opacity 0.3s ease;
-  z-index: 999;
-}
-.Itemfeedback.show {
+:host {
   display: block;
+  width: 60vw;
+  max-width: 700px;
+  height: 70vh;
+  margin: 30px auto;
+  background: linear-gradient(to right, #373E98, #5a63c8);
+  color: #ECAE20;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(55, 62, 152, 0.5);
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.payment-button:hover {
-    background-color: #0056b3;
-    transform: scale(1.05);
+/* Nieuwe wrapper voor layout fix */
+.cart-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 16px;
+  color: #ECAE20;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.shopping-items {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 174, 32, 0.7) transparent;
+}
+
+.shopping-items::-webkit-scrollbar {
+  width: 6px;
+}
+.shopping-items::-webkit-scrollbar-thumb {
+  background-color: #ECAE20;
+  border-radius: 10px;
+}
+
+.cart-list-item {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .cart-item {
-      display: flex;
-      align-items: center;
-      background-color: #f9f9f9;
-      padding: 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      gap: 10px;
-  }
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  color: white;
+  gap: 12px;
+}
 
-  .cart-item img {
-      border-radius: 6px;
-      object-fit: cover;
-  }
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
 
-  .cart-item div {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-  }
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
 
-  .cart-item h3 {
-      margin: 0;
-      font-size: 16px;
-      color: #333;
-  }
+.cart-item-info h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #ECAE20;
+}
+.cart-item-info p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #ddd;
+}
 
-  .cart-item p {
-      margin: 2px 0;
-      font-size: 14px;
-      color: #666;
-  }
+.remove-button {
+  background: #ECAE20;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #373E98;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.remove-button:hover {
+  background: #d49b16;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(236, 174, 32, 0.3);
+  background: linear-gradient(to right, #373E98, #5a63c8);
+}
+
+.total-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ECAE20;
+  margin: 0;
+}
+
+.payment-button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #ECAE20;
+  color: #373E98;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(236, 174, 32, 0.4);
+  text-decoration: none;
+}
+
+.payment-button:hover {
+  background-color: #d49b16;
+  transform: scale(1.03);
+}
 `;
 
 export class ShoppingCartComponent extends HTMLElement {
-    private shoppingCartService!: ShoppingCartService; // De service voor het ophalen van data
+    private shoppingCartService!: ShoppingCartService;
 
     public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
@@ -141,52 +156,28 @@ export class ShoppingCartComponent extends HTMLElement {
         await this.render();
     }
 
-    // De service wordt hier aangemaak
-
-    // Render de basis structuur van de component
     public async render(): Promise<void> {
         if (!this.shadowRoot) return;
 
         const element: HTMLElement = html`
-            <div>
+            <div class="cart-wrapper">
                 <style>${styles}</style>
                 <h1>Shopping Cart</h1>
                 <div id="productContainer" class="shopping-items">
-                    <!-- Winkelwagenitems worden hier weergegeven -->
+                  <!-- Items komen hier dynamisch -->
                 </div>
-                <p class="total-price">Total: <span id="total-price">€0,00</span></p>
-                <button class="payment-button">Payment</button>
-                <div class = "Itemfeedback">item in cart</div>
+                <div class="footer">
+                  <p class="total-price">Total: <span id="total-price">€0,00</span></p>
+                  <a href="/orderPage.html" class="payment-button">Payment</a>
+                </div>
             </div>
         `;
 
-        // Verwijder eerst het oude element uit de shadow DOM (als het al bestaat)
-        this.shadowRoot.firstChild?.remove();
+        this.shadowRoot.replaceChildren(element);
 
-        // Voeg het nieuwe element toe aan de shadow root
-        this.shadowRoot.append(element);
-
-        // Verkrijg de container waar we de items moeten plaatsen
         const container: HTMLElement = this.shadowRoot.querySelector("#productContainer")!;
-
-        // Roep de service aan die de producten weergeeft in de container
-        await this.shoppingCartService.renderCart(container); // Geef de container door aan de service
+        await this.shoppingCartService.renderCart(container);
     }
-
-    /* public showFeedback(message: string): void {
-        if (!this.shadowRoot) return;
-
-        const feedback: HTMLElement = this.shadowRoot.querySelector(".Itemfeedback") as HTMLElement;
-        if (feedback instanceof HTMLElement) {
-            feedback.textContent = message;
-            feedback.classList.add("show");
-
-            // Verberg na 3 seconden
-            setTimeout(() => {
-                feedback.classList.remove("show");
-            }, 3000);
-        }
-    }  */
 }
 
 window.customElements.define("shopping-cart", ShoppingCartComponent);

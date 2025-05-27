@@ -19,18 +19,18 @@ export class ShoppingCartService {
             }
 
             const cartItems: CartItem[] = await response.json() as CartItem[];
-            console.log("Ontvangen winkelwagenitems:", cartItems);
-            cartItems.forEach(item => {
-                console.log("Item:", item); // Log elk item afzonderlijk om te controleren of thumbnail aanwezig is
-            });
 
-            // Check of het echt een array is
             if (!Array.isArray(cartItems)) {
                 console.error("Verwachte array van items maar kreeg:", cartItems);
                 return;
             }
 
-            this.fillCartItems(container, cartItems);
+            if (cartItems.length === 0) {
+                container.innerHTML = "<p style=\"color: #ECAE20; text-align: center; margin-top: 20px; font-size: 30px;\">Your Shopping cart is empty.</p>";
+            }
+            else {
+                this.fillCartItems(container, cartItems);
+            }
             this.updateTotal(cartItems);
         }
         catch (error) {
@@ -43,17 +43,17 @@ export class ShoppingCartService {
 
         cartItems.forEach(item => {
             const li: HTMLElement = document.createElement("li");
+            li.classList.add("cart-list-item"); // Optioneel, kan helpen als je het wil stylen
             li.innerHTML = `
-                <div class="cart-item">
-                    <img src="${item.thumbnail}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
-                    <div>
-                        <h3>${item.title}</h3>
-                        <p>Prijs: €${item.price}</p>
-                        <button class="remove-button" data-sku="${item.sku}">Verwijder</button>
-                    </div>
-                </div>
-            `;
-
+    <div class="cart-item">
+        <img src="${item.thumbnail}" alt="${item.title}" class="cart-item-image" width="50" height="50" />
+        <div>
+            <h3>${item.title}</h3>
+            <p>Prijs: €${item.price}</p>
+            <button class="remove-button" data-sku="${item.sku}">Verwijder</button>
+        </div>
+    </div>
+`;
             // Voeg event listener toe aan de verwijderknop
             const removeButton: Element = li.querySelector(".remove-button")!;
             removeButton.addEventListener("click", async () => {
