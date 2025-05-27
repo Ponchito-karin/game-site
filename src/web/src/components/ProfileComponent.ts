@@ -158,10 +158,9 @@ export class ProfileComponent extends HTMLElement {
      * Initializes the shadow DOM and renders the component layout.
      */
     private shadow: ShadowRoot;
-    private userService: UserService = new UserService();
-    private zipcodeService: ZipcodeService = new ZipcodeService();
-    private countryService: CountryService = new CountryService();
-
+    private userService: UserService;
+    private zipcodeService: ZipcodeService;
+    private countryService: CountryService;
     private formElement: HTMLFormElement | null = null;
     private messageElement: HTMLDivElement | null = null;
     private countrySelect: HTMLSelectElement | null = null;
@@ -174,9 +173,16 @@ export class ProfileComponent extends HTMLElement {
     private editMode: boolean = false;
     private submitButton: HTMLButtonElement | null = null;
 
-    public constructor() {
+    public constructor(
+        userService?: UserService,
+        zipcodeService?: ZipcodeService,
+        countryService?: CountryService
+    ) {
         super();
         this.shadow = this.attachShadow({ mode: "open" });
+        this.userService = userService ?? new UserService();
+        this.zipcodeService = zipcodeService ?? new ZipcodeService();
+        this.countryService = countryService ?? new CountryService();
     }
 
     public async connectedCallback(): Promise<void> {
@@ -386,11 +392,9 @@ export class ProfileComponent extends HTMLElement {
         if (!this.formElement) return;
 
         const formData: FormData = new FormData(this.formElement);
-
         const firstName: string = (formData.get("firstName") as string).trim();
         const lastName: string = (formData.get("lastName") as string).trim();
         const streetNumber: string = (formData.get("street_number") as string).trim();
-
         const nameRegex: RegExp = /^[A-Za-zÀ-ÿ' -]+$/u;
 
         if (!nameRegex.test(firstName)) {
@@ -403,7 +407,7 @@ export class ProfileComponent extends HTMLElement {
             return;
         }
 
-        if (!streetNumber || !/^[0-9]{1,4}[a-zA-Z]?$/.test(streetNumber)) {
+        if (!streetNumber || !/^[0-9]{1,4}-?[a-zA-Z]{0,2}$/.test(streetNumber)) {
             this.showMessage("Invalid house number format.", "error");
             return;
         }

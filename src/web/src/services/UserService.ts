@@ -1,7 +1,5 @@
 import { User, UpdateUserResponse } from "@shared/types";
 
-declare const VITE_API_URL: string;
-
 /**
  * Service responsible for managing user profile operations on the client side.
  *
