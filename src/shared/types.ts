@@ -77,7 +77,7 @@ export type UpdateUserBody = {
     postcode: string;
     city: string;
     street_name: string;
-    street_number: number;
+    street_number: string;
     countryName: string;
     state?: string;
 };
