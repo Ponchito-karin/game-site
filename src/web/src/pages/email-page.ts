@@ -10,7 +10,7 @@ const mockUser: User = {
     postcode: "1012BA",
     city: "Madrid",
     street_name: "Hama",
-    street_number: 66,
+    street_number: "66",
 };
 
 const mockProducts: Product[] = [

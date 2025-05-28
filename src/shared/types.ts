@@ -67,7 +67,7 @@ export type User = {
     postcode: string;
     city: string;
     street_name: string;
-    street_number: number;
+    street_number: string;
     countryName: string;
 };
 
@@ -78,7 +78,7 @@ export type UpdateUserBody = {
     postcode: string;
     city: string;
     street_name: string;
-    street_number: number;
+    street_number: string;
     countryName: string;
 };
 

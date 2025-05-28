@@ -15,7 +15,7 @@ interface OrderDetailRow extends RowDataPacket {
     street_name: string;
     street_number: string;
     countryName: string;
-    sku: number;
+    sku: string;
     title: string;
     thumbnail: string;
     images: string | null;
@@ -38,32 +38,34 @@ export class EmailService {
     public async getOrderDetails(order: Orders): Promise<{ user: User; products: Product[] } | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
         try {
-            const query: "\n            SELECT \n                c.customerId,\n                c.firstName,\n                c.lastName,\n                c.email,\n                c.postcode,\n                c.city,\n                c.street_name,\n                c.street_number,\n                c.countryName,\n                p.sku,\n                p.title,\n                p.thumbnail,\n                p.images,\n                p.description_md,\n                p.description_html,\n                p.url,\n                p.authors,\n                p.tags,\n                p.price\n            FROM orders o\n            JOIN customer c ON o.customerId = c.customerId\n            JOIN product p ON o.product_sku = p.sku\n            WHERE o.orderId = ?\n        " = `
-            SELECT 
-                c.customerId,
-                c.firstName,
-                c.lastName,
-                c.email,
-                c.postcode,
-                c.city,
-                c.street_name,
-                c.street_number,
-                c.countryName,
-                p.sku,
-                p.title,
-                p.thumbnail,
-                p.images,
-                p.description_md,
-                p.description_html,
-                p.url,
-                p.authors,
-                p.tags,
-                p.price
-            FROM orders o
-            JOIN customer c ON o.customerId = c.customerId
-            JOIN product p ON o.product_sku = p.sku
-            WHERE o.orderId = ?
-        `;
+            const query: "\n    SELECT \n        c.customerId,\n        c.firstName,\n        c.lastName,\n        c.email,\n        c.postcode,\n        c.city,\n        c.street_name,\n        c.street_number,\n        c.countryName,\n        p.sku,\n        p.title,\n        p.thumbnail,\n        p.images,\n        p.description_md,\n        p.description_html,\n        p.url,\n        p.authors,\n        p.tags,\n        p.price\n    FROM orders o\n    JOIN customer c ON o.customerId = c.customerId\n    JOIN order_items oi ON o.orderId = oi.orderId\n    JOIN product p ON oi.product_sku = p.sku\n    WHERE o.orderId = ?\n" = `
+    SELECT 
+        c.customerId,
+        c.firstName,
+        c.lastName,
+        c.email,
+        c.postcode,
+        c.city,
+        c.street_name,
+        c.street_number,
+        c.countryName,
+        p.sku,
+        p.title,
+        p.thumbnail,
+        p.images,
+        p.description_md,
+        p.description_html,
+        p.url,
+        p.authors,
+        p.tags,
+        p.price
+    FROM orders o
+    JOIN customer c ON o.customerId = c.customerId
+    JOIN order_items oi ON o.orderId = oi.orderId
+    JOIN product p ON oi.product_sku = p.sku
+    WHERE o.orderId = ?
+`;
+
             const [rows] = await connection.query<OrderDetailRow[]>(query, [order.orderId]);
 
             if (rows.length === 0) return null;
@@ -76,12 +78,12 @@ export class EmailService {
                 postcode: rows[0].postcode,
                 city: rows[0].city,
                 street_name: rows[0].street_name,
-                street_number: parseInt(rows[0].street_number, 10),
+                street_number: rows[0].street_number,
                 countryName: rows[0].countryName,
             };
 
             const products: Product[] = rows.map(row => ({
-                sku: row.sku,
+                sku: parseInt(row.sku),
                 title: row.title,
                 thumbnail: row.thumbnail,
                 images: row.images ? JSON.parse(row.images) as string[] : [],
@@ -94,6 +96,10 @@ export class EmailService {
             }));
 
             return { user, products };
+        }
+        catch (error) {
+            console.error("Failed to get order details:", error);
+            return null;
         }
         finally {
             connection.release();
@@ -183,8 +189,8 @@ export class EmailService {
                     <td>${user.street_name} ${user.street_number}</td>
                 </tr>
                 <tr>
-                    <td style="font-weight: bold;">City:</td>
-                    <td>${user.postcode}, ${user.city}</td>
+                    <td style="font-weight: bold;">City & PC:</td>
+                    <td>${user.city}, ${user.postcode}</td>
                 </tr>
                 <tr style="background-color: #fff;">
                     <td style="font-weight: bold;">Country:</td>
