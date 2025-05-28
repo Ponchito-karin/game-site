@@ -34,7 +34,7 @@ describe("UserController - getUserById", () => {
             postcode: "1012BA",
             city: "Amsterdam",
             street_name: "KAka",
-            street_number: 69,
+            street_number: "69",
         };
 
         // Mock session service

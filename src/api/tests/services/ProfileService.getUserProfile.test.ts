@@ -29,7 +29,7 @@ describe("ProfileService - getUserProfile", () => {
             postcode: "1012AA",
             city: "Madrid",
             street_name: "Hama",
-            street_number: 32,
+            street_number: "32",
             countryName: "USA",
         };
 
