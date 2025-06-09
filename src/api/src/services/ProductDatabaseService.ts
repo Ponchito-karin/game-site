@@ -25,4 +25,18 @@ export class ProductDatabaseService {
             connection.release();
         }
     }
+
+    public async updateProduct(product: Product): Promise<void> {
+        const connection: PoolConnection = await this._database.openConnection();
+        try {
+            await this._database.query(
+                connection,
+                "UPDATE product SET price = ? WHERE sku = ?",
+                product.price, product.sku
+            );
+        }
+        finally {
+            connection.release();
+        }
+    }
 }

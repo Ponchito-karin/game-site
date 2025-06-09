@@ -13,13 +13,26 @@ export class ProductService {
         try {
             const products: Product[] = await this._productDatabaseService.getAllProducts();
 
-            for (const product of products) {
-                const price: number = await this._productPriceService.getPrice(product.sku.toString());
-                product.price = price;
-            }
+            await Promise.all(products.map(async product => {
+                try {
+                    const products: Product[] = await this._productDatabaseService.getAllProducts();
+
+                    for (const product of products) {
+                        const price: number = await this._productPriceService.getPrice(product.sku.toString());
+                        console.log(`Prijs voor ${product.sku}: €${price}`);
+                        product.price = price;
+                        await this._productDatabaseService.updateProduct(product);
+                        console.log(`Prijs opgeslagen voor ${product.sku}`);
+                    }
+                }
+                catch (error) {
+                    console.error(`Fout bij product ${product.sku}:`, error);
+                }
+            }));
+            console.log("Alle prijzen geüpdatet!");
         }
-        catch {
-            console.error("Failed to retrieve prices and products.");
+        catch (error) {
+            console.error("failed to retrieve prices", error);
         }
     }
 }
