@@ -10,7 +10,7 @@ beforeEach(() => {
 describe("ProductService", () => {
     test("renderProductlist should return the games div", async () => {
         // Arrange
-        const testProduct: Product = { sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: [""], tags: [""], price: 9.99 };
+        const testProduct: Product = { sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: "", tags: [""], price: 9.99 };
 
         fetchMock.mockResponse(JSON.stringify([testProduct]));
 
@@ -28,14 +28,14 @@ describe("ProductService", () => {
         expect(container.innerHTML).toContain("");
         expect(container.innerHTML).toContain("");
         expect(container.innerHTML).toContain("");
-        expect(container.innerHTML).toContain([""]);
+        expect(container.innerHTML).toContain("");
         expect(container.innerHTML).toContain([""]);
         expect(container.innerHTML).toContain("€9.99");
     });
 
     test("fetchProducts should return the games", async () => {
         // Arrange
-        const testProduct: Product = { sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: [""], tags: [""], price: 9.99 };
+        const testProduct: Product = { sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: "", tags: [""], price: 9.99 };
         fetchMock.mockResponse(request => {
             if (request.url.endsWith("/products")) {
                 return {
