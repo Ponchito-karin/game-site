@@ -43,7 +43,7 @@ export interface Product {
     description_md: string;
     description_html: string;
     url: string;
-    authors: string[];
+    authors: string;
     tags: string[];
     price: number;
 }
