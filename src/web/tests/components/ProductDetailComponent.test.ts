@@ -15,7 +15,7 @@ describe("ProductDetailComponent", () => {
     test("ProductDetailComponent succeeds", async () => {
         // Arange
         const testProduct: Product[] = [{
-            sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "<p>dit is tekst voor de tets. Ik wil graag 4 zinnen maken. dit is de derde zin. Deze zin moet weg.</p>", url: "", authors: [""], tags: [""], price: 9.99,
+            sku: "0", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "<p>dit is tekst voor de tets. Ik wil graag 4 zinnen maken. dit is de derde zin. Deze zin moet weg.</p>", url: "", authors: "", tags: [""], price: 9.99,
         }];
         const testReview: Reviews[] = [{
             sku: "0", author: "mick", review_html: "Werkt dite?",
