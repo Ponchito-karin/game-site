@@ -54,6 +54,7 @@ router.get("/api/payment/status", (req, res) => paymentController.getPaymentStat
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
 router.put("/user", (req, res) => userController.updateUser(req, res));
+router.post("/email/order-confirmation-from-orderid", emailController.sendEmailByOrderId.bind(emailController));
 
 // TODO: The following endpoints have to be implemented in their own respective controller
 
