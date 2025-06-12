@@ -139,9 +139,9 @@ export class UserController {
                 return;
             }
 
-            const { firstName, lastName, email, countryName }: UpdateUserBody = req.body as UpdateUserBody;
+            const { firstName, lastName, email, postcode, city, street_name, street_number, countryName }: UpdateUserBody = req.body as UpdateUserBody;
 
-            if (!firstName || !lastName || !email || !countryName) {
+            if (!firstName || !lastName || !email || !postcode || !city || !street_name || !street_number || !countryName) {
                 res.status(400).json({ error: "Missing required fields." });
                 return;
             }
@@ -151,6 +151,10 @@ export class UserController {
                 firstName: String(firstName),
                 lastName: String(lastName),
                 email: String(email),
+                postcode: String(postcode),
+                city: String(city),
+                street_name: String(street_name),
+                street_number: String(street_number),
                 countryName: String(countryName),
             };
 

@@ -1,33 +1,16 @@
-import { User } from "@shared/types";
-import { IProfileService } from "@web/interfaces/IProfileService";
+import { User, UpdateUserResponse } from "@shared/types";
 
 /**
  * Service responsible for managing user profile operations on the client side.
  *
- * Implements methods to load, render, and update the user's profile.
+ * Implements methods to load and update the user's profile.
  */
-export class UserService implements IProfileService {
-    private _profileView: HTMLElement;
-
-    /**
-     * Constructs the UserService and immediately attempts to load the user profile.
-     *
-     * @param profileView - The DOM element where the profile should be rendered.
-     */
-    public constructor(profileView: HTMLElement) {
-        this._profileView = profileView;
-        this.loadProfile().catch((_error: unknown) => {
-            console.error("error");
-        });
-    }
-
+export class UserService {
     /**
      * Fetches the user's session and profile data from the backend.
      *
-     * If the session is missing or the profile request fails, it updates the DOM accordingly.
-     * On success, it renders the profile in the view.
-     *
      * @returns A promise that resolves with the loaded user data.
+     * @throws {Error} If session is missing or profile request fails.
      */
     public async loadProfile(): Promise<User> {
         const sessionCheck: Response = await fetch(`${VITE_API_URL}session`, {
@@ -36,8 +19,7 @@ export class UserService implements IProfileService {
         });
 
         if (!sessionCheck.ok) {
-            console.warn("No sessions found = profile is not retrieved");
-            this._profileView.innerHTML = "<p>Log in to see your profile.</p>";
+            throw new Error("No active sessions found. Login to see your profile.");
         }
 
         const response: Response = await fetch(`${VITE_API_URL}user`, {
@@ -45,119 +27,58 @@ export class UserService implements IProfileService {
         });
 
         if (!response.ok) {
-            console.error("Error trying to retrieve user's information:", response.status, response.statusText);
-            this._profileView.innerHTML = "<p>Login to see your profile's information.</p>";
+            throw new Error("Cannot retrieve user's personal data.");
         }
 
         const responseData: { user: User } = await response.json() as { user: User };
         const user: User = responseData.user;
 
-        this.renderUserProfile(user);
         return user;
     }
 
     /**
-     * Renders the user profile details and an editable form in the provided view container.
+     * Handles the submission of the profile update data.
      *
-     * @param user - The user data to display.
+     * Sends a PUT request to the backend to update the user's profile.
+     *
+     * @param updatedUser - The partial user data to update.
+     * @returns A promise that resolves with an UpdateUserResponse indicating success or failure.
      */
-    public renderUserProfile(user: User): void {
-        this._profileView.innerHTML = ` 
-    <div id="userProfileDisplay">
-        <p><strong>First Name:</strong> <span>${user.firstName}</span></p>
-        <p><strong>Last Name:</strong> <span>${user.lastName}</span></p>
-        <p><strong>E-mailadres:</strong> <span>${user.email}</span></p>
-        <p><strong>Country:</strong> <span>${user.countryName}</span></p>
-        <button id="editProfileBtn">Edit</button>
-    </div>
-    <form id="updateUserForm" style="display: none;">
-        <div class="profile-field">
-            <label for="firstName">First Name:</label>
-            <input type="text" id="firstName" name="firstName" value="${user.firstName}" />
-        </div>
-        <div class="profile-field">
-            <label for="lastName">Last Name:</label>
-            <input type="text" id="lastName" name="lastName" value="${user.lastName}" />
-        </div>
-        <div class="profile-field">
-            <label for="email">E-mailadres:</label>
-            <input type="email" id="email" name="email" value="${user.email}" />
-        </div>
-        <div class="profile-field">
-            <label for="country">Country:</label>
-            <input type="text" id="country" name="country" value="${user.countryName}" />
-        </div>
-        <button type="submit">Save</button>
-    </form>
-`;
-
-        const editButton: HTMLButtonElement = this._profileView.querySelector("#editProfileBtn") as HTMLButtonElement;
-        const form: HTMLFormElement = this._profileView.querySelector("#updateUserForm") as HTMLFormElement;
-
-        editButton.addEventListener("click", () => {
-            const profileDisplay: HTMLElement = this._profileView.querySelector("#userProfileDisplay") as HTMLElement;
-            profileDisplay.style.display = "none";
-            form.style.display = "block";
-        });
-
-        form.addEventListener("submit", this.handleUpdateUser.bind(this));
-    }
-
-    /**
-     * Handles the submission of the profile update form.
-     *
-     * Sends a PUT request to the backend to update the user's profile,
-     * and re-renders the view with the updated data upon success.
-     *
-     * @param event - The form submission event.
-     */
-    public async handleUpdateUser(event: Event): Promise<void> {
-        event.preventDefault();
-
-        const form: HTMLFormElement = event.target as HTMLFormElement;
-        const formData: FormData = new FormData(form);
-
-        const updatedUser: {
-            firstName: FormDataEntryValue;
-            lastName: FormDataEntryValue;
-            email: FormDataEntryValue;
-            countryName: FormDataEntryValue;
-        } = {
-            firstName: formData.get("firstName") ?? "",
-            lastName: formData.get("lastName") ?? "",
-            email: formData.get("email") ?? "",
-            countryName: formData.get("country") ?? "",
-        };
-
+    public async handleUpdateUser(updatedUser: Partial<User>): Promise<UpdateUserResponse> {
         try {
             const response: Response = await fetch(`${VITE_API_URL}user`, {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 credentials: "include",
                 body: JSON.stringify(updatedUser),
             });
 
+            const responseData: { success: boolean; message?: string; user?: User } = await response.json() as {
+                success: boolean;
+                message?: string;
+                user?: User;
+            };
+
             if (!response.ok) {
-                console.error("Failed to update user:", response.statusText);
-                alert("Failed to update profile.");
-                return;
+                return {
+                    success: false,
+                    message: responseData.message || "Failed to update profile. Please try again.",
+                };
             }
 
-            const responseData: { user: User } = await response.json() as { user: User };
-            const user: User = responseData.user;
-            this.renderUserProfile(user);
-            console.log("Updated user data:", updatedUser);
+            return {
+                success: true,
+                message: responseData.message || "Profile updated successfully!",
+                user: responseData.user,
+            };
         }
         catch (error: unknown) {
-            if (error instanceof Error) {
-                console.error("Error updating user:", error.message);
-            }
-            else {
-                console.error("Error updating user:", error);
-            }
-            alert("Something went wrong while updating your profile.");
+            console.error("Error during profile update:", error);
+            const errorMessage: string = error instanceof Error ? error.message : "Unknown error occurred during update.";
+            return {
+                success: false,
+                message: `An unexpected error occurred: ${errorMessage}`,
+            };
         }
     }
 }

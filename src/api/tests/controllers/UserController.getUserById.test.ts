@@ -31,6 +31,10 @@ describe("UserController - getUserById", () => {
             lastName: "Doe",
             email: "john.doe@example.com",
             countryName: "USA",
+            postcode: "1012BA",
+            city: "Amsterdam",
+            street_name: "KAka",
+            street_number: "69",
         };
 
         // Mock session service

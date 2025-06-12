@@ -22,6 +22,10 @@ describe("ProfileService - updateUserProfile", () => {
             firstName: "John",
             lastName: "Doe",
             email: "john.doe@example.com",
+            postcode: "1012AA",
+            city: "Madrid",
+            street_name: "Hama",
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };
@@ -39,6 +43,10 @@ describe("ProfileService - updateUserProfile", () => {
             updateData.firstName,
             updateData.lastName,
             updateData.email,
+            updateData.postcode,
+            updateData.city,
+            updateData.street_name,
+            updateData.street_number,
             updateData.countryName,
             updateData.customerId
         );
@@ -49,6 +57,10 @@ describe("ProfileService - updateUserProfile", () => {
             firstName: "John",
             lastName: "Doe",
             email: "john.doe@example.com",
+            postcode: "1012AA",
+            city: "Madrid",
+            street_name: "Hama",
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };
@@ -67,6 +79,10 @@ describe("ProfileService - updateUserProfile", () => {
             firstName: "John",
             lastName: "Doe",
             email: "john.doe@example.com",
+            postcode: "1012AA",
+            city: "Madrid",
+            street_name: "Hama",
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };

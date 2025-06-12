@@ -22,7 +22,7 @@ export class ProfileService implements IProfileService {
     public async getUserProfile(userId: number): Promise<User> {
         const connection: PoolConnection = await this._databaseService.openConnection();
         try {
-            const results: User[] = await this._databaseService.query<User[]>(connection, "SELECT customerId, firstName, lastName, email, countryName FROM customer WHERE customerId = ?",
+            const results: User[] = await this._databaseService.query<User[]>(connection, "SELECT customerId, firstName, lastName, email, postcode, city, street_name, street_number, countryName FROM customer WHERE customerId = ?",
                 userId
             );
             console.log("Retrieved user from database:", results);
@@ -39,19 +39,19 @@ export class ProfileService implements IProfileService {
     }
 
     public async updateUserProfile(updateData: User): Promise<void> {
-        const { firstName, lastName, email, countryName, customerId } = updateData;
-        const connection: PoolConnection = await this._databaseService.openConnection();
+        const { firstName, lastName, email, postcode, city, street_name, street_number, countryName, customerId } = updateData;
+        const connection: PoolConnection = await this._databaseService.openConnection(); // openConnection: Opens a connection to a pre-configured database
         try {
             const updateQuery: string = `
                 UPDATE customer
-                SET firstName = ?, lastName = ?, email = ?, countryName = ?
+                SET firstName = ?, lastName = ?, email = ?, postcode = ?, city = ?, street_name = ?, street_number = ?, countryName = ?
                 WHERE customerId = ?
             `;
 
-            const result: ResultSetHeader = await this._databaseService.query<ResultSetHeader>(
+            const result: ResultSetHeader = await this._databaseService.query<ResultSetHeader>( // query: Use an existing connection to execute a query
                 connection,
                 updateQuery,
-                firstName, lastName, email, countryName, customerId
+                firstName, lastName, email, postcode, city, street_name, street_number, countryName, customerId
             );
             console.log("Database update result:", result);
 

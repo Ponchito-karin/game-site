@@ -60,12 +60,20 @@ describe("UserController - updateUser", () => {
         firstName: string;
         lastName: string;
         email: string;
+        postcode: string;
+        city: string;
+        street_name: string;
+        street_number: string;
         countryName: string;
     } = {
         customerId: 1,
         firstName: "Jane",
         lastName: "Doe",
         email: "jane.doe@example.com",
+        postcode: "1013AA",
+        city: "Amsterdam",
+        street_name: "Zorita",
+        street_number: "12",
         countryName: "Netherlands",
     };
 
