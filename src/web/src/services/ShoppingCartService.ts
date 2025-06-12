@@ -7,6 +7,26 @@ export class ShoppingCartService {
         this._cartComponentview = cartComponentview;
     }
 
+    public async hasItemsInCart(): Promise<boolean> {
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}cart`, {
+                credentials: "include",
+            });
+
+            if (!response.ok) {
+                console.error("Fout bij ophalen cart status:", response.status, response.statusText);
+                return false;
+            }
+
+            const items: CartItem[] = await response.json() as CartItem[];
+            return Array.isArray(items) && items.length > 0;
+        }
+        catch (error) {
+            console.error("Netwerkfout:", error);
+            return false;
+        }
+    }
+
     public async renderCart(container: HTMLElement): Promise<void> {
         try {
             const response: Response = await fetch(`${VITE_API_URL}cart`, {
@@ -38,7 +58,7 @@ export class ShoppingCartService {
         }
     }
 
-    private fillCartItems(container: HTMLElement, cartItems: CartItem[]): void {
+    public fillCartItems(container: HTMLElement, cartItems: CartItem[]): void {
         container.innerHTML = "";
 
         cartItems.forEach(item => {
@@ -67,7 +87,7 @@ export class ShoppingCartService {
         });
     }
 
-    private updateTotal(cartItems: CartItem[]): void {
+    public updateTotal(cartItems: CartItem[]): void {
         const total: number = cartItems.reduce((sum, item) => sum + parseFloat(item.price), 0);
         const totalEl: Element | null | undefined = this._cartComponentview.shadowRoot?.querySelector("#total-price");
         if (totalEl) {
