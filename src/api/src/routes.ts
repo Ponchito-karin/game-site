@@ -9,7 +9,6 @@ import { ReviewController } from "./controllers/ReviewController";
 import { ZipcodeController } from "./controllers/ZipcodeController";
 import { CountryController } from "./controllers/CountryController";
 import { PaymentController } from "./controllers/PaymentController";
-import { PaymentController } from "./controllers/PaymentController";
 
 // Create a router
 export const router: Router = Router();
@@ -22,7 +21,6 @@ router.get("/", (_, res) => {
 // Forward endpoints to other routers
 const shoppingCartController: ShoppingCartController = new ShoppingCartController();
 const userController: UserController = new UserController();
-const paymentController: PaymentController = new PaymentController();
 const paymentController: PaymentController = new PaymentController();
 // // Instantiate the new registerController
 const registerController: RegisterController = new RegisterController();
