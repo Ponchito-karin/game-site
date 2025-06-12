@@ -40,7 +40,7 @@ export class ProfileService implements IProfileService {
 
     public async updateUserProfile(updateData: User): Promise<void> {
         const { firstName, lastName, email, postcode, city, street_name, street_number, countryName, customerId } = updateData;
-        const connection: PoolConnection = await this._databaseService.openConnection();
+        const connection: PoolConnection = await this._databaseService.openConnection(); // openConnection: Opens a connection to a pre-configured database
         try {
             const updateQuery: string = `
                 UPDATE customer
@@ -48,7 +48,7 @@ export class ProfileService implements IProfileService {
                 WHERE customerId = ?
             `;
 
-            const result: ResultSetHeader = await this._databaseService.query<ResultSetHeader>(
+            const result: ResultSetHeader = await this._databaseService.query<ResultSetHeader>( // query: Use an existing connection to execute a query
                 connection,
                 updateQuery,
                 firstName, lastName, email, postcode, city, street_name, street_number, countryName, customerId
