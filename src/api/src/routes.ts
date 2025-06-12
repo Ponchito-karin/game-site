@@ -43,6 +43,7 @@ router.delete("/cart/delete", (req, res) => shoppingCartController.removeItemFro
 router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));
+router.post("/products/product-prices", (req, res) => productController.updatePrices(req, res));
 router.get("/reviews", (req, res) => reviewController.getReviewOfProduct(req, res));
 router.post("/payment", (req, res) => paymentController.handlePayment(req, res));
 router.get("/payment/status", (req, res) => paymentController.getPaymentStatus(req, res));

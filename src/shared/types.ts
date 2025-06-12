@@ -114,6 +114,11 @@ export type LoginResponse = {
     userId: number;
 };
 
+
+export type PriceResponse = {
+    price: number;
+}
+
 /**
  * Interface of ZipcodeApiResponse
  */
