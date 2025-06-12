@@ -48,7 +48,6 @@ router.get("/reviews", (req, res) => reviewController.getReviewOfProduct(req, re
 router.post("/api/payment", (req, res) => paymentController.handlePayment(req, res));
 router.get("/api/payment/status", (req, res) => paymentController.getPaymentStatus(req, res));
 
-
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
 router.put("/user", (req, res) => userController.updateUser(req, res));
