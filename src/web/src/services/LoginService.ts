@@ -3,7 +3,7 @@ import { ILoginService } from "@web/interfaces/ILoginService";
 
 export class LoginService implements ILoginService {
     public async getLogin(email: string, password: string): Promise<LoginResponse> {
-        const response: Response = await fetch("http://localhost:3001/login", {
+        const response: Response = await fetch(`${VITE_API_URL}login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
