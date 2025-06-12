@@ -30,7 +30,7 @@ export class PaymentHandlerService {
                 redirectUrl: "http://localhost:3000/successPage.html",
             };
 
-            const response: Response = await fetch(`${VITE_API_URL}api/payment`, {
+            const response: Response = await fetch(`${VITE_API_URL}payment`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

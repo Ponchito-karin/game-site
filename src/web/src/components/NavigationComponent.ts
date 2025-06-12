@@ -55,7 +55,7 @@ export class NavigationComponent extends HTMLElement {
         }
 
         .header-top {
-          display: flex;
+          display: grid;
           justify-content: space-between;
           align-items: center;
           width: 100%;
@@ -63,7 +63,7 @@ export class NavigationComponent extends HTMLElement {
         }
 
         .header-left {
-          flex-grow: 1;
+          flex: 0 0 auto;
         }
 
         /* Container for mobile cart and menu toggle */
@@ -187,6 +187,9 @@ export class NavigationComponent extends HTMLElement {
           padding-top: 1rem;
           border-top: 1px solid rgba(25, 26, 35, 0.1);
           margin-top: 1rem;
+            position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
         }
 
         .header-nav.is-open {
