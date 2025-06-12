@@ -24,7 +24,7 @@ describe("PaymentHandlerService", () => {
         postcode: "1107ar",
         city: "testcity",
         street_name: "teststreet",
-        street_number: 0,
+        street_number: "0",
         countryName: "testcountry",
     };
 
