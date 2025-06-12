@@ -36,6 +36,7 @@ router.get("/countries", (req, res) => countryController.getCountries(req, res))
 router.use(sessionMiddleware);
 // the registration route
 router.post("/register", (req, res) => registerController.register(req, res));
+router.post("/products/import", (req, res) => productController.importProducts(req, res));
 router.get("/products", (req, res) => productController.getProducts(req, res));
 router.post("/login", (req, res) => loginController.postLogin(req, res));
 router.post("/cart/add", (req, res) => shoppingCartController.addToCart(req, res));

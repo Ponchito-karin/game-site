@@ -12,6 +12,18 @@ export class ProductController {
     /** Service to fetch data of products from database */
     private readonly productService = new ProductDatabaseService();
 
+    public async importProducts(_req: Request, res: Response): Promise<void> {
+        try {
+            console.log("Import endpoint hit");
+            const count: number = await this.productService.importAllGames();
+            res.status(200).json({ message: `Import ${count} games` });
+        }
+        catch (error) {
+            console.error("Import failed, error was:", error);
+            res.status(500).json({ error: (error as Error).message });
+        }
+    }
+
     /**
      * Fetches all products and sends them as JSON response.
      *
