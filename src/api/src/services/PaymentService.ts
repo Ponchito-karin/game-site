@@ -1,6 +1,7 @@
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
 import { DatabaseService } from "./DatabaseService";
 import { User, Product } from "@shared/types";
+import { ShoppingCartDatabaseService } from "./ShoppingCartDatabaseService";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -13,8 +14,14 @@ interface PaymentDetails {
 }
 
 export class PaymentService {
-    private dbService = new DatabaseService();
+    private dbService: DatabaseService;
+
+    public constructor(dbService?: DatabaseService) {
+        this.dbService = dbService ?? new DatabaseService();
+    }
+
     private apiKey: string = process.env.PAYMENT_API_KEY || "";
+    private shoppingCartService: ShoppingCartDatabaseService = new ShoppingCartDatabaseService();
 
     public async processPayment(
         user: User,
@@ -64,7 +71,7 @@ export class PaymentService {
                 );
             }
 
-            // Stap 3: Verwerk betaling via PSP
+            // betaling via PSP
             const response: Response = await fetch("https://psp.api.lucastars.hbo-ict.cloud/payments", {
                 method: "POST",
                 headers: {
@@ -86,7 +93,7 @@ export class PaymentService {
 
             const data: { transactionId: string } = JSON.parse(responseBody) as { transactionId: string };
 
-            // Stap 4: Sla transactionId op
+            // Slaat transactionId op
             await connection.query(
                 "UPDATE orders SET transactionId = ? WHERE orderId = ?",
                 [data.transactionId, orderId]
@@ -104,5 +111,49 @@ export class PaymentService {
         finally {
             if (connection) connection.release();
         }
+    }
+
+    public async getTransactionIdByOrderId(orderId: string): Promise<string | null> {
+        const connection: PoolConnection = await this.dbService.openConnection();
+
+        try {
+            const [rows] = await connection.query(
+                "SELECT transactionId FROM orders WHERE orderId = ?",
+                [orderId]
+            );
+
+            if (Array.isArray(rows) && rows.length > 0) {
+                const row: { transactionId: string | null } = rows[0] as { transactionId: string | null };
+                return row.transactionId;
+            }
+            return null;
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async getPaymentStatus(transactionId: string, sessionId: string): Promise<string> {
+        const response: Response = await fetch(`https://psp.api.lucastars.hbo-ict.cloud/payments/${transactionId}`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${this.apiKey}`,
+                Accept: "application/json",
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(`Fout bij ophalen status: ${response.status}`);
+        }
+
+        const data: { status: string } = await response.json() as { status: string };
+
+        if (data.status === "Paid") {
+            // Shopping cart leegmaken
+            console.log("wordt aangegroepen");
+            await this.shoppingCartService.clearCart(sessionId);
+        }
+
+        return data.status;
     }
 }

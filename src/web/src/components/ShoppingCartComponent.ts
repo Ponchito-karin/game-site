@@ -145,6 +145,17 @@ h1 {
   background-color: #d49b16;
   transform: scale(1.03);
 }
+
+.error-message {
+  margin-top: 16px;
+  background-color: #ffdddd;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+}
 `;
 
 export class ShoppingCartComponent extends HTMLElement {
@@ -168,8 +179,9 @@ export class ShoppingCartComponent extends HTMLElement {
                 </div>
                 <div class="footer">
                   <p class="total-price">Total: <span id="total-price">€0,00</span></p>
-                  <a href="/orderPage.html" class="payment-button">Payment</a>
+                 <button class="payment-button" id="go-to-order">Payment</button>
                 </div>
+                <div id="error-message" class="error-message" style="display: none;"></div>
             </div>
         `;
 
@@ -177,6 +189,19 @@ export class ShoppingCartComponent extends HTMLElement {
 
         const container: HTMLElement = this.shadowRoot.querySelector("#productContainer")!;
         await this.shoppingCartService.renderCart(container);
+
+        const paymentBtn: HTMLButtonElement = this.shadowRoot.querySelector("#go-to-order") as HTMLButtonElement;
+        paymentBtn.addEventListener("click", async () => {
+            const hasItems: boolean = await this.shoppingCartService.hasItemsInCart();
+            if (hasItems) {
+                window.location.href = "/orderPage.html";
+            }
+            else {
+                const errorDiv: HTMLElement = this.shadowRoot?.querySelector("#error-message") as HTMLElement;
+                errorDiv.textContent = "Your shoppingcart is empty.";
+                errorDiv.style.display = "block";
+            }
+        });
     }
 }
 

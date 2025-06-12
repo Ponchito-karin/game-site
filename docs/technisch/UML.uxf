@@ -1,0 +1,39 @@
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><element><id>UMLClass</id><coordinates><x>414</x><y>0</y><w>252</w><h>135</h></coordinates><panel_attributes>OrderOverviewComponent
+--
+- orderService!: OrderOverviewService
+- paymentHandler: PaymentHandler
+--
++ async connectedCallback(): Promise&lt;void&gt;
++ async render(): Promise&lt;void&gt;
+- async onPayButtonClicked(): Promise&lt;void&gt;
+- async fetchUser(): Promise&lt;User&gt;
+- async fetchCart(): Promise&lt;Product[]&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>333</x><y>126</y><w>216</w><h>162</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;160;220;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>162</x><y>270</y><w>360</w><h>90</h></coordinates><panel_attributes>OrderOverviewService
+--
+- _view: ShadowRoot
+--
++ async renderOrder(container: HTMLElement): Promise&lt;void&gt;
+- fillOrderItems(container: HTMLElement, cartItems: CartItem[]): void
+- updateTotal(cartItems: CartItem[]): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>558</x><y>270</y><w>414</w><h>54</h></coordinates><panel_attributes>PaymentHandlerService
+
+--
++ async handlePayment(user: User, products: Product[]): Promise&lt;string | null&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>522</x><y>126</y><w>243</w><h>162</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>250;160;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>567</x><y>423</y><w>414</w><h>72</h></coordinates><panel_attributes>PaymentController
+--
+- _paymentService: PaymentService
+--
++ async handlePayment(req: Request&lt;unknown, unknown, PaymentRequestBody&gt;, res: Response): Promise&lt;void&gt;
++ async getPaymentStatus(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>495</x><y>567</y><w>594</w><h>108</h></coordinates><panel_attributes>PaymentService
+--
+- _dbService: DatabaseService;
+--
++ constructor (dbService?: DatabaseService)
+--
++ async processPayment( user: User, products: Product[], paymentDetails: PaymentDetails): Promise&lt;string&gt;
++ async getTransactionIdByOrderId(orderId: string): Promise&lt;string | null&gt;
++ async getPaymentStatus(transactionId: string, sessionId: string): Promise&lt;string&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>90</x><y>405</y><w>441</w><h>99</h></coordinates><panel_attributes>ShoppingCartController
+--
+- _cartService: ShoppingCartDatabaseService
+--
++ async addToCart(req: AddToCartRequest, res: Response): Promise&lt;void&gt;
++ async getCart(req: Request, res: Response): Promise&lt;void&gt;
++ async removeItemFromCart(req: AddToCartRequest, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element></diagram>
