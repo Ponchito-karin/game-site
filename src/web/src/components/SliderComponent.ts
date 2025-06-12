@@ -19,12 +19,35 @@ export class SliderComponent extends HTMLElement {
         this.attachShadow({ mode: "open" });
         this.render(); // Render the basic slider structure (container, controls)
 
+        document.addEventListener("product-added", event => {
+            this.handleProductAdded(event as CustomEvent<{ title: string }>);
+        });
         // Load and render products asynchronously
         // Use requestAnimationFrame to ensure shadow DOM is ready before querying elements
         requestAnimationFrame(() => {
             void this.loadAndRenderProducts(); // Call the method
             this.addResizeListener(); // Add resize listener after initial setup
         });
+    }
+
+    private handleProductAdded(event: CustomEvent<{ title: string }>): void {
+        const { title } = event.detail;
+        this.showFeedback(`Product ${title} is added to your cart`);
+    }
+
+    public showFeedback(message: string): void {
+        if (!this.shadowRoot) return;
+
+        const feedback: HTMLElement = this.shadowRoot.querySelector(".feedback") as HTMLElement;
+        if (feedback instanceof HTMLElement) {
+            feedback.textContent = message;
+            feedback.classList.add("show");
+
+            // Verberg na 3 seconden
+            setTimeout(() => {
+                feedback.classList.remove("show");
+            }, 3000);
+        }
     }
 
     public disconnectedCallback(): void {
@@ -95,29 +118,64 @@ export class SliderComponent extends HTMLElement {
         productsToDisplay.forEach(product => {
             const shortDescriptionProduct: string = productService.shortDescriptionProduct(product.description_html, 2); // Use the service helper
             const productSlideHtml: HTMLElement = html`
-                 <div class="slide">
+                 <div class="slide clickable" data-sku="${product.sku}">
                      <img class="product-image" src="${product.thumbnail}" alt="${product.title}" />
                      <h3>${product.title}</h3>
                      <p>${shortDescriptionProduct}</p>
-                     <div class="price-button"> <span class="price">€${product.price}</span> <button class="order-button" data-sku="${product.sku}">Bestellen</button> </div>
+                     <div class="price-button"> <span class="price">€${product.price}</span> <button class="order-button" data-sku="${product.sku}">Put in cart</button> </div>
                  </div>
              `;
+
             if (productSlideHtml instanceof HTMLElement) {
                 this.sliderContainer!.appendChild(productSlideHtml);
                 // Optionally add a click listener to the buy button here
                 const orderButton: HTMLButtonElement = productSlideHtml.querySelector(".order-button") as HTMLButtonElement;
-                orderButton.addEventListener("click", () => {
-                    console.log(`'Bestellen' clicked for SKU: ${product.sku}`);
-                    this.dispatchEvent(new CustomEvent("order-product", {
-                        detail: { sku: product.sku, product: product },
-                        bubbles: true, // Allows event to bubble up the DOM tree
-                        composed: true, // Allows event to cross the shadow DOM boundary
-                    }));
+                orderButton.addEventListener("click", async event => {
+                    event.stopPropagation();
+                    const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+                    const productSku: string | null = button.getAttribute("data-sku");
+
+                    if (productSku) {
+                        console.log("Product sku:", productSku);
+
+                        // Verstuur sku naar backend:
+                        try {
+                            console.log("Verstuur naar backend:", productSku);
+                            const response: Response = await fetch(`${VITE_API_URL}cart/add`, {
+                                method: "POST",
+                                credentials: "include",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify({ sku: productSku }),
+                            });
+
+                            if (!response.ok) {
+                                console.error("Fout bij toevoegen aan winkelwagen:", await response.text());
+                            }
+                            if (response.ok) {
+                                const productevent: CustomEvent<{
+                                    title: string;
+                                }> = new CustomEvent("product-added", {
+                                    detail: { title: product.title },
+                                });
+                                document.dispatchEvent(productevent);
+                            }
+                        }
+                        catch (error) {
+                            console.error("Netwerkfout bij toevoegen aan winkelwagen:", error);
+                        }
+                    }
                 });
             }
             else {
                 console.error("html helper did not return an HTMLElement.");
             }
+
+            const clickableElement: HTMLElement | null = this.sliderContainer!.querySelector(`[data-sku="${product.sku}"]`);
+            clickableElement?.addEventListener("click", () => {
+                window.location.href = `/product-detail-page.html?sku=${product.sku}`;
+            });
         });
 
         // After rendering the slides, update the NodeList and setup the slider
@@ -145,6 +203,7 @@ export class SliderComponent extends HTMLElement {
         }
 
         .slider-wrapper {
+             width: 100%;
             overflow: hidden;
         }
 
@@ -169,7 +228,9 @@ export class SliderComponent extends HTMLElement {
             min-height: 280px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             width: 50%;
+            cursor: pointer;
         }
+
         .product-image {
         width: 100%;
         height: 300px;
@@ -263,6 +324,26 @@ export class SliderComponent extends HTMLElement {
             cursor: not-allowed;
         }
 
+        .feedback {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4BB543;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .feedback.show {
+            opacity: 1;
+        }   
+
         /* Responsive Layout */
         @media (min-width: 992px) {
             .slide {
@@ -294,6 +375,7 @@ export class SliderComponent extends HTMLElement {
                     <button class="prev-button" aria-label="Previous Slide">&#10094;</button>
                     <button class="next-button" aria-label="Next Slide">&#10095;</button>
                 </div>
+                <div class="feedback">Item toegevoegd aan winkelmand!</div>
             </div>
         `;
 

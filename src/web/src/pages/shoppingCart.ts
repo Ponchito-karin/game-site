@@ -3,7 +3,7 @@ import "@web/components/ShoppingCartComponent";
 
 import { html } from "@web/helpers/webComponents";
 
-class ExamplePageComponent extends HTMLElement {
+class ShoppingCartPage extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
@@ -30,4 +30,4 @@ class ExamplePageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("shoppingcart-page", ExamplePageComponent);
+window.customElements.define("shoppingcart-page", ShoppingCartPage);
