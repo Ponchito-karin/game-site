@@ -44,8 +44,8 @@ router.get("/cart", (req, res) => shoppingCartController.getCart(req, res));
 router.get("/session", (req, res) => userController.getSession(req, res));
 router.get("/user", (req, res) => userController.getUserById(req, res));
 router.get("/reviews", (req, res) => reviewController.getReviewOfProduct(req, res));
-router.post("/api/payment", (req, res) => paymentController.handlePayment(req, res));
-router.get("/api/payment/status", (req, res) => paymentController.getPaymentStatus(req, res));
+router.post("/payment", (req, res) => paymentController.handlePayment(req, res));
+router.get("/payment/status", (req, res) => paymentController.getPaymentStatus(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

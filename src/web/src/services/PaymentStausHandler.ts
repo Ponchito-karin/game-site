@@ -9,7 +9,7 @@ export class PaymentStatusHandler {
         }
 
         try {
-            const response: Response = await fetch(`${VITE_API_URL}api/payment/status?orderId=${orderId}`, {
+            const response: Response = await fetch(`${VITE_API_URL}payment/status?orderId=${orderId}`, {
                 credentials: "include",
             });
 
