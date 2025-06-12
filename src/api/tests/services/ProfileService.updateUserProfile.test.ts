@@ -25,7 +25,7 @@ describe("ProfileService - updateUserProfile", () => {
             postcode: "1012AA",
             city: "Madrid",
             street_name: "Hama",
-            street_number: 32,
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };
@@ -60,7 +60,7 @@ describe("ProfileService - updateUserProfile", () => {
             postcode: "1012AA",
             city: "Madrid",
             street_name: "Hama",
-            street_number: 32,
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };
@@ -82,7 +82,7 @@ describe("ProfileService - updateUserProfile", () => {
             postcode: "1012AA",
             city: "Madrid",
             street_name: "Hama",
-            street_number: 32,
+            street_number: "32",
             countryName: "USA",
             customerId: 123,
         };

@@ -26,8 +26,8 @@ export class PaymentHandlerService {
                 products,
                 currency: "EUR",
                 value: total,
-                description: user.email ? `Bestelling voor ${user.email}` : "Bestelling voor onbekende gebruiker",
-                redirectUrl: "http://localhost:3000/payment/success",
+                description: user.firstName ? `Bestelling voor ${user.firstName}` : "Bestelling voor onbekende gebruiker",
+                redirectUrl: "http://localhost:3000/successPage.html",
             };
 
             const response: Response = await fetch(`${VITE_API_URL}api/payment`, {

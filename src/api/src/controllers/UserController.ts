@@ -154,7 +154,7 @@ export class UserController {
                 postcode: String(postcode),
                 city: String(city),
                 street_name: String(street_name),
-                street_number: Number(street_number),
+                street_number: String(street_number),
                 countryName: String(countryName),
             };
 

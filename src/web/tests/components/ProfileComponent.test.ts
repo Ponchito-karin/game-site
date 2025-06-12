@@ -1,66 +1,82 @@
-import { describe, it, expect, vi, Mock } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, Mock } from "vitest";
 import { ProfileComponent } from "@web/components/ProfileComponent";
 
-// Mock UserService
-vi.mock("@web/services/UserService", () => {
-    // This object will act as the single mocked instance returned by UserService's constructor.
-    const mockServiceInstance: {
-        loadProfile: Mock<() => Promise<{
-            firstName: string;
-            lastName: string;
-            email: string;
-        }>>;
-        containerElement: HTMLElement | null;
-    } = {
-        // Mock the loadProfile method to always return a resolved promise with consistent user data.
-        loadProfile: vi.fn(() => Promise.resolve({
-            firstName: "test",
-            lastName: "user",
-            email: "test@example.com",
-        })),
-        // This will hold the HTML element that the UserService instance was initialized with.
-        containerElement: null as HTMLElement | null,
-    };
+const mockUserServiceInstance: {
+    loadProfile: Mock;
+} = {
+    loadProfile: vi.fn().mockResolvedValue({
+        firstName: "test",
+        lastName: "user",
+        email: "test@example.com",
+        postcode: "1234AB",
+        street_number: 10,
+        city: "TestCity",
+        street_name: "TestStreet",
+        countryName: "NL",
+    }),
+};
 
-    // This is the mock for the UserService *constructor*.
-    const UserServiceMock: Mock<(container: HTMLElement) => {
-        loadProfile: Mock<() => Promise<{
-            firstName: string;
-            lastName: string;
-            email: string;
-        }>>;
-        containerElement: HTMLElement | null;
-    }> = vi.fn((container: HTMLElement) => {
-        // Store the container that this specific UserService instance was created with.
-        mockServiceInstance.containerElement = container;
+const mockZipcodeServiceInstance: {
+    getAddressDetails: Mock;
+} = {
+    getAddressDetails: vi.fn().mockResolvedValue({
+        city: "TestCity",
+        street: "TestStreet",
+    }),
+};
 
-        // Simulate the UserService directly populating the innerHTML of its given container.
-        container.innerHTML = "<p><strong>Username:</strong><span>testuser</span></p>";
+const mockCountryServiceInstance: {
+    getAllCountries: Mock;
+} = {
+    getAllCountries: vi.fn().mockResolvedValue([
+        { id: 1, name: "Netherlands", code: "NL" },
+    ]),
+};
 
-        // Return the consistent mock instance so all calls to methods like `loadProfile`
-        return mockServiceInstance;
-    });
+vi.mock("@web/services/UserService", () => ({
+    UserService: vi.fn(() => mockUserServiceInstance),
+}));
 
-    return { UserService: UserServiceMock };
-});
+vi.mock("@web/services/ZipcodeService", () => ({
+    ZipcodeService: vi.fn(() => mockZipcodeServiceInstance),
+}));
+
+vi.mock("@web/services/CountryService", () => ({
+    CountryService: vi.fn(() => mockCountryServiceInstance),
+}));
 
 describe("<webshop-profile>", () => {
-    it("should render the profile header and load user data into the container", async () => {
-        const component: ProfileComponent = new ProfileComponent();
+    let component: ProfileComponent;
+
+    beforeEach(async () => {
+        if (!customElements.get("webshop-profile")) {
+            customElements.define("webshop-profile", ProfileComponent);
+        }
+
+        component = new ProfileComponent();
         document.body.appendChild(component);
 
         await new Promise(resolve => setTimeout(resolve, 0));
+    });
 
-        // Query elements from the Shadow DOM.
-        const shadow: ShadowRoot = component.shadowRoot!;
-        const heading: HTMLHeadingElement | null = shadow.querySelector("h1");
-        const container: Element | null = shadow.querySelector("#profileContainer");
-
-        // Assertions.
-        expect(heading?.textContent).toBe("Profile");
-        expect(container?.innerHTML).toContain("testuser");
-
-        // Clean up the DOM after the test.
+    afterEach(() => {
         document.body.removeChild(component);
+        vi.clearAllMocks();
+    });
+
+    it("should render the profile header and load user data into the form", () => {
+        const shadow: ShadowRoot = component.shadowRoot!;
+        expect(shadow.querySelector("h1")?.textContent).toBe("Profile");
+        // Assertions.
+        expect((shadow.querySelector("#firstName") as HTMLInputElement).value).toBe("test");
+        expect((shadow.querySelector("#lastName") as HTMLInputElement).value).toBe("user");
+        expect((shadow.querySelector("#email") as HTMLInputElement).value).toBe("test@example.com");
+        expect((shadow.querySelector("#postcode") as HTMLInputElement).value).toBe("1234AB");
+        expect((shadow.querySelector("#street_number") as HTMLInputElement).value).toBe("10");
+        expect((shadow.querySelector("#city") as HTMLInputElement).value).toBe("TestCity");
+        expect((shadow.querySelector("#street_name") as HTMLInputElement).value).toBe("TestStreet");
+
+        expect(mockUserServiceInstance.loadProfile).toHaveBeenCalledTimes(1);
+        expect(mockCountryServiceInstance.getAllCountries).toHaveBeenCalled();
     });
 });

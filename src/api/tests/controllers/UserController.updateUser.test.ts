@@ -36,7 +36,7 @@ describe("UserController - updateUser", () => {
                 postcode: "1012BA",
                 city: "Amsterdam",
                 street_name: "Zeedijk",
-                street_number: 69,
+                street_number: "69",
                 countryName: "Netherlands",
             } as UpdateUserBody,
             cookies: { session: "valid-session-id" },
@@ -60,7 +60,7 @@ describe("UserController - updateUser", () => {
             postcode: "1012BA",
             city: "Amsterdam",
             street_name: "Zeedijk",
-            street_number: 69,
+            street_number: "69",
             countryName: "Netherlands",
         });
 
@@ -75,7 +75,7 @@ describe("UserController - updateUser", () => {
                 postcode: "1012BA",
                 city: "Amsterdam",
                 street_name: "Zeedijk",
-                street_number: 69,
+                street_number: "69",
                 countryName: "Netherlands",
             },
         });
@@ -115,7 +115,7 @@ describe("UserController - updateUser", () => {
                 postcode: "1012BA",
                 city: "Amsterdam",
                 street_name: "Zeedijk",
-                street_number: 69,
+                street_number: "69",
                 countryName: "Netherlands",
             },
             cookies: { session: "valid-session-id" },
