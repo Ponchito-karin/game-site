@@ -27,6 +27,7 @@ export class PaymentStatusHandler {
                 case "Paid":
                     statusElement.textContent = "✅  Your Payment was successful. Thank you !";
                     statusElement.classList.add("status-paid");
+                    await this.sendConfirmationEmail(orderId);
                     break;
                 case "Canceled":
                     statusElement.textContent = " Your payment was canceled.";
@@ -41,6 +42,27 @@ export class PaymentStatusHandler {
             console.error("error with fetching status:", error);
             statusElement.textContent = "⚠️error with fetching status.";
             statusElement.classList.add("status-error");
+        }
+    }
+
+    private async sendConfirmationEmail(orderId: string): Promise<void> {
+        try {
+            const response: Response = await fetch(`${VITE_API_URL}email/order-confirmation-from-orderid`, {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderId }),
+            });
+
+            if (!response.ok) {
+                console.error("❌ Failed to send confirmation email");
+            }
+            else {
+                console.log("📧 Confirmation email sent");
+            }
+        }
+        catch (err) {
+            console.error("❌ Error sending confirmation email:", err);
         }
     }
 }

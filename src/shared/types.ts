@@ -147,3 +147,13 @@ export interface Country {
     name: string;
     code: string;
 };
+
+export interface Orders {
+    products: Product[];
+    orderId: number;
+    customerId: number;
+    totalAmount: string;
+    orderDate: number;
+    discountId: number;
+    sku: string;
+}
