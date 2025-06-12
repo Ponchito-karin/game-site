@@ -57,6 +57,14 @@ export interface Reviews {
     review_html: string;
 }
 
+export interface BillingAddress  {
+    name: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string;
+    email: string;
+}
+
 export type User = {
     customerId: number;
     firstName: string;
@@ -69,6 +77,7 @@ export type User = {
     countryName: string;
     state?: string;
 };
+
 
 export type UpdateUserBody = {
     firstName: string;
@@ -94,6 +103,10 @@ export interface CartItem {
     price: string; // Prijs van het product als string, je kunt ook number gebruiken afhankelijk van je data
     thumbnail: string; // Een array van afbeeldings-URL's van het product
 };
+
+export interface PaymentResponse {
+  paymentUrl: string;
+}
 /**
  * Represents the response after a login.
  */

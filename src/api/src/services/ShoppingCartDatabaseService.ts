@@ -81,4 +81,22 @@ export class ShoppingCartDatabaseService implements IShoppingCartDatabaseService
             connection.release();
         }
     }
+
+    public async clearCart(sessionId: string): Promise<void> {
+        const connection: PoolConnection = await this._db.openConnection();
+        try {
+            const [result] = await connection.query(
+                "DELETE FROM cart WHERE session_id = ?",
+                [sessionId]
+            );
+            console.log("Cart cleared for session:", sessionId, result);
+        }
+        catch (error) {
+            console.error("Fout bij leegmaken winkelwagen:", error);
+            throw error;
+        }
+        finally {
+            connection.release();
+        }
+    }
 }
