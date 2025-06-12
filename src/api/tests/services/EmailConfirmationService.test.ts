@@ -20,7 +20,7 @@ const mockedUser: User = {
 
 const mockedProducts: Product[] = [
     {
-        sku: 101,
+        sku: "101",
         title: "Test Game",
         thumbnail: "https://example.com/test.png",
         images: [],
@@ -111,7 +111,7 @@ describe("EmailService", () => {
         const result: {
             user: User;
             products: Product[];
-        } | null = await emailService.getOrderDetails(mockedOrder);
+        } | null = await emailService.getOrderDetails(mockedOrder.orderId);
 
         expect(result).toBeTruthy();
         expect(result?.user.email).toBe(mockedUser.email);
@@ -188,7 +188,7 @@ describe("EmailService", () => {
         const result: {
             user: User;
             products: Product[];
-        } | null = await emailService.getOrderDetails(mockedOrder);
+        } | null = await emailService.getOrderDetails(mockedOrder.orderId);
         expect(result).toBeNull();
     });
 
@@ -197,7 +197,7 @@ describe("EmailService", () => {
         const result: {
             user: User;
             products: Product[];
-        } | null = await emailService.getOrderDetails(mockedOrder);
+        } | null = await emailService.getOrderDetails(mockedOrder.orderId);
         expect(result).toBeNull();
     });
 });

@@ -24,6 +24,10 @@ describe("EmailController - getOrderDetails", () => {
         firstName: "Test",
         lastName: "User",
         countryName: "Netherlands",
+        postcode: "1012BA",
+        city: "Amsterdam",
+        street_name: "Zeedijk",
+        street_number: "66",
     };
 
     const mockOrder: Orders = {
