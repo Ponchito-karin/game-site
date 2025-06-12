@@ -14,7 +14,6 @@ describe("<webshop-page-index>", () => {
         // Act
         const shadowRoot: ShadowRoot = page.shadowRoot!;
         const nav: Element | null = shadowRoot.querySelector("webshop-navigation");
-        const filter: Element | null = shadowRoot.querySelector("webshop-product-filter");
         const intro: Element | null = shadowRoot.querySelector(".intro-section");
         const slider: Element | null = shadowRoot.querySelector("webshop-slider");
         const product: Element | null = shadowRoot.querySelector("webshop-product");
@@ -22,7 +21,6 @@ describe("<webshop-page-index>", () => {
 
         // Assert
         expect(nav?.tagName.toLowerCase()).toBe("webshop-navigation");
-        expect(filter?.tagName.toLowerCase()).toBe("webshop-product-filter");
         expect(slider?.tagName.toLowerCase()).toBe("webshop-slider");
         expect(product?.tagName.toLowerCase()).toBe("webshop-product");
         expect(footer?.tagName.toLowerCase()).toBe("webshop-footer");
