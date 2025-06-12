@@ -63,7 +63,7 @@ describe("UserController - updateUser", () => {
         postcode: string;
         city: string;
         street_name: string;
-        street_number: number;
+        street_number: string;
         countryName: string;
     } = {
         customerId: 1,
@@ -73,7 +73,7 @@ describe("UserController - updateUser", () => {
         postcode: "1013AA",
         city: "Amsterdam",
         street_name: "Zorita",
-        street_number: 12,
+        street_number: "12",
         countryName: "Netherlands",
     };
 

@@ -111,7 +111,6 @@ export class IndexPageComponent extends HTMLElement {
         const htmlElement: HTMLElement = html`
             <div class="page-container">
                 <webshop-navigation></webshop-navigation>
-                <webshop-product-filter></webshop-product-filter>
                 <main class="main-content">
                     <div class="intro-section">
                         <h2>Discover Amazing Games!</h2>
