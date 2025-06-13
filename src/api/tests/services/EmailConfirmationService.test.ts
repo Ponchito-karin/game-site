@@ -27,7 +27,7 @@ const mockedProducts: Product[] = [
         description_md: "markdown",
         description_html: "<p>markdown</p>",
         url: "https://example.com",
-        authors: ["Dev"],
+        authors: "Dev",
         tags: ["Test"],
         price: 59.99,
     },
