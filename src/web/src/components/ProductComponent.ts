@@ -24,6 +24,13 @@ h1 {
   border-color: #ECAE20;
 }
 
+.productDiv {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
 .product-image {
     width: 100%;
     height: 200px;
