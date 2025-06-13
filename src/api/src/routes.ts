@@ -40,6 +40,7 @@ router.use(sessionMiddleware);
 router.post("/email/order-confirmation", (req, res) => emailController.getOrderDetails(req, res));
 // the registration route
 router.post("/register", (req, res) => registerController.register(req, res));
+router.post("/products/import", (req, res) => productController.importProducts(req, res));
 router.get("/products", (req, res) => productController.getProducts(req, res));
 router.post("/login", (req, res) => loginController.postLogin(req, res));
 router.post("/cart/add", (req, res) => shoppingCartController.addToCart(req, res));

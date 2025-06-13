@@ -40,7 +40,7 @@ describe("PaymentHandlerService", () => {
             description_md: "",
             description_html: "",
             url: "",
-            authors: [],
+            authors: "",
             tags: [],
             price: 19.99,
         },

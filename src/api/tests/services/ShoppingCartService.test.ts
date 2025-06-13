@@ -26,7 +26,7 @@ describe("ShoppingCartDatabaseService", () => {
             description_md: "Dit is een mock product in markdown.",
             description_html: "<p>Dit is een mock product in HTML.</p>",
             url: "http://example.com/mock-product",
-            authors: ["the mockker"],
+            authors: "the mockker",
             tags: ["mock"],
         }];
 

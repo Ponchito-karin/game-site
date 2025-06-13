@@ -13,13 +13,12 @@ export class ProductDatabaseService implements IProductDatabaseService {
     /**
      * Import alt the games form LucaStars API into database
      */
-    /* public async importAllGames(): Promise<number> {
-
+    public async importAllGames(): Promise<number> {
         const response: Response = await fetch("https://lucastars.hbo-ict.cloud/api/games/json");
         if (!response.ok) {
             throw new Error(`Fetch failed: ${response.status} ${response.statusText}`);
         }
-        const games: ExternalGame[] = await response.json() as ExternalGame[];
+        const games: Product[] = await response.json() as Product[];
 
         const connection: PoolConnection = await this._database.openConnection();
         try {
@@ -41,15 +40,15 @@ export class ProductDatabaseService implements IProductDatabaseService {
                         authors          = VALUES(authors),
                         tags             = VALUES(tags)`
                     ,
-                    game.SKU,
-                    game.Title,
-                    game.Thumbnail,
-                    JSON.stringify(game.Images),
-                    game.DescriptionMarkdown,
-                    game.DescriptionHtml,
-                    game.Url,
-                    JSON.stringify(game.Authors),
-                    JSON.stringify(game.Tags)
+                    game.sku,
+                    game.title,
+                    game.thumbnail,
+                    JSON.stringify(game.images),
+                    game.description_md,
+                    game.description_html,
+                    game.url,
+                    JSON.stringify(game.authors),
+                    JSON.stringify(game.tags)
                 );
             }
             await connection.commit();
@@ -63,7 +62,7 @@ export class ProductDatabaseService implements IProductDatabaseService {
         finally {
             connection.release();
         }
-    } */
+    }
 
     /**
      * Retrieves all products from database.

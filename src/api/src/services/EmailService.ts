@@ -90,7 +90,7 @@ export class EmailService {
                 description_md: row.description_md ?? "",
                 description_html: row.description_html ?? "",
                 url: row.url ?? "",
-                authors: row.authors ? JSON.parse(row.authors) as string[] : [],
+                authors: row.authors ?? "",
                 tags: row.tags ? JSON.parse(row.tags) as string[] : [],
                 price: parseFloat(row.price),
             }));

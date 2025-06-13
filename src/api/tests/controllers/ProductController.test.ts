@@ -12,7 +12,7 @@ describe("ProductController", () => {
     test("ProductController succeeds", async () => {
         // Arrange
         const testProduct: Product[] = [
-            { sku: "g", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: [""], tags: [""], price: 9.99 },
+            { sku: "g", title: "test", thumbnail: "", images: [""], description_md: "", description_html: "", url: "", authors: "", tags: [""], price: 9.99 },
         ];
         vi.spyOn(ProductDatabaseService.prototype, "getAllProducts").mockResolvedValue(testProduct);
         const productController: ProductController = new ProductController();

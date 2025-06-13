@@ -27,7 +27,7 @@ const mockedProducts: Product[] = [
         description_md: "markdown",
         description_html: "<p>markdown</p>",
         url: "https://example.com",
-        authors: ["Dev"],
+        authors: "Dev",
         tags: ["Test"],
         price: 59.99,
     },
@@ -100,7 +100,7 @@ describe("EmailService", () => {
                     description_md: mockedProducts[0].description_md,
                     description_html: mockedProducts[0].description_html,
                     url: mockedProducts[0].url,
-                    authors: JSON.stringify(mockedProducts[0].authors),
+                    authors: mockedProducts[0].authors,
                     tags: JSON.stringify(mockedProducts[0].tags),
                     price: mockedProducts[0].price.toString(),
                 },
@@ -117,7 +117,7 @@ describe("EmailService", () => {
         expect(result?.user.email).toBe(mockedUser.email);
         expect(result?.products).toHaveLength(1);
         expect(result?.products[0].title).toBe(mockedProducts[0].title);
-        expect(result?.products[0].authors).toEqual(["Dev"]);
+        expect(result?.products[0].authors).toEqual("Dev");
         expect(result?.products[0].price).toBe(59.99);
     });
 

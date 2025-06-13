@@ -41,6 +41,9 @@ export class ProductDetailService {
         const detailDiv: HTMLElement = document.createElement("div");
         detailDiv.classList.add("detail-container");
 
+        const authorsArray: string[] = JSON.parse(product.authors) as string[];
+        const authorsText: unknown = authorsArray.join(", ");
+
         detailDiv.innerHTML = `
             <div class="container">
                <div class="head-container">
@@ -62,7 +65,7 @@ export class ProductDetailService {
                     <div class="side">
                         <div class="authors">
                             <h2 class="title-authors">Author(s) of the game</h2>
-                            <p>${product.authors}</p>
+                            <p>${authorsText}</p>
                         </div>
                         <div class="review">
                             <h2 class="title-reviews" id="reviews">Review(s)</h2>
